@@ -15,13 +15,12 @@
 - Tests: 58 unitarios (fórmulas; malla cerrada, medidas y volumen) y 66 de navegador (escritorio y móvil), que incluyen descargar cada STL y revisar el archivo.
 - Repositorio público en GitHub con Issues y Discussions activados.
 - Hosting: Cloudflare Workers (archivos estáticos); se compila y publica con cada push a `main`.
-- La dirección del sitio sale de `src/config/site.ts`, o de la variable de build `SITE_URL` en el deploy. Mientras la dirección sea `*.workers.dev` o `*.pages.dev`, todas las páginas llevan `noindex`: solo se indexa el dominio final.
+- Nombre ExtrudeKit y dominio extrudekit.com (registrado en Cloudflare el 2026-12-19) conectados al sitio. La dirección sale de `src/config/site.ts`; una dirección `*.workers.dev` o `*.pages.dev` pasada por `SITE_URL` lleva `noindex`.
 - `llms.txt`, `robots.txt`, sitemap, `CONTRIBUTING.md`, `ROADMAP.md`.
 
 ## Falta
 
-- Nombre y dominio definitivos (decisión y compra del dueño). Después: poner `name` y la `url` por defecto en `src/config/site.ts`, agregar el dominio en Cloudflare y borrar la variable `SITE_URL`.
-- Search Console y Bing Webmaster: verificar el dominio y enviar el sitemap (necesita el dominio).
+- Search Console y Bing Webmaster: verificar el dominio y enviar el sitemap (necesita el inicio de sesión del dueño).
 - Imagen Open Graph por página.
 - Página "Sugerir herramienta" alimentada desde GitHub Discussions, comentarios con giscus, perfiles JSON de impresoras y materiales con validación, página de créditos.
 - Componente de anuncios, `ads.txt`, banner de consentimiento y enlaces de afiliado (todo apagado hasta la aprobación de AdSense).
