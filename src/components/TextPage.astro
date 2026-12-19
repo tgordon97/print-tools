@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+import type { Locale, LocalizedPaths } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  paths: LocalizedPaths;
+  title: string;
+  description: string;
+}
+const { locale, paths, title, description } = Astro.props;
+---
+
+<Base locale={locale} title={`${title} — ${SITE.name}`} description={description} paths={paths}>
+  <article class="prose" style="margin-top:1.5rem">
+    <h1>{title}</h1>
+    <slot />
+  </article>
+</Base>

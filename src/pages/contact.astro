@@ -1,0 +1,14 @@
+---
+import TextPage from '../components/TextPage.astro';
+import { SITE, REPO_URL } from '../config/site';
+import { PAGES } from '../i18n';
+---
+
+<TextPage locale="en" paths={PAGES.contact} title="Contact" description={`How to report a problem, suggest a tool or get in touch with ${SITE.name}.`}>
+  <p>The fastest way to reach us is through GitHub, where every report is public and tracked:</p>
+  <ul>
+    <li><a href={`${REPO_URL}/issues/new`} rel="noopener">Report a problem or a wrong result</a></li>
+    <li><a href={`${REPO_URL}/discussions`} rel="noopener">Suggest a new tool or ask a question</a></li>
+  </ul>
+  <p>Please include the link to the page and, for a calculation, the link with your numbers in it.</p>
+</TextPage>

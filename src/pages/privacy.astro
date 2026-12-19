@@ -1,0 +1,39 @@
+---
+import TextPage from '../components/TextPage.astro';
+import { SITE } from '../config/site';
+import { PAGES } from '../i18n';
+---
+
+<TextPage locale="en" paths={PAGES.privacy} title="Privacy Policy" description={`What ${SITE.name} stores, what it does not, and which third parties are involved.`}>
+  <p>Last updated: December 19, 2026.</p>
+  <h2>What we collect</h2>
+  <p>
+    Nothing that identifies you. {SITE.name} has no accounts, no forms that send data to us and no
+    tracking cookies. All calculations happen in your browser.
+  </p>
+  <h2>What is stored on your device</h2>
+  <p>
+    The values you type are saved in your browser's local storage so they are there on your next
+    visit. Quote details (your name, the client and notes) are stored the same way and never leave
+    your device. You can delete all of it by clearing this site's data in your browser.
+  </p>
+  <h2>Shared links</h2>
+  <p>
+    The numbers of a calculation are written into the page address so you can share it. Anyone with
+    the link can see those numbers. Quote details are never included in the link.
+  </p>
+  <h2>Hosting and statistics</h2>
+  <p>
+    The site is hosted on Cloudflare, which processes technical request data such as IP address and
+    browser type in order to deliver the pages and protect them from abuse. If visit statistics are
+    enabled, we use Cloudflare Web Analytics, which does not use cookies and does not track you
+    across sites.
+  </p>
+  <h2>Advertising</h2>
+  <p>
+    The site does not show ads at this time. If advertising is added, this policy will be updated
+    before it is switched on and, where the law requires it, you will be asked for consent first.
+  </p>
+  <h2>Changes</h2>
+  <p>Any change to this policy is published on this page with a new date.</p>
+</TextPage>

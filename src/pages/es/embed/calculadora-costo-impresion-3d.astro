@@ -1,0 +1,12 @@
+---
+import EmbedPage from '../../../components/EmbedPage.astro';
+import CostCalculator from '../../../components/CostCalculator';
+import { COST_LABELS } from '../../../i18n/cost';
+import { TOOLS } from '../../../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'cost')!;
+---
+
+<EmbedPage locale="es" tool={tool}>
+  <CostCalculator client:load labels={COST_LABELS.es} embed />
+</EmbedPage>

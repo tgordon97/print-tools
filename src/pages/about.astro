@@ -1,0 +1,25 @@
+---
+import TextPage from '../components/TextPage.astro';
+import { SITE, REPO_URL } from '../config/site';
+import { PAGES } from '../i18n';
+---
+
+<TextPage locale="en" paths={PAGES.about} title="About" description={`Who makes ${SITE.name}, how the tools are checked and how to contribute.`}>
+  <p>
+    {SITE.name} is a small set of free tools for FDM 3D printing, made by {SITE.author}, who designs
+    and prints parts and got tired of calculators that hide their formulas or bury the result under
+    ads.
+  </p>
+  <h2>How the tools are made</h2>
+  <ul>
+    <li>Every calculation runs in your browser. There is no server, no account and no database.</li>
+    <li>Each formula is written out on its page and covered by unit tests with cases worked by hand.</li>
+    <li>Starting values are examples, clearly labelled, and you can change all of them.</li>
+    <li>The whole site is open source under the MIT license.</li>
+  </ul>
+  <h2>Help make it better</h2>
+  <p>
+    Found a mistake, or want a tool that does not exist yet? Open an issue or a pull request on
+    <a href={REPO_URL} rel="noopener">GitHub</a>. Corrections with a source are especially welcome.
+  </p>
+</TextPage>

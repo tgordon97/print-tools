@@ -1,0 +1,33 @@
+---
+import TextPage from '../../components/TextPage.astro';
+import { SITE } from '../../config/site';
+import { PAGES } from '../../i18n';
+---
+
+<TextPage locale="es" paths={PAGES.terms} title="Términos de uso" description={`Las condiciones para usar las herramientas gratuitas de ${SITE.name}.`}>
+  <p>Última actualización: 19 de diciembre de 2026.</p>
+  <h2>Uso gratuito</h2>
+  <p>
+    Puedes usar las herramientas de {SITE.name} para trabajos personales o comerciales sin costo. El
+    código fuente está disponible con licencia MIT.
+  </p>
+  <h2>Sin garantía</h2>
+  <p>
+    Las herramientas se ofrecen tal como están. Probamos las fórmulas y corregimos los errores que
+    se reportan, pero los resultados dependen de los números que cargues y son estimaciones.
+    Revísalos antes de usarlos en presupuestos, compras o cualquier cosa importante. En la medida
+    que la ley lo permita, no somos responsables por pérdidas derivadas del uso del sitio.
+  </p>
+  <h2>Archivos generados</h2>
+  <p>
+    Los archivos que generes con las herramientas son tuyos para usar, imprimir y vender. Las piezas
+    impresas son tu responsabilidad: verifica que sean aptas y seguras para el uso que les des.
+  </p>
+  <h2>Inserción en otros sitios</h2>
+  <p>
+    Puedes insertar las herramientas en tu sitio con el código que ofrece cada página, siempre que
+    el enlace de crédito quede visible y sin modificar.
+  </p>
+  <h2>Cambios</h2>
+  <p>Estos términos pueden cambiar. La versión vigente es siempre la de esta página.</p>
+</TextPage>

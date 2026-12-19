@@ -1,0 +1,33 @@
+---
+import TextPage from '../components/TextPage.astro';
+import { SITE } from '../config/site';
+import { PAGES } from '../i18n';
+---
+
+<TextPage locale="en" paths={PAGES.terms} title="Terms of Use" description={`The conditions for using the free tools on ${SITE.name}.`}>
+  <p>Last updated: December 19, 2026.</p>
+  <h2>Free to use</h2>
+  <p>
+    You may use the tools on {SITE.name} for personal or commercial work at no cost. The source code
+    is available under the MIT license.
+  </p>
+  <h2>No warranty</h2>
+  <p>
+    The tools are provided as they are. We test the formulas and correct mistakes when they are
+    reported, but results depend on the numbers you enter and are estimates. Check them before you
+    rely on them for quotes, purchases or anything that matters. To the extent the law allows, we
+    are not liable for losses arising from the use of the site.
+  </p>
+  <h2>Generated files</h2>
+  <p>
+    Files you generate with the tools are yours to use, print and sell. Printed parts are your
+    responsibility: check that they are fit and safe for what you use them for.
+  </p>
+  <h2>Embedding</h2>
+  <p>
+    You may embed the tools on your own site with the code provided on each page, as long as the
+    credit link stays visible and unchanged.
+  </p>
+  <h2>Changes</h2>
+  <p>These terms may change. The current version is always on this page.</p>
+</TextPage>

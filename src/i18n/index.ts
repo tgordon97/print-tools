@@ -1,0 +1,91 @@
+export const LOCALES = ['en', 'es'] as const;
+export type Locale = (typeof LOCALES)[number];
+export const DEFAULT_LOCALE: Locale = 'en';
+
+export const HTML_LANG: Record<Locale, string> = { en: 'en', es: 'es' };
+export const OG_LOCALE: Record<Locale, string> = { en: 'en_US', es: 'es_ES' };
+
+/** A page that exists in both languages: its path in each one (with leading and trailing slash). */
+export type LocalizedPaths = Record<Locale, string>;
+
+export interface ToolMeta {
+  id: string;
+  paths: LocalizedPaths;
+  embedPaths: LocalizedPaths;
+  name: Record<Locale, string>;
+  /** One-line pitch used on the home page and in "related tools". */
+  blurb: Record<Locale, string>;
+}
+
+export const TOOLS: ToolMeta[] = [
+  {
+    id: 'cost',
+    paths: { en: '/3d-print-cost-calculator/', es: '/es/calculadora-costo-impresion-3d/' },
+    embedPaths: {
+      en: '/embed/3d-print-cost-calculator/',
+      es: '/es/embed/calculadora-costo-impresion-3d/',
+    },
+    name: { en: '3D Print Cost Calculator', es: 'Calculadora de costo de impresión 3D' },
+    blurb: {
+      en: 'Filament, electricity, machine wear, labor, failed prints and markup — the real cost of a print and what to charge for it.',
+      es: 'Filamento, luz, desgaste de la máquina, mano de obra, fallas y margen: cuánto te cuesta imprimir una pieza y a cuánto venderla.',
+    },
+  },
+];
+
+export const PAGES = {
+  home: { en: '/', es: '/es/' },
+  about: { en: '/about/', es: '/es/acerca/' },
+  contact: { en: '/contact/', es: '/es/contacto/' },
+  privacy: { en: '/privacy/', es: '/es/privacidad/' },
+  terms: { en: '/terms/', es: '/es/terminos/' },
+} satisfies Record<string, LocalizedPaths>;
+
+export const UI = {
+  en: {
+    tagline: 'Free, accurate tools for 3D printing',
+    nav: { tools: 'Tools', about: 'About', github: 'GitHub' },
+    footer: {
+      about: 'About',
+      contact: 'Contact',
+      privacy: 'Privacy',
+      terms: 'Terms',
+      source: 'Open source on GitHub',
+      rights: 'Free to use. No sign-up, no tracking cookies.',
+    },
+    langSwitch: 'Español',
+    langSwitchLabel: 'Ver esta página en español',
+    home: 'Home',
+    skip: 'Skip to the tool',
+    related: 'Related tools',
+    improve: 'Report a problem or improve this page',
+    embedTitle: 'Embed this calculator on your site',
+    embedText: 'Copy this code into your page. It is free; the only condition is keeping the credit link visible.',
+    copy: 'Copy code',
+    copied: 'Copied',
+    poweredBy: 'Calculator by',
+  },
+  es: {
+    tagline: 'Herramientas gratis y precisas para impresión 3D',
+    nav: { tools: 'Herramientas', about: 'Acerca', github: 'GitHub' },
+    footer: {
+      about: 'Acerca',
+      contact: 'Contacto',
+      privacy: 'Privacidad',
+      terms: 'Términos',
+      source: 'Código abierto en GitHub',
+      rights: 'Uso libre. Sin registro ni cookies de seguimiento.',
+    },
+    langSwitch: 'English',
+    langSwitchLabel: 'View this page in English',
+    home: 'Inicio',
+    skip: 'Ir a la herramienta',
+    related: 'Herramientas relacionadas',
+    improve: 'Reportar un problema o mejorar esta página',
+    embedTitle: 'Inserta esta calculadora en tu sitio',
+    embedText: 'Copia este código en tu página. Es gratis; la única condición es dejar visible el enlace de crédito.',
+    copy: 'Copiar código',
+    copied: 'Copiado',
+    poweredBy: 'Calculadora de',
+  },
+} as const;

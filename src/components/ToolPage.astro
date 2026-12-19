@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, REPO_URL } from '../config/site';
+import { PAGES, TOOLS, UI, type Locale, type ToolMeta } from '../i18n';
+
+export interface Faq {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  locale: Locale;
+  tool: ToolMeta;
+  title: string;
+  description: string;
+  h1: string;
+  lede: string;
+  faqTitle: string;
+  faqs: Faq[];
+}
+
+const { locale, tool, title, description, h1, lede, faqTitle, faqs } = Astro.props;
+const t = UI[locale];
+const abs = (path: string) => new URL(path, SITE.url).href;
+const url = abs(tool.paths[locale]);
+const related = TOOLS.filter((x) => x.id !== tool.id);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: tool.name[locale],
+    url,
+    description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    inLanguage: locale,
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.home, item: abs(PAGES.home[locale]) },
+      { '@type': 'ListItem', position: 2, name: tool.name[locale], item: url },
+    ],
+  },
+];
+
+const embedCode = `<iframe src="${abs(tool.embedPaths[locale])}" title="${tool.name[locale]}" width="100%" height="900" style="border:0" loading="lazy"></iframe>
+<p><a href="${url}">${tool.name[locale]}</a> — ${SITE.name}</p>`;
+
+const issueUrl = `${REPO_URL}/issues/new?${new URLSearchParams({
+  title: `[${tool.name.en}] `,
+  body: `Page: ${url}\n\nWhat is wrong or what could be better?\n\n`,
+}).toString()}`;
+---
+
+<Base locale={locale} title={title} description={description} paths={tool.paths} jsonLd={jsonLd}>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href={PAGES.home[locale]}>{t.home}</a></li>
+      <li aria-current="page">{tool.name[locale]}</li>
+    </ol>
+  </nav>
+  <h1>{h1}</h1>
+  <p class="lede">{lede}</p>
+
+  <slot name="tool" />
+
+  <article class="prose">
+    <slot />
+
+    <h2>{faqTitle}</h2>
+    {
+      faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))
+    }
+
+    {
+      related.length > 0 && (
+        <>
+          <h2>{t.related}</h2>
+          <ul class="card-list">
+            {related.map((r) => (
+              <li>
+                <a class="card" href={r.paths[locale]}>
+                  <strong>{r.name[locale]}</strong>
+                  <span>{r.blurb[locale]}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+
+    <h2>{t.embedTitle}</h2>
+    <p>{t.embedText}</p>
+    <textarea class="embed-code" rows="4" readonly aria-label={t.embedTitle} onclick="this.select()">{embedCode}</textarea>
+
+    <p><a href={issueUrl} rel="noopener">{t.improve}</a></p>
+  </article>
+</Base>

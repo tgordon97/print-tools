@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+import { PAGES, TOOLS, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = {
+  en: {
+    title: `${SITE.name} — Free 3D Printing Calculators and Generators`,
+    description:
+      'Free, accurate 3D printing tools that run in your browser: cost and pricing calculator and more. No sign-up, no tracking cookies, open source.',
+    h1: 'Free tools for 3D printing',
+    lede: 'Calculators and generators made by people who print. Everything runs in your browser: nothing to install, no account, and your numbers never leave your device.',
+    tools: 'Tools',
+    why: 'Why these tools',
+    points: [
+      'Every formula is shown on the page and covered by tests you can read in the source code.',
+      'Example values are editable, and the result updates as you type.',
+      'Each calculation has its own link, so you can save it or send it to a client.',
+      'Open source: report a mistake or add your printer on GitHub.',
+    ],
+  },
+  es: {
+    title: `${SITE.name} — Calculadoras y generadores gratis para impresión 3D`,
+    description:
+      'Herramientas gratis y precisas para impresión 3D que funcionan en tu navegador: calculadora de costos y precios y más. Sin registro ni cookies de seguimiento.',
+    h1: 'Herramientas gratis para impresión 3D',
+    lede: 'Calculadoras y generadores hechos por gente que imprime. Todo funciona en tu navegador: sin instalar nada, sin cuenta, y tus números no salen de tu dispositivo.',
+    tools: 'Herramientas',
+    why: 'Por qué estas herramientas',
+    points: [
+      'Cada fórmula está a la vista en la página y cubierta por tests que puedes leer en el código.',
+      'Los valores de ejemplo se pueden cambiar y el resultado se actualiza mientras escribes.',
+      'Cada cálculo tiene su propio enlace, para guardarlo o mandárselo a un cliente.',
+      'Código abierto: reporta un error o suma tu impresora en GitHub.',
+    ],
+  },
+}[locale];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: new URL(PAGES.home[locale], SITE.url).href,
+    inLanguage: locale,
+  },
+];
+---
+
+<Base locale={locale} title={copy.title} description={copy.description} paths={PAGES.home} jsonLd={jsonLd}>
+  <h1 style="margin-top:1.5rem">{copy.h1}</h1>
+  <p class="lede">{copy.lede}</p>
+  <h2 class="sr-only">{copy.tools}</h2>
+  <ul class="card-list">
+    {
+      TOOLS.map((tool) => (
+        <li>
+          <a class="card" href={tool.paths[locale]}>
+            <strong>{tool.name[locale]}</strong>
+            <span>{tool.blurb[locale]}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <section class="prose">
+    <h2>{copy.why}</h2>
+    <ul>
+      {copy.points.map((p) => <li>{p}</li>)}
+    </ul>
+  </section>
+</Base>

@@ -1,0 +1,41 @@
+---
+import TextPage from '../../components/TextPage.astro';
+import { SITE } from '../../config/site';
+import { PAGES } from '../../i18n';
+---
+
+<TextPage locale="es" paths={PAGES.privacy} title="Política de privacidad" description={`Qué guarda ${SITE.name}, qué no, y qué terceros intervienen.`}>
+  <p>Última actualización: 19 de diciembre de 2026.</p>
+  <h2>Qué datos recopilamos</h2>
+  <p>
+    Ninguno que te identifique. {SITE.name} no tiene cuentas, formularios que nos envíen datos ni
+    cookies de seguimiento. Todos los cálculos se hacen en tu navegador.
+  </p>
+  <h2>Qué se guarda en tu dispositivo</h2>
+  <p>
+    Los valores que escribes se guardan en el almacenamiento local del navegador para que sigan ahí
+    en tu próxima visita. Los datos del presupuesto (tu nombre, el cliente y las notas) se guardan
+    igual y nunca salen de tu dispositivo. Puedes borrar todo eliminando los datos de este sitio en
+    tu navegador.
+  </p>
+  <h2>Enlaces compartidos</h2>
+  <p>
+    Los números de un cálculo se escriben en la dirección de la página para que puedas compartirlo.
+    Cualquiera que tenga el enlace puede ver esos números. Los datos del presupuesto nunca se
+    incluyen en el enlace.
+  </p>
+  <h2>Alojamiento y estadísticas</h2>
+  <p>
+    El sitio está alojado en Cloudflare, que procesa datos técnicos de cada solicitud, como la
+    dirección IP y el tipo de navegador, para entregar las páginas y protegerlas de abusos. Si se
+    activan las estadísticas de visitas, usamos Cloudflare Web Analytics, que no usa cookies ni te
+    sigue entre sitios.
+  </p>
+  <h2>Publicidad</h2>
+  <p>
+    Por ahora el sitio no muestra anuncios. Si se agrega publicidad, esta política se actualizará
+    antes de activarla y, donde la ley lo exija, se te pedirá consentimiento primero.
+  </p>
+  <h2>Cambios</h2>
+  <p>Cualquier cambio en esta política se publica en esta página con una fecha nueva.</p>
+</TextPage>

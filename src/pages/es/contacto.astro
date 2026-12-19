@@ -1,0 +1,14 @@
+---
+import TextPage from '../../components/TextPage.astro';
+import { SITE, REPO_URL } from '../../config/site';
+import { PAGES } from '../../i18n';
+---
+
+<TextPage locale="es" paths={PAGES.contact} title="Contacto" description={`Cómo reportar un problema, proponer una herramienta o escribir a ${SITE.name}.`}>
+  <p>La forma más rápida de escribirnos es por GitHub, donde cada reporte es público y queda registrado:</p>
+  <ul>
+    <li><a href={`${REPO_URL}/issues/new`} rel="noopener">Reportar un problema o un resultado incorrecto</a></li>
+    <li><a href={`${REPO_URL}/discussions`} rel="noopener">Proponer una herramienta o hacer una pregunta</a></li>
+  </ul>
+  <p>Incluye el enlace de la página y, si es un cálculo, el enlace con tus números.</p>
+</TextPage>

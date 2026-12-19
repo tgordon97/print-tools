@@ -1,0 +1,152 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import CostCalculator from '../components/CostCalculator';
+import { COST_LABELS } from '../i18n/cost';
+import { TOOLS } from '../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'cost')!;
+const faqs = [
+  {
+    q: 'How much does it cost to 3D print something?',
+    a: 'For a typical 100 g PLA part that prints in 5 hours, the material is about 2 and the electricity about 0.10 in most currencies where filament costs 20 per kilogram. Once you add printer wear, failed prints and 15 minutes of your time, the real cost is closer to 8. Material is rarely the biggest line: your time is.',
+  },
+  {
+    q: 'How do I calculate the electricity cost of a 3D print?',
+    a: 'Multiply the average power of the printer in kilowatts by the print time in hours and by your price per kWh. A printer averaging 120 W for 5 hours uses 0.6 kWh; at 0.17 per kWh that is 0.10. Use the average draw while printing, measured with a plug-in energy meter, not the rating printed on the power supply.',
+  },
+  {
+    q: 'What is the difference between markup and margin?',
+    a: 'Markup is profit as a share of cost; margin is profit as a share of price. A 50% markup on a part that costs 10 gives a price of 15 and a margin of 33.3%. To earn a 50% margin you need a 100% markup. This calculator takes markup as input and shows the resulting margin next to the profit.',
+  },
+  {
+    q: 'How much should I charge for 3D printing per hour?',
+    a: 'A per-hour price only works if it covers everything the hour consumes: electricity, printer wear, maintenance and the share of failed prints. Work out the cost of one printing hour with your own numbers, add material and hands-on time separately, then apply your markup. Charging a flat hourly rate without the material and labor lines undercharges small, fiddly parts.',
+  },
+  {
+    q: 'Should I include failed prints in the price?',
+    a: 'Yes. If 5 out of 100 prints fail, every good part has to pay for 5% of a wasted one. The calculator divides the printing cost by (1 − failure rate), so a 5% failure rate adds about 5.3% to material, electricity and machine cost. It does not inflate labor or packaging, which are only spent on parts you actually ship.',
+  },
+  {
+    q: 'How do I account for the cost of the printer itself?',
+    a: 'Divide what you paid by the number of printing hours you expect to get from it, then multiply by the hours of the job. A 400 printer that lasts 5,000 hours costs 0.08 per hour, so a 5-hour print carries 0.40 of depreciation. Add nozzles, build plates, belts and other wear parts as a separate per-hour maintenance figure.',
+  },
+  {
+    q: 'Is my data sent anywhere?',
+    a: 'No. Everything is calculated in your browser. The numbers are saved on your device so they are still there next time, and they are written to the page address so you can share a calculation. The quote details (your name, the client and notes) are never put in the link.',
+  },
+];
+---
+
+<ToolPage
+  locale="en"
+  tool={tool}
+  title="3D Print Cost Calculator — Real Cost and Selling Price"
+  description="Free 3D print cost calculator: filament, electricity, printer wear, labor, failed prints, markup and tax. See what a print costs and what to charge. No sign-up."
+  h1="3D Print Cost Calculator"
+  lede="Enter what your slicer tells you and get the real cost of a print — filament, electricity, printer wear, failed prints and your own time — plus the price to charge for it."
+  faqTitle="Frequently asked questions"
+  faqs={faqs}
+>
+  <CostCalculator slot="tool" client:load labels={COST_LABELS.en} />
+
+  <h2>How the cost of a 3D print is calculated</h2>
+  <p>
+    The calculator adds six separate costs for one part, then applies your markup and tax. Keeping
+    them separate matters: it shows you which number is worth optimizing, and it is usually not the
+    filament.
+  </p>
+  <pre class="formula">material    = filament (g) ÷ 1000 × price per kg
+electricity = power (W) ÷ 1000 × print time (h) × price per kWh
+machine     = printer price ÷ lifetime (h) × print time (h)
+              + maintenance per hour × print time (h)
+failures    = (material + electricity + machine) ÷ (1 − failure rate)
+              − (material + electricity + machine)
+labor       = hands-on minutes ÷ 60 × labor rate
+cost        = material + electricity + machine + failures + labor + extras
+price       = cost × (1 + markup)
+final price = price × (1 + tax)</pre>
+
+  <h2>Worked example</h2>
+  <p>
+    A 100 g PLA part that prints in 5 hours, on a 400 printer expected to last 5,000 printing hours,
+    with 15 minutes of hands-on work. These are the example values the calculator opens with.
+  </p>
+  <table>
+    <thead>
+      <tr><th>Line</th><th>Calculation</th><th class="n">Amount</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Material</td><td>100 g ÷ 1000 × 20</td><td class="n">2.00</td></tr>
+      <tr><td>Electricity</td><td>0.12 kW × 5 h × 0.17</td><td class="n">0.10</td></tr>
+      <tr><td>Printer wear</td><td>400 ÷ 5000 × 5 + 0.05 × 5</td><td class="n">0.65</td></tr>
+      <tr><td>Failed prints (5%)</td><td>2.752 ÷ 0.95 − 2.752</td><td class="n">0.14</td></tr>
+      <tr><td>Labor</td><td>15 min ÷ 60 × 20</td><td class="n">5.00</td></tr>
+      <tr><th>Cost per part</th><td></td><td class="n"><strong>7.90</strong></td></tr>
+      <tr><th>Price at 50% markup</th><td>7.90 × 1.5</td><td class="n"><strong>11.85</strong></td></tr>
+    </tbody>
+  </table>
+  <p>
+    Labor is 63% of the cost and electricity is just over 1%. That is the normal shape of a one-off
+    print, and the reason pricing by filament weight alone loses money.
+  </p>
+
+  <h2>Where to get each number</h2>
+  <ul>
+    <li>
+      <strong>Filament used and print time:</strong> your slicer reports both after slicing. Use the
+      total including supports, brim and purge tower, not the weight of the model alone.
+    </li>
+    <li>
+      <strong>Average power:</strong> measure it with a plug-in energy meter over a whole print. The
+      heated bed cycles on and off, so the average is far below the power supply rating. Enclosed
+      printers running ABS or ASA with a hot chamber draw noticeably more than an open printer
+      running PLA.
+    </li>
+    <li>
+      <strong>Electricity price:</strong> take the all-in price per kWh from your bill (energy plus
+      delivery charges and taxes), not the headline energy rate.
+    </li>
+    <li>
+      <strong>Printer lifetime:</strong> the printing hours you expect before replacing the machine.
+      If you would rather think in years, multiply years × days per year × hours per day.
+    </li>
+    <li>
+      <strong>Failure rate:</strong> count it over your last 50 or 100 prints. New materials, tall
+      thin parts and full plates fail more often than your average.
+    </li>
+  </ul>
+  <p>
+    The values the calculator opens with are examples to show the method, not recommendations.
+    Replace every one of them with your own.
+  </p>
+
+  <h2>Common mistakes when pricing 3D prints</h2>
+  <ul>
+    <li>
+      <strong>Charging only for filament.</strong> In the example above, filament is a quarter of the
+      cost. Selling at "three times the filament" gives 6.00 for a part that costs 7.90 to make.
+    </li>
+    <li>
+      <strong>Using the power supply rating.</strong> A 350 W supply does not mean 350 W of
+      consumption. Overestimating power makes little difference to the total anyway, which is the
+      point: electricity is almost never what decides the price.
+    </li>
+    <li>
+      <strong>Counting print time as labor.</strong> You are not standing next to the printer for
+      five hours. Charge machine time through printer wear, and charge your rate only for the minutes
+      you actually work on the part.
+    </li>
+    <li>
+      <strong>Confusing markup with margin.</strong> A 50% markup is a 33% margin. If a marketplace
+      takes 10% of the sale price, that fee comes out of the margin, not the markup.
+    </li>
+    <li>
+      <strong>Ignoring failures.</strong> A 10% failure rate adds 11% to every printing cost. On long
+      prints that is real money.
+    </li>
+    <li>
+      <strong>Forgetting quantity changes labor.</strong> Ten parts on one plate do not need ten
+      times the setup. For a batch, enter the hands-on minutes per part, not per plate.
+    </li>
+  </ul>
+</ToolPage>

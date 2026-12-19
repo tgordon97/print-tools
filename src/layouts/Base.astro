@@ -1,0 +1,100 @@
+---
+import '../styles/global.css';
+import { SITE, REPO_URL } from '../config/site';
+import { HTML_LANG, OG_LOCALE, PAGES, UI, type Locale, type LocalizedPaths } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** This page's path in every language. */
+  paths: LocalizedPaths;
+  jsonLd?: object[];
+  /** Embedded widget pages: bare layout, not indexed. */
+  embed?: boolean;
+}
+
+const { locale, title, description, paths, jsonLd = [], embed = false } = Astro.props;
+const t = UI[locale];
+const other: Locale = locale === 'en' ? 'es' : 'en';
+const abs = (path: string) => new URL(path, SITE.url).href;
+const canonical = abs(paths[locale]);
+---
+
+<!doctype html>
+<html lang={HTML_LANG[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {
+      embed ? (
+        <meta name="robots" content="noindex, follow" />
+      ) : (
+        <>
+          <link rel="alternate" hreflang="en" href={abs(paths.en)} />
+          <link rel="alternate" hreflang="es" href={abs(paths.es)} />
+          <link rel="alternate" hreflang="x-default" href={abs(paths.en)} />
+        </>
+      )
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={OG_LOCALE[locale]} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    {
+      SITE.analytics.cloudflareToken && !embed && (
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: SITE.analytics.cloudflareToken })}
+        />
+      )
+    }
+  </head>
+  {
+    embed ? (
+      <body class="embed-body">
+        <slot />
+      </body>
+    ) : (
+      <body>
+        <a class="skip" href="#main">{t.skip}</a>
+        <header class="site-header">
+          <div class="wrap">
+            <a class="brand" href={PAGES.home[locale]}>{SITE.name}</a>
+            <nav class="site-nav" aria-label="Main">
+              <a href={PAGES.home[locale]}>{t.nav.tools}</a>
+              <a href={PAGES.about[locale]}>{t.nav.about}</a>
+              <a href={paths[other]} hreflang={other} lang={other} aria-label={t.langSwitchLabel}>{t.langSwitch}</a>
+            </nav>
+          </div>
+        </header>
+        <main id="main" class="wrap">
+          <slot />
+        </main>
+        <footer class="site-footer">
+          <div class="wrap">
+            <ul>
+              <li><a href={PAGES.about[locale]}>{t.footer.about}</a></li>
+              <li><a href={PAGES.contact[locale]}>{t.footer.contact}</a></li>
+              <li><a href={PAGES.privacy[locale]}>{t.footer.privacy}</a></li>
+              <li><a href={PAGES.terms[locale]}>{t.footer.terms}</a></li>
+              <li><a href={REPO_URL} rel="noopener">{t.footer.source}</a></li>
+            </ul>
+            <p>© {new Date().getFullYear()} {SITE.name}. {t.footer.rights}</p>
+          </div>
+        </footer>
+      </body>
+    )
+  }
+</html>

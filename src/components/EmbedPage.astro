@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+import { UI, type Locale, type ToolMeta } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  tool: ToolMeta;
+}
+const { locale, tool } = Astro.props;
+const url = new URL(tool.paths[locale], SITE.url).href;
+---
+
+<Base locale={locale} title={tool.name[locale]} description={tool.blurb[locale]} paths={tool.embedPaths} embed>
+  <h1 class="sr-only">{tool.name[locale]}</h1>
+  <slot />
+  <p class="embed-credit">
+    {UI[locale].poweredBy} <a href={url} target="_blank" rel="noopener">{SITE.name}</a>
+  </p>
+</Base>

@@ -1,0 +1,155 @@
+---
+import ToolPage from '../../components/ToolPage.astro';
+import CostCalculator from '../../components/CostCalculator';
+import { COST_LABELS } from '../../i18n/cost';
+import { TOOLS } from '../../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'cost')!;
+const faqs = [
+  {
+    q: '¿Cuánto cuesta imprimir una pieza en 3D?',
+    a: 'Una pieza típica de 100 g de PLA que tarda 5 horas gasta unos 2 de material y 0,10 de electricidad, con filamento a 20 el kilo. Al sumar el desgaste de la impresora, las impresiones fallidas y 15 minutos de trabajo, el costo real ronda los 8. El material casi nunca es lo más caro: lo más caro es tu tiempo.',
+  },
+  {
+    q: '¿Cómo se calcula el consumo eléctrico de una impresión 3D?',
+    a: 'Se multiplica la potencia promedio de la impresora en kilovatios por las horas de impresión y por el precio del kWh. Una impresora que promedia 120 W durante 5 horas consume 0,6 kWh; a 0,17 el kWh son 0,10. Hay que usar el consumo promedio mientras imprime, medido con un medidor de enchufe, no la potencia que figura en la fuente.',
+  },
+  {
+    q: '¿Qué diferencia hay entre recargo y margen?',
+    a: 'El recargo es la ganancia como porcentaje del costo; el margen es la ganancia como porcentaje del precio. Un recargo del 50 % sobre una pieza que cuesta 10 da un precio de 15 y un margen del 33,3 %. Para ganar un 50 % de margen hace falta un recargo del 100 %. La calculadora pide el recargo y muestra el margen que resulta.',
+  },
+  {
+    q: '¿Cuánto cobrar la hora de impresión 3D?',
+    a: 'Un precio por hora solo sirve si cubre todo lo que esa hora consume: electricidad, desgaste de la máquina, mantenimiento y la parte de las impresiones que fallan. Calcula el costo de una hora con tus propios números, suma aparte el material y tu tiempo de trabajo, y recién entonces aplica el recargo. Cobrar una tarifa plana por hora, sin material ni mano de obra, deja en pérdida las piezas pequeñas y trabajosas.',
+  },
+  {
+    q: '¿Hay que incluir las impresiones fallidas en el precio?',
+    a: 'Sí. Si fallan 5 de cada 100 impresiones, cada pieza buena tiene que pagar el 5 % de una desperdiciada. La calculadora divide el costo de impresión por (1 − tasa de fallas), así que un 5 % de fallas suma cerca de un 5,3 % al material, la electricidad y la máquina. No aumenta la mano de obra ni el embalaje, que solo se gastan en las piezas que se entregan.',
+  },
+  {
+    q: '¿Cómo se incluye el costo de la impresora?',
+    a: 'Se divide lo que costó por las horas de impresión que se espera sacarle y se multiplica por las horas del trabajo. Una impresora de 400 que dura 5.000 horas cuesta 0,08 por hora, así que una impresión de 5 horas carga 0,40 de amortización. Boquillas, placas, correas y otros repuestos se suman aparte, como mantenimiento por hora.',
+  },
+  {
+    q: '¿Mis datos se envían a algún lado?',
+    a: 'No. Todo se calcula en tu navegador. Los números se guardan en tu dispositivo para que sigan ahí la próxima vez y se escriben en la dirección de la página para que puedas compartir el cálculo. Los datos del presupuesto (tu nombre, el cliente y las notas) nunca van en el enlace.',
+  },
+];
+---
+
+<ToolPage
+  locale="es"
+  tool={tool}
+  title="Calculadora de costo de impresión 3D — Costo real y precio de venta"
+  description="Calculadora gratis de costos de impresión 3D: filamento, electricidad, desgaste de la impresora, mano de obra, fallas, recargo e impuestos. Sin registro."
+  h1="Calculadora de costo de impresión 3D"
+  lede="Carga los datos que te da el laminador y obtén el costo real de una impresión —filamento, electricidad, desgaste de la impresora, fallas y tu propio tiempo— y el precio al que conviene venderla."
+  faqTitle="Preguntas frecuentes"
+  faqs={faqs}
+>
+  <CostCalculator slot="tool" client:load labels={COST_LABELS.es} />
+
+  <h2>Cómo se calcula el costo de una impresión 3D</h2>
+  <p>
+    La calculadora suma seis costos distintos para una pieza y después aplica el recargo y los
+    impuestos. Verlos por separado sirve para saber qué número vale la pena mejorar, y casi nunca es
+    el filamento.
+  </p>
+  <pre class="formula">material     = filamento (g) ÷ 1000 × precio por kg
+electricidad = potencia (W) ÷ 1000 × tiempo (h) × precio del kWh
+máquina      = precio de la impresora ÷ vida útil (h) × tiempo (h)
+               + mantenimiento por hora × tiempo (h)
+fallas       = (material + electricidad + máquina) ÷ (1 − tasa de fallas)
+               − (material + electricidad + máquina)
+mano de obra = minutos de trabajo ÷ 60 × valor de la hora
+costo        = material + electricidad + máquina + fallas + mano de obra + extras
+precio       = costo × (1 + recargo)
+precio final = precio × (1 + impuestos)</pre>
+
+  <h2>Ejemplo resuelto</h2>
+  <p>
+    Una pieza de 100 g de PLA que tarda 5 horas, en una impresora de 400 que se espera que dure
+    5.000 horas de impresión, con 15 minutos de trabajo manual. Son los valores de ejemplo con los
+    que abre la calculadora.
+  </p>
+  <table>
+    <thead>
+      <tr><th>Concepto</th><th>Cálculo</th><th class="n">Importe</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Material</td><td>100 g ÷ 1000 × 20</td><td class="n">2,00</td></tr>
+      <tr><td>Electricidad</td><td>0,12 kW × 5 h × 0,17</td><td class="n">0,10</td></tr>
+      <tr><td>Desgaste de la impresora</td><td>400 ÷ 5000 × 5 + 0,05 × 5</td><td class="n">0,65</td></tr>
+      <tr><td>Fallas (5 %)</td><td>2,752 ÷ 0,95 − 2,752</td><td class="n">0,14</td></tr>
+      <tr><td>Mano de obra</td><td>15 min ÷ 60 × 20</td><td class="n">5,00</td></tr>
+      <tr><th>Costo por pieza</th><td></td><td class="n"><strong>7,90</strong></td></tr>
+      <tr><th>Precio con 50 % de recargo</th><td>7,90 × 1,5</td><td class="n"><strong>11,85</strong></td></tr>
+    </tbody>
+  </table>
+  <p>
+    La mano de obra es el 63 % del costo y la electricidad apenas supera el 1 %. Así se reparte
+    normalmente una pieza única, y por eso cobrar solo por el peso del filamento hace perder dinero.
+  </p>
+
+  <h2>De dónde sale cada dato</h2>
+  <ul>
+    <li>
+      <strong>Filamento usado y tiempo de impresión:</strong> el laminador muestra los dos después
+      de laminar. Usa el total con soportes, borde y torre de purga, no el peso del modelo solo.
+    </li>
+    <li>
+      <strong>Consumo promedio:</strong> se mide con un medidor de enchufe durante una impresión
+      completa. La cama caliente se enciende y se apaga, así que el promedio queda muy por debajo de la
+      potencia de la fuente. Una impresora cerrada con ABS o ASA y cámara caliente consume bastante
+      más que una abierta con PLA.
+    </li>
+    <li>
+      <strong>Precio de la electricidad:</strong> toma el precio final por kWh de tu factura, con
+      cargos de distribución e impuestos, no solo el valor de la energía.
+    </li>
+    <li>
+      <strong>Vida útil de la impresora:</strong> las horas de impresión que esperas antes de
+      cambiarla. Si prefieres pensarlo en años: años × días por año × horas por día.
+    </li>
+    <li>
+      <strong>Tasa de fallas:</strong> cuéntala sobre tus últimas 50 o 100 impresiones. Los
+      materiales nuevos, las piezas altas y finas y las camas llenas fallan más que el promedio.
+    </li>
+  </ul>
+  <p>
+    Los valores con los que abre la calculadora son ejemplos para mostrar el método, no
+    recomendaciones. Reemplaza cada uno por el tuyo.
+  </p>
+
+  <h2>Errores comunes al poner precio a una impresión 3D</h2>
+  <ul>
+    <li>
+      <strong>Cobrar solo el filamento.</strong> En el ejemplo, el filamento es la cuarta parte del
+      costo. Vender a «tres veces el filamento» da 6,00 por una pieza que cuesta 7,90 fabricar.
+    </li>
+    <li>
+      <strong>Usar la potencia de la fuente.</strong> Una fuente de 350 W no significa 350 W de
+      consumo. Igual, exagerar el consumo cambia poco el total, y ese es el punto: la electricidad
+      casi nunca define el precio.
+    </li>
+    <li>
+      <strong>Contar el tiempo de impresión como mano de obra.</strong> Nadie se queda cinco horas
+      parado al lado de la impresora. El tiempo de máquina se cobra con el desgaste; tu hora, solo
+      por los minutos que de verdad trabajas en la pieza.
+    </li>
+    <li>
+      <strong>Confundir recargo con margen.</strong> Un recargo del 50 % es un margen del 33 %. Si
+      una plataforma se queda con el 10 % del precio de venta, esa comisión sale del margen, no del
+      recargo.
+    </li>
+    <li>
+      <strong>Ignorar las fallas.</strong> Un 10 % de fallas suma un 11 % a cada costo de impresión.
+      En impresiones largas es dinero de verdad.
+    </li>
+    <li>
+      <strong>Olvidar que la cantidad cambia la mano de obra.</strong> Diez piezas en una misma cama
+      no llevan diez veces la preparación. En un lote, carga los minutos de trabajo por pieza, no
+      por cama.
+    </li>
+  </ul>
+</ToolPage>

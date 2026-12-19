@@ -1,0 +1,26 @@
+---
+import TextPage from '../../components/TextPage.astro';
+import { SITE, REPO_URL } from '../../config/site';
+import { PAGES } from '../../i18n';
+---
+
+<TextPage locale="es" paths={PAGES.about} title="Acerca" description={`Quién hace ${SITE.name}, cómo se verifican las herramientas y cómo colaborar.`}>
+  <p>
+    {SITE.name} es un conjunto pequeño de herramientas gratis para impresión 3D FDM, hecho por
+    {SITE.author}, que diseña e imprime piezas y se cansó de las calculadoras que esconden sus
+    fórmulas o tapan el resultado con publicidad.
+  </p>
+  <h2>Cómo están hechas las herramientas</h2>
+  <ul>
+    <li>Todos los cálculos corren en tu navegador. No hay servidor, cuenta ni base de datos.</li>
+    <li>Cada fórmula está escrita en su página y cubierta por tests con casos resueltos a mano.</li>
+    <li>Los valores iniciales son ejemplos, están indicados como tales y se pueden cambiar todos.</li>
+    <li>Todo el sitio es código abierto con licencia MIT.</li>
+  </ul>
+  <h2>Ayuda a mejorarlo</h2>
+  <p>
+    ¿Encontraste un error o te falta una herramienta? Abre un issue o un pull request en
+    <a href={REPO_URL} rel="noopener">GitHub</a>. Las correcciones con fuente son especialmente
+    bienvenidas.
+  </p>
+</TextPage>
