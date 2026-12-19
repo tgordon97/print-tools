@@ -6,11 +6,10 @@
  * The public address of the site, without a trailing slash.
  * A deploy can override it with the SITE_URL build variable (used for the staging address).
  */
-const url = (typeof process !== 'undefined' && process.env?.SITE_URL) || 'https://print-tools.pages.dev';
+const url = (typeof process !== 'undefined' && process.env?.SITE_URL) || 'https://extrudekit.com';
 
 export const SITE = {
-  /** Provisional name until the domain is chosen. */
-  name: 'PrintTools',
+  name: 'ExtrudeKit',
   url,
   /**
    * Search engines are kept out while the site lives on a provisional *.workers.dev or

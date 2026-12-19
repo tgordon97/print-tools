@@ -1,4 +1,4 @@
-# PrintTools (provisional name)
+# ExtrudeKit
 
 Free, accurate tools for FDM 3D printing. Everything runs in the browser: no backend, no accounts, no tracking cookies. English at the root, Spanish under `/es/`.
 
