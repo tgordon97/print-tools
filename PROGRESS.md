@@ -43,3 +43,6 @@
 - Imagen para compartir (1200 × 630) por herramienta e idioma: `npm run og` las regenera en `public/og/`.
 - Anuncios preparados y apagados: `AdSlot.astro`, `ads.txt` y script de AdSense solo se activan con `ads.enabled` y el ID en `src/config/site.ts`. Falta el aviso de consentimiento (CMP), obligatorio antes de encenderlos para visitantes de Europa.
 - Borradores de lanzamiento en `launch/`. Nada publicado todavía.
+- `www` redirige con 301 al dominio sin www (regla en Cloudflare) y la dirección workers.dev quedó apagada (`workers_dev: false`).
+- IndexNow: clave publicada y 22 URLs enviadas (respuesta 202). Tras cada despliegue con páginas nuevas: `npm run build && npm run indexnow`.
+- Bing Webmaster: pendiente, necesita el inicio de sesión del dueño; después se importa el sitio desde Search Console.
