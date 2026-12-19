@@ -1,0 +1,12 @@
+---
+import EmbedPage from '../../components/EmbedPage.astro';
+import BoxGenerator from '../../components/BoxGenerator';
+import { GENERATOR_LABELS } from '../../i18n/generators';
+import { TOOLS } from '../../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'box')!;
+---
+
+<EmbedPage locale="en" tool={tool}>
+  <BoxGenerator client:load labels={GENERATOR_LABELS.en} embed />
+</EmbedPage>

@@ -1,0 +1,93 @@
+---
+import ToolPage from '../../components/ToolPage.astro';
+import BoxGenerator from '../../components/BoxGenerator';
+import { GENERATOR_LABELS } from '../../i18n/generators';
+import { TOOLS } from '../../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'box')!;
+const faqs = [
+  {
+    q: '¿Ingreso la medida interior o la exterior?',
+    a: 'La interior. Escribe el espacio que necesitas para lo que va dentro de la caja; el generador agrega las paredes y el piso alrededor y muestra la medida exterior junto a la vista previa, para que compruebes que entra en tu impresora y en el lugar donde irá la caja.',
+  },
+  {
+    q: '¿Cuánta holgura de tapa conviene usar?',
+    a: 'Depende de tu impresora, del filamento y del laminador, así que la respuesta honesta es medirla. 0,2 mm por lado es un punto de partida habitual en una impresora FDM bien calibrada. Si la tapa queda muy ajustada, sube de a 0,05 mm; si se cae, baja. El generador de prueba de tolerancias de este sitio te da ese número con una sola impresión pequeña.',
+  },
+  {
+    q: '¿La caja necesita soportes?',
+    a: 'No. El cuerpo se imprime con el piso sobre la cama y la abertura hacia arriba. La tapa se imprime invertida, con la cara plana sobre la cama y el borde hacia arriba. Ninguna de las dos piezas tiene voladizos.',
+  },
+  {
+    q: '¿Qué espesor de pared elijo?',
+    a: 'Un múltiplo del ancho de línea, para que el laminador llene la pared con perímetros enteros y sin un hueco fino en el medio. Con boquilla de 0,4 mm y líneas de 0,4 mm: 0,8 mm son dos líneas (uso liviano), 1,2 mm tres, 1,6 mm cuatro (resistente), 2,4 mm seis. Confírmalo en la vista previa de tu laminador.',
+  },
+  {
+    q: '¿El STL se puede imprimir tal cual?',
+    a: 'Cada archivo se verifica antes de la descarga como malla cerrada (manifold): cada arista compartida por exactamente dos triángulos, sin agujeros ni autointersecciones. Es lo que necesita un laminador para laminar sin reparar. Las unidades son milímetros.',
+  },
+  {
+    q: '¿Mis medidas se suben a algún servidor?',
+    a: 'No. El modelo se construye en tu navegador con WebAssembly. No se envía nada a un servidor y la herramienta sigue funcionando sin conexión una vez cargada la página.',
+  },
+];
+---
+
+<ToolPage
+  locale="es"
+  tool={tool}
+  title="Generador de cajas paramétricas — Caja STL a medida con tapa, gratis"
+  description="Generador gratis de cajas paramétricas: ingresa medida interior, espesor de pared y holgura de tapa, mira la vista 3D y descarga el STL listo para imprimir."
+  h1="Generador de cajas paramétricas"
+  lede="Escribe el espacio que necesitas adentro y descarga una caja con tapa a medida en STL. Sin CAD, sin registro, y con la malla verificada como imprimible antes de dártela."
+  faqTitle="Preguntas frecuentes"
+  faqs={faqs}
+>
+  <BoxGenerator slot="tool" client:load labels={GENERATOR_LABELS.es} />
+
+  <h2>Cómo se construye la caja</h2>
+  <p>Tú das el espacio interior. Todo lo demás sale de ahí:</p>
+  <pre class="formula">ancho exterior   = ancho interior + 2 × pared
+fondo exterior   = fondo interior + 2 × pared
+alto del cuerpo  = alto interior + piso
+alto cerrada     = alto interior + 2 × piso   (la tapa tiene el mismo espesor que el piso)
+borde de la tapa = medida interior − 2 × holgura, en ancho y en fondo</pre>
+  <p>
+    La tapa es una placa plana con un borde que entra en el cuerpo. El borde es lo que ubica la
+    tapa; la holgura es el espacio que queda entre el borde y la pared, de cada lado.
+  </p>
+
+  <h2>Ejemplo resuelto</h2>
+  <p>Los valores de ejemplo: 80 × 50 × 30 mm interior, pared de 1,6 mm, piso de 1,2 mm, holgura de 0,2 mm y borde de 5 mm.</p>
+  <table>
+    <tbody>
+      <tr><td>Ancho exterior</td><td>80 + 2 × 1,6</td><td class="n">83,2 mm</td></tr>
+      <tr><td>Fondo exterior</td><td>50 + 2 × 1,6</td><td class="n">53,2 mm</td></tr>
+      <tr><td>Alto del cuerpo</td><td>30 + 1,2</td><td class="n">31,2 mm</td></tr>
+      <tr><td>Alto cerrada</td><td>30 + 2 × 1,2</td><td class="n">32,4 mm</td></tr>
+      <tr><td>Borde de la tapa</td><td>80 − 0,4 por 50 − 0,4</td><td class="n">79,6 × 49,6 mm</td></tr>
+      <tr><td>Espacio libre bajo el borde</td><td>30 − 5</td><td class="n">25 mm</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Atención a la última fila: el borde ocupa lugar en la parte alta de la caja, junto a las
+    paredes. Si el contenido es tan alto como el interior y llega hasta las paredes, haz la caja
+    más alta en la profundidad del borde, o acorta el borde.
+  </p>
+
+  <h2>Cómo imprimirla</h2>
+  <ul>
+    <li><strong>Orientación.</strong> Deja las dos piezas como vienen en el archivo: piso del cuerpo hacia abajo, placa de la tapa hacia abajo. Sin soportes.</li>
+    <li><strong>Paredes.</strong> Ajusta la cantidad de perímetros para que la pared quede maciza: espesor de pared ÷ ancho de línea. El relleno solo importa para el piso y la placa de la tapa.</li>
+    <li><strong>Pie de elefante.</strong> Una primera capa aplastada ensancha un poco la base de la pieza. En la tapa eso cae en la placa, no en el borde, así que no afecta el encastre.</li>
+    <li><strong>Radio de esquina.</strong> Las esquinas redondeadas se imprimen con más suavidad que las vivas y se despegan menos de la cama. Con radio 0 quedan rectas.</li>
+  </ul>
+
+  <h2>Errores comunes</h2>
+  <ul>
+    <li><strong>Escribir la medida exterior.</strong> La caja sale más grande de lo esperado, en dos veces la pared. Revisa la medida exterior que aparece junto a la vista previa.</li>
+    <li><strong>Holgura cero.</strong> Dos superficies impresas diseñadas a la misma medida no entran una en la otra. Hasta una impresora bien calibrada necesita un espacio.</li>
+    <li><strong>Copiar la holgura de otra persona.</strong> El valor correcto cambia con la impresora, el material e incluso el color. Mide el tuyo una vez con una prueba de tolerancias.</li>
+    <li><strong>Una pared que no es múltiplo del ancho de línea.</strong> 1,0 mm con líneas de 0,4 mm deja un hueco de 0,2 mm que el laminador tiene que resolver como pueda. Usa 0,8 o 1,2 mm.</li>
+  </ul>
+</ToolPage>

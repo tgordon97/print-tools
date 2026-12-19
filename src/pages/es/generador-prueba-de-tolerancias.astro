@@ -1,0 +1,99 @@
+---
+import ToolPage from '../../components/ToolPage.astro';
+import ToleranceGenerator from '../../components/ToleranceGenerator';
+import { GENERATOR_LABELS } from '../../i18n/generators';
+import { TOOLS } from '../../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'tolerance')!;
+const faqs = [
+  {
+    q: '¿Qué es una prueba de tolerancias en impresión 3D?',
+    a: 'Una impresión pequeña con una fila de agujeros, cada uno un poco más grande que el anterior, y un perno de medida conocida. Pruebas el perno en cada agujero y anotas cuál da el ajuste que buscas. Eso te dice cuánta holgura diseñar en las piezas que tienen que encastrar en tu impresora.',
+  },
+  {
+    q: '¿La holgura es sobre el diámetro o por lado?',
+    a: 'Aquí es sobre el diámetro: el número grabado bajo cada agujero es el diámetro del agujero menos el del perno. Para el espacio por lado, divídelo por dos. Un agujero marcado 0,20 deja 0,10 mm alrededor del perno.',
+  },
+  {
+    q: '¿Por qué los agujeros impresos salen más pequeños que en el diseño?',
+    a: 'Sobre todo porque el agujero se lamina como un polígono con los vértices sobre el círculo, y porque el plástico fundido tira hacia adentro al depositarse en una curva cerrada y luego se contrae al enfriar. El efecto depende del material, la temperatura, la velocidad y el laminador; por eso una prueba en tu propio equipo vale más que una regla general.',
+  },
+  {
+    q: '¿Qué agujero elijo?',
+    a: 'Depende del uso. El agujero más pequeño donde el perno entra con presión firme de la mano es un ajuste a presión. El más pequeño donde desliza sin juego es un ajuste deslizante. Uno o dos pasos más da un ajuste suelto, para piezas que deben armarse con facilidad. Anota el número de cada uno.',
+  },
+  {
+    q: '¿Hay que reimprimirla con cada filamento?',
+    a: 'Si el encastre importa, sí: reimprime al cambiar de material, y conviene comprobar una marca nueva o un color muy distinto. La prueba usa poco plástico, así que es un seguro barato antes de una impresión larga.',
+  },
+  {
+    q: '¿Sirve el resultado para formas que no son pernos redondos?',
+    a: 'Como punto de partida. Las caras planas que deslizan, como la tapa de una caja, suelen aceptar un espacio por lado parecido, pero las caras largas acumulan pequeños errores y pueden pedir un poco más. Los agujeros verticales (impresos con el eje en Z, como en esta prueba) tampoco se comportan igual que los horizontales.',
+  },
+];
+---
+
+<ToolPage
+  locale="es"
+  tool={tool}
+  title="Generador de prueba de tolerancias — STL de holguras a medida, gratis"
+  description="Generador gratis de prueba de tolerancias para impresión 3D: elige diámetro del perno, rango de holguras y pasos, y descarga el STL con las holguras grabadas."
+  h1="Generador de prueba de tolerancias"
+  lede="Arma una prueba de holguras con el diámetro de perno que usas de verdad y los pasos que te interesan. Imprímela una vez y lee qué holgura necesita tu impresora para cada tipo de ajuste."
+  faqTitle="Preguntas frecuentes"
+  faqs={faqs}
+>
+  <ToleranceGenerator slot="tool" client:load labels={GENERATOR_LABELS.es} />
+
+  <h2>Qué obtienes</h2>
+  <p>
+    Una placa con una fila de agujeros pasantes y un perno de prueba. Cada agujero mide el diámetro
+    del perno más una holgura, y la holgura está grabada debajo en milímetros:
+  </p>
+  <pre class="formula">diámetro del agujero  = diámetro del perno + holgura
+holgura del agujero n = holgura más pequeña + (n − 1) × paso
+espacio por lado      = holgura ÷ 2</pre>
+  <p>
+    Los agujeros tienen un chaflán de 0,4 mm en ambas caras, para que una primera capa aplastada
+    (pie de elefante) no decida el resultado, y el perno tiene la punta biselada y una base para
+    sujetarlo.
+  </p>
+
+  <h2>Ejemplo resuelto</h2>
+  <p>Los valores de ejemplo: perno de 8 mm, holguras desde 0,10 mm en pasos de 0,05 mm, seis agujeros.</p>
+  <table>
+    <thead><tr><th>Grabado</th><th>Diámetro del agujero</th><th class="n">Espacio por lado</th></tr></thead>
+    <tbody>
+      <tr><td>0,10</td><td>8,10 mm</td><td class="n">0,05 mm</td></tr>
+      <tr><td>0,15</td><td>8,15 mm</td><td class="n">0,075 mm</td></tr>
+      <tr><td>0,20</td><td>8,20 mm</td><td class="n">0,10 mm</td></tr>
+      <tr><td>0,25</td><td>8,25 mm</td><td class="n">0,125 mm</td></tr>
+      <tr><td>0,30</td><td>8,30 mm</td><td class="n">0,15 mm</td></tr>
+      <tr><td>0,35</td><td>8,35 mm</td><td class="n">0,175 mm</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Cómo hacer la prueba</h2>
+  <ol>
+    <li>Imprime la placa y el perno juntos, con el perfil, el material y la altura de capa que usas en piezas reales. No escales el archivo.</li>
+    <li>Deja que las dos piezas lleguen a temperatura ambiente. El plástico tibio encastra distinto.</li>
+    <li>Prueba el perno en cada agujero, empezando por el más grande y empujando solo con la mano.</li>
+    <li>Anota tres números: el agujero más pequeño donde entra (ajuste a presión), el más pequeño donde desliza sin juego (ajuste deslizante) y aquel donde pasa libre (ajuste suelto).</li>
+    <li>Si el perno entra en todos o en ninguno, cambia la holgura más pequeña e imprime de nuevo. Un paso más fino (0,02 mm) alrededor del agujero interesante afina el resultado.</li>
+  </ol>
+
+  <h2>Cómo usar el resultado</h2>
+  <p>
+    Suma la holgura al agujero o réstala del eje, pero no las dos cosas. Para una pieza que desliza
+    sobre caras planas, como la tapa de una caja, usa el espacio por lado: un agujero marcado 0,20
+    equivale a 0,10 mm por lado.
+  </p>
+
+  <h2>Errores comunes</h2>
+  <ul>
+    <li><strong>Probar con un perfil e imprimir con otro.</strong> La altura de capa, la velocidad, la temperatura y el flujo mueven el resultado. Prueba con los ajustes que vas a usar.</li>
+    <li><strong>Medir el perno en vez de probarlo.</strong> La lectura del calibre sobre el perno no dice cómo se comporta un agujero impreso; el encastre sí.</li>
+    <li><strong>Corregir a la vez con la compensación de agujeros del laminador y con holgura en el diseño.</strong> Elige un solo lugar donde corregir, o las dos se suman.</li>
+    <li><strong>Suponer que los agujeros horizontales se comportan igual.</strong> Un agujero impreso acostado se cae en la parte de arriba y necesita su propia tolerancia.</li>
+  </ul>
+</ToolPage>

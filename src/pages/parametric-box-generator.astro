@@ -1,0 +1,93 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import BoxGenerator from '../components/BoxGenerator';
+import { GENERATOR_LABELS } from '../i18n/generators';
+import { TOOLS } from '../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'box')!;
+const faqs = [
+  {
+    q: 'Do I enter the inside or the outside size?',
+    a: 'The inside. Type the space you need for what goes in the box; the generator adds the walls and the floor around it and shows the outside size next to the preview, so you can check it fits your printer and the place where the box will live.',
+  },
+  {
+    q: 'How much lid clearance should I use?',
+    a: 'It depends on your printer, filament and slicer settings, so the honest answer is to measure it. 0.2 mm per side is a common starting point on a tuned FDM printer. If the lid is too tight go up in steps of 0.05 mm; if it falls off, go down. The tolerance test generator on this site gives you the number in one small print.',
+  },
+  {
+    q: 'Does the box need supports?',
+    a: 'No. The body prints with its floor on the bed and the open side up. The lid prints upside down, flat face on the bed and lip pointing up. Neither has overhangs.',
+  },
+  {
+    q: 'What wall thickness should I pick?',
+    a: 'A multiple of your line width, so the slicer fills the wall with whole perimeters and no thin gap in the middle. With a 0.4 mm nozzle and 0.4 mm lines: 0.8 mm is two lines (light duty), 1.2 mm three, 1.6 mm four (sturdy), 2.4 mm six. Check the preview in your slicer to confirm.',
+  },
+  {
+    q: 'Is the STL really printable as is?',
+    a: 'Every file is checked before download to be a closed (manifold) mesh: every edge shared by exactly two triangles, no holes and no self-intersections. That is what slicers need to slice without repair. Units are millimetres.',
+  },
+  {
+    q: 'Are my dimensions uploaded anywhere?',
+    a: 'No. The model is built in your browser with WebAssembly. Nothing is sent to a server, and the tool keeps working offline once the page has loaded.',
+  },
+];
+---
+
+<ToolPage
+  locale="en"
+  tool={tool}
+  title="Parametric Box Generator — Custom STL Box with Lid, Free"
+  description="Free parametric box generator: enter the inside size, wall thickness and lid clearance, preview in 3D and download a ready-to-print STL box with a fitted lid."
+  h1="Parametric Box Generator"
+  lede="Type the space you need inside, and download a box with a fitted lid as STL. No CAD, no sign-up, and the mesh is checked to be printable before you get it."
+  faqTitle="Frequently asked questions"
+  faqs={faqs}
+>
+  <BoxGenerator slot="tool" client:load labels={GENERATOR_LABELS.en} />
+
+  <h2>How the box is built</h2>
+  <p>You give the inside space. Everything else follows from it:</p>
+  <pre class="formula">outside width  = inside width  + 2 × wall
+outside depth  = inside depth  + 2 × wall
+body height    = inside height + floor
+closed height  = inside height + 2 × floor   (the lid plate is as thick as the floor)
+lid lip        = inside size − 2 × clearance, on width and on depth</pre>
+  <p>
+    The lid is a flat plate with a lip that drops into the body. The lip is what locates the lid;
+    the clearance is the gap left between the lip and the wall on each side.
+  </p>
+
+  <h2>Worked example</h2>
+  <p>The example values: 80 × 50 × 30 mm inside, 1.6 mm walls, 1.2 mm floor, 0.2 mm clearance, 5 mm lip.</p>
+  <table>
+    <tbody>
+      <tr><td>Outside width</td><td>80 + 2 × 1.6</td><td class="n">83.2 mm</td></tr>
+      <tr><td>Outside depth</td><td>50 + 2 × 1.6</td><td class="n">53.2 mm</td></tr>
+      <tr><td>Body height</td><td>30 + 1.2</td><td class="n">31.2 mm</td></tr>
+      <tr><td>Closed height</td><td>30 + 2 × 1.2</td><td class="n">32.4 mm</td></tr>
+      <tr><td>Lid lip</td><td>80 − 0.4 by 50 − 0.4</td><td class="n">79.6 × 49.6 mm</td></tr>
+      <tr><td>Space left under the lip</td><td>30 − 5</td><td class="n">25 mm</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Note the last row: the lip takes room at the top of the box, near the walls. If the contents
+    are as tall as the inside height and reach the walls, make the box taller by the lip depth or
+    shorten the lip.
+  </p>
+
+  <h2>Printing it</h2>
+  <ul>
+    <li><strong>Orientation.</strong> Leave both parts as they come in the file: body floor down, lid plate down. No supports.</li>
+    <li><strong>Walls.</strong> Set the number of perimeters so the wall is solid: wall thickness ÷ line width. Infill then only matters for the floor and the lid plate.</li>
+    <li><strong>Elephant foot.</strong> A squashed first layer makes the bottom of a print slightly wider. On the lid that is the plate, not the lip, so it does not affect the fit.</li>
+    <li><strong>Corner radius.</strong> Rounded corners print more smoothly than sharp ones and are less prone to lifting off the bed. A radius of 0 gives square corners.</li>
+  </ul>
+
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><strong>Typing the outside size.</strong> The box will come out bigger than expected by twice the wall. Check the outside size shown next to the preview.</li>
+    <li><strong>Zero clearance.</strong> Two printed surfaces designed to the same size do not slide into each other. Even a well tuned printer needs a gap.</li>
+    <li><strong>Copying someone else's clearance.</strong> The right value changes with printer, material and even colour. Measure yours once with a tolerance test.</li>
+    <li><strong>A wall that is not a multiple of the line width.</strong> 1.0 mm with 0.4 mm lines leaves a 0.2 mm gap the slicer has to fudge. Use 0.8 or 1.2 mm.</li>
+  </ul>
+</ToolPage>

@@ -1,0 +1,98 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import ToleranceGenerator from '../components/ToleranceGenerator';
+import { GENERATOR_LABELS } from '../i18n/generators';
+import { TOOLS } from '../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'tolerance')!;
+const faqs = [
+  {
+    q: 'What is a tolerance test in 3D printing?',
+    a: 'A small print with a row of holes, each slightly bigger than the last, and a pin of a known size. You try the pin in every hole and note which one gives the fit you want. That tells you how much clearance to design into parts that must fit together on your printer.',
+  },
+  {
+    q: 'Is the clearance on the diameter or per side?',
+    a: 'On the diameter here: the number engraved under each hole is hole diameter minus pin diameter. For the gap per side, halve it. A hole marked 0.20 leaves 0.10 mm of gap all around the pin.',
+  },
+  {
+    q: 'Why do printed holes come out smaller than designed?',
+    a: 'Mostly because a hole is sliced as a polygon whose corners sit on the circle, and because molten plastic pulls inwards as it is laid around a tight curve and then shrinks while cooling. The effect depends on material, temperature, speed and slicer, which is why a test on your own setup beats a rule of thumb.',
+  },
+  {
+    q: 'Which hole should I pick?',
+    a: 'It depends on the job. The smallest hole the pin enters with firm hand pressure is a press fit. The smallest one it slides through without play is a sliding fit. One or two steps bigger gives a loose fit for parts that must go together easily. Write down the number for each.',
+  },
+  {
+    q: 'Do I need to reprint it for every filament?',
+    a: 'For work where fit matters, yes: reprint when you change material, and it is worth checking a new brand or a very different colour. The test uses little plastic, so it is cheap insurance before a long print.',
+  },
+  {
+    q: 'Can I use the result for shapes other than round pins?',
+    a: 'As a starting point. Flat sliding faces, such as a box lid, usually tolerate a similar gap per side, but long faces add up small errors and may need a little more. Vertical holes (printed with the axis along Z, as in this test) also behave differently from horizontal ones.',
+  },
+];
+---
+
+<ToolPage
+  locale="en"
+  tool={tool}
+  title="Tolerance Test Generator — Custom Clearance Test STL, Free"
+  description="Free 3D printer tolerance test generator: choose pin diameter, clearance range and steps, preview in 3D and download a labelled clearance test STL."
+  h1="Tolerance Test Generator"
+  lede="Make a clearance test for the pin size you actually use, with the steps you care about. Print it once and read off the clearance your printer needs for each kind of fit."
+  faqTitle="Frequently asked questions"
+  faqs={faqs}
+>
+  <ToleranceGenerator slot="tool" client:load labels={GENERATOR_LABELS.en} />
+
+  <h2>What you get</h2>
+  <p>
+    A plate with a row of through-holes and one test pin. Every hole is the pin diameter plus a
+    clearance, and the clearance is engraved under it in millimetres:
+  </p>
+  <pre class="formula">hole diameter       = pin diameter + clearance
+clearance of hole n = smallest clearance + (n − 1) × step
+gap per side        = clearance ÷ 2</pre>
+  <p>
+    The holes have a 0.4 mm chamfer on both faces, so a squashed first layer (elephant foot) does
+    not decide the result, and the pin has a chamfered tip and a flange to hold it by.
+  </p>
+
+  <h2>Worked example</h2>
+  <p>The example values: 8 mm pin, clearances from 0.10 mm in steps of 0.05 mm, six holes.</p>
+  <table>
+    <thead><tr><th>Engraved</th><th>Hole diameter</th><th class="n">Gap per side</th></tr></thead>
+    <tbody>
+      <tr><td>0.10</td><td>8.10 mm</td><td class="n">0.05 mm</td></tr>
+      <tr><td>0.15</td><td>8.15 mm</td><td class="n">0.075 mm</td></tr>
+      <tr><td>0.20</td><td>8.20 mm</td><td class="n">0.10 mm</td></tr>
+      <tr><td>0.25</td><td>8.25 mm</td><td class="n">0.125 mm</td></tr>
+      <tr><td>0.30</td><td>8.30 mm</td><td class="n">0.15 mm</td></tr>
+      <tr><td>0.35</td><td>8.35 mm</td><td class="n">0.175 mm</td></tr>
+    </tbody>
+  </table>
+
+  <h2>How to run the test</h2>
+  <ol>
+    <li>Print the plate and the pin together, with the profile, material and layer height you use for real parts. Do not scale the file.</li>
+    <li>Let both cool to room temperature. Warm plastic fits differently.</li>
+    <li>Try the pin in each hole, starting from the biggest, pushing by hand only.</li>
+    <li>Note three numbers: the smallest hole it enters at all (press fit), the smallest it slides through without play (sliding fit), and the one where it drops through freely (loose fit).</li>
+    <li>If the pin enters every hole or none, change the smallest clearance and print again. A finer step (0.02 mm) around the interesting hole narrows it down.</li>
+  </ol>
+
+  <h2>Using the result</h2>
+  <p>
+    Add the clearance to the hole, or take it off the shaft, but not both. For a part that slides
+    along flat faces, such as the lid of a box, use the gap per side: a hole marked 0.20 means
+    0.10 mm per side.
+  </p>
+
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><strong>Testing with one profile and printing with another.</strong> Layer height, speed, temperature and flow all move the result. Test with the settings you will use.</li>
+    <li><strong>Measuring the pin instead of trying it.</strong> A caliper reading of the pin does not tell you how a printed hole behaves; the fit does.</li>
+    <li><strong>Fixing a bad fit with slicer hole compensation and design clearance at once.</strong> Pick one place to correct, or the two add up.</li>
+    <li><strong>Assuming horizontal holes behave the same.</strong> A hole printed lying down sags at the top and needs its own allowance.</li>
+  </ul>
+</ToolPage>

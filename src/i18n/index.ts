@@ -51,6 +51,26 @@ export const TOOLS: ToolMeta[] = [
       es: 'Averigua la velocidad máxima que tu hotend puede alimentar según boquilla, ancho de línea y altura de capa, y comprueba si una velocidad supera el límite.',
     },
   },
+  {
+    id: 'tolerance',
+    paths: { en: '/tolerance-test-generator/', es: '/es/generador-prueba-de-tolerancias/' },
+    embedPaths: { en: '/embed/tolerance-test-generator/', es: '/es/embed/generador-prueba-de-tolerancias/' },
+    name: { en: 'Tolerance Test Generator', es: 'Generador de prueba de tolerancias' },
+    blurb: {
+      en: 'Generate a clearance test STL for your own pin size and steps, print it once and read off the clearance your printer needs for a snug or loose fit.',
+      es: 'Genera un STL de prueba de holguras con tu diámetro y tus pasos, imprímelo una vez y lee qué holgura necesita tu impresora para un encastre firme o suelto.',
+    },
+  },
+  {
+    id: 'box',
+    paths: { en: '/parametric-box-generator/', es: '/es/generador-de-cajas-parametricas/' },
+    embedPaths: { en: '/embed/parametric-box-generator/', es: '/es/embed/generador-de-cajas-parametricas/' },
+    name: { en: 'Parametric Box Generator', es: 'Generador de cajas paramétricas' },
+    blurb: {
+      en: 'Type the inside size you need and download a ready-to-print box with a fitted lid as STL. Rounded corners, your wall thickness, your lid clearance.',
+      es: 'Escribe la medida interior que necesitas y descarga una caja con tapa a medida en STL, lista para imprimir. Esquinas redondeadas, tu espesor de pared y tu holgura de tapa.',
+    },
+  },
 ];
 
 export const PAGES = {

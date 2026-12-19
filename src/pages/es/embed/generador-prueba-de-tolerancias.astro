@@ -1,0 +1,12 @@
+---
+import EmbedPage from '../../../components/EmbedPage.astro';
+import ToleranceGenerator from '../../../components/ToleranceGenerator';
+import { GENERATOR_LABELS } from '../../../i18n/generators';
+import { TOOLS } from '../../../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'tolerance')!;
+---
+
+<EmbedPage locale="es" tool={tool}>
+  <ToleranceGenerator client:load labels={GENERATOR_LABELS.es} embed />
+</EmbedPage>
