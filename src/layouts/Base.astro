@@ -29,6 +29,7 @@ const canonical = abs(paths[locale]);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {!embed && !SITE.indexable && <meta name="robots" content="noindex, follow" />}
     {
       embed ? (
         <meta name="robots" content="noindex, follow" />

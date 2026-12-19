@@ -2,11 +2,21 @@
  * Single source of truth for everything brand- or account-specific.
  * Change the name or domain here and nothing else needs to be touched.
  */
+/**
+ * The public address of the site, without a trailing slash.
+ * A deploy can override it with the SITE_URL build variable (used for the staging address).
+ */
+const url = (typeof process !== 'undefined' && process.env?.SITE_URL) || 'https://print-tools.pages.dev';
+
 export const SITE = {
   /** Provisional name until the domain is chosen. */
   name: 'PrintTools',
-  /** Provisional URL. Replace with the final domain (no trailing slash). */
-  url: 'https://print-tools.pages.dev',
+  url,
+  /**
+   * Search engines are kept out while the site lives on a provisional *.workers.dev or
+   * *.pages.dev address, so the final domain is the only one that ever gets indexed.
+   */
+  indexable: !/\.(workers|pages)\.dev$/.test(new URL(url).hostname),
   author: 'Tomás',
   github: {
     owner: 'tgordon97',
@@ -32,6 +42,6 @@ export const SITE = {
     category: 'Comments',
     categoryId: '',
   },
-} as const;
+};
 
 export const REPO_URL = `https://github.com/${SITE.github.owner}/${SITE.github.repo}`;
