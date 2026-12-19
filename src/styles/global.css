@@ -177,3 +177,5 @@ h1 { font-size: clamp(1.6rem, 4.5vw, 2.25rem); line-height: 1.15; font-weight: 7
 .verdict.is-bad { border-color: var(--danger); }
 .verdict.is-bad::before { content: '✕ '; color: var(--danger); }
 select.field-input { appearance: auto; }
+
+.prose ul.card-list { list-style: none; padding-left: 0; }
