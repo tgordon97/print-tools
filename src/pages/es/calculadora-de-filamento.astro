@@ -1,0 +1,116 @@
+---
+import ToolPage from '../../components/ToolPage.astro';
+import FilamentCalculator from '../../components/FilamentCalculator';
+import { FILAMENT_LABELS } from '../../i18n/filament';
+import { TOOLS } from '../../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'filament')!;
+const faqs = [
+  {
+    q: '¿Cuántos metros de filamento tiene una bobina de 1 kg?',
+    a: 'Depende del material y del diámetro. Una bobina de 1 kg de PLA de 1,75 mm tiene unos 335 m. El mismo peso de PETG son unos 327 m, de ABS unos 400 m y de TPU unos 344 m, porque cambia la densidad. En 2,85 mm, 1 kg de PLA son apenas unos 126 m.',
+  },
+  {
+    q: '¿Cómo se pasa de metros de filamento a gramos?',
+    a: 'Se multiplica la sección del filamento por el largo para obtener el volumen, y el volumen por la densidad. En 1,75 mm la sección es 2,405 mm², así que un metro de PLA (1,24 g/cm³) pesa 2,98 g. Diez metros pesan 29,8 g.',
+  },
+  {
+    q: '¿Cómo saber cuánto filamento queda en una bobina?',
+    a: 'Se pesa la bobina en una balanza de cocina y se le resta el peso del carrete vacío. Lo que queda es filamento. El peso del carrete depende de la marca y de si es de plástico o de cartón, así que lo confiable es pesar uno de la misma marca cuando se termina y anotar el número.',
+  },
+  {
+    q: '¿La tolerancia del diámetro cambia el resultado?',
+    a: 'Un poco. El peso depende del cuadrado del diámetro: un filamento que mide 1,72 mm en vez de 1,75 mm pesa cerca de un 3,4 % menos por metro. El peso es lo que se paga y lo que el laminador informa con precisión, así que conviene trabajar en gramos y tomar el largo como aproximado.',
+  },
+  {
+    q: '¿El filamento de 2,85 mm es lo mismo que el de 3 mm?',
+    a: 'El filamento que se vende como de 3 mm casi siempre es de 2,85 mm. Uno de 3,00 mm reales lleva cerca de un 11 % más de material por metro que uno de 2,85 mm, así que conviene elegir el valor que mida un calibre sobre tu bobina.',
+  },
+  {
+    q: '¿Por qué el laminador da un largo distinto al de esta calculadora?',
+    a: 'Los dos usan la misma fórmula, así que la diferencia viene de una densidad o un diámetro distintos. Revisa el perfil de filamento del laminador: muchos traen una densidad genérica que no coincide con la marca que estás usando.',
+  },
+];
+---
+
+<ToolPage
+  locale="es"
+  tool={tool}
+  title="Calculadora de filamento — Gramos a metros, costo y resto de bobina"
+  description="Calculadora de filamento gratis: pasa de gramos a metros para PLA, PETG, ABS, TPU y más, obtén el costo y averigua cuánto filamento queda en tu bobina."
+  h1="Calculadora de filamento"
+  lede="Convierte peso de filamento a metros y costo para cualquier material y diámetro, y averigua cuánto queda en una bobina a partir de su peso en la balanza."
+  faqTitle="Preguntas frecuentes"
+  faqs={faqs}
+>
+  <FilamentCalculator slot="tool" client:load labels={FILAMENT_LABELS.es} />
+
+  <h2>Cómo se relacionan el peso y el largo del filamento</h2>
+  <p>
+    El filamento es un cilindro largo. Su volumen es la sección por el largo, y su peso es ese
+    volumen por la densidad del plástico.
+  </p>
+  <pre class="formula">sección (mm²)    = π × (diámetro ÷ 2)²
+gramos por metro = sección (mm²) × densidad (g/cm³)
+largo (m)        = peso (g) ÷ gramos por metro
+costo            = peso (g) ÷ 1000 × precio por kg</pre>
+  <p>
+    Las unidades cierran solas: un metro de filamento tiene un volumen igual a la sección en mm² por
+    1000 mm, y 1000 mm³ son 1 cm³. Entonces la sección en mm² es también el volumen de un metro en
+    cm³, y al multiplicarla por g/cm³ da directamente gramos por metro.
+  </p>
+
+  <h2>Ejemplo resuelto</h2>
+  <p>¿Cuánto miden 100 g de PLA de 1,75 mm y cuánto cuestan de una bobina de 1 kg que vale 20?</p>
+  <table>
+    <tbody>
+      <tr><td>Sección</td><td>π × 0,875²</td><td class="n">2,405 mm²</td></tr>
+      <tr><td>Gramos por metro</td><td>2,405 × 1,24</td><td class="n">2,98 g</td></tr>
+      <tr><td>Largo</td><td>100 ÷ 2,98</td><td class="n">33,5 m</td></tr>
+      <tr><td>Costo</td><td>100 ÷ 1000 × 20</td><td class="n">2,00</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Metros en una bobina de 1 kg, por material</h2>
+  <p>Calculado con las densidades típicas que usa esta herramienta. Tu marca puede variar unos puntos.</p>
+  <table>
+    <thead>
+      <tr><th>Material</th><th class="n">Densidad</th><th class="n">1,75 mm</th><th class="n">2,85 mm</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>PLA</td><td class="n">1,24</td><td class="n">335 m</td><td class="n">126 m</td></tr>
+      <tr><td>PETG</td><td class="n">1,27</td><td class="n">327 m</td><td class="n">123 m</td></tr>
+      <tr><td>ABS</td><td class="n">1,04</td><td class="n">400 m</td><td class="n">151 m</td></tr>
+      <tr><td>ASA</td><td class="n">1,07</td><td class="n">389 m</td><td class="n">146 m</td></tr>
+      <tr><td>TPU</td><td class="n">1,21</td><td class="n">344 m</td><td class="n">130 m</td></tr>
+      <tr><td>Nylon (PA6)</td><td class="n">1,14</td><td class="n">365 m</td><td class="n">138 m</td></tr>
+      <tr><td>PC</td><td class="n">1,20</td><td class="n">346 m</td><td class="n">131 m</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Las densidades son valores típicos de fichas técnicas de fabricantes. Los filamentos con carga
+    (fibra de carbono, fibra de vidrio, madera, metal) y los espumados o tipo seda pueden alejarse
+    mucho de estos números: usa la densidad de la ficha de tu bobina.
+  </p>
+
+  <h2>Errores comunes</h2>
+  <ul>
+    <li>
+      <strong>Creer que todas las bobinas de 1 kg miden lo mismo.</strong> Un kilo de ABS es casi un
+      20 % más largo que un kilo de PLA. Si la impresora o el laminador llevan la cuenta por largo,
+      al cambiar de material hay que cambiar el número.
+    </li>
+    <li>
+      <strong>Olvidar el carrete vacío.</strong> Una bobina llena de «1 kg» pesa bastante más de
+      1 kg en la balanza. Si no se resta nada, parece que queda filamento que no hay.
+    </li>
+    <li>
+      <strong>Confiar en un peso genérico de carrete.</strong> Entre carretes de cartón y de
+      plástico de distintas marcas hay bastante más de 100 g de diferencia. Pesa el tuyo.
+    </li>
+    <li>
+      <strong>Apurar la bobina hasta el último gramo.</strong> Conviene dejar margen: las últimas
+      vueltas vienen muy curvadas y la estimación del laminador no incluye todas las purgas.
+    </li>
+  </ul>
+</ToolPage>

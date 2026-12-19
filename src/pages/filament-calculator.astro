@@ -1,0 +1,116 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import FilamentCalculator from '../components/FilamentCalculator';
+import { FILAMENT_LABELS } from '../i18n/filament';
+import { TOOLS } from '../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'filament')!;
+const faqs = [
+  {
+    q: 'How many metres of filament are in a 1 kg spool?',
+    a: 'It depends on the material and the diameter. A 1 kg spool of 1.75 mm PLA holds about 335 m. The same weight of PETG is about 327 m, ABS about 400 m and TPU about 344 m, because their densities differ. In 2.85 mm, 1 kg of PLA is only about 126 m.',
+  },
+  {
+    q: 'How do I convert filament length to weight?',
+    a: 'Multiply the cross-section of the filament by the length to get the volume, then multiply by the density. For 1.75 mm filament the cross-section is 2.405 mm², so one metre of PLA (1.24 g/cm³) weighs 2.98 g. Ten metres weigh 29.8 g.',
+  },
+  {
+    q: 'How do I know how much filament is left on a spool?',
+    a: 'Weigh the spool on a kitchen scale and subtract the weight of the empty spool. What remains is filament. The empty spool weight depends on the brand and on whether it is plastic or cardboard, so the reliable way is to weigh one of the same brand when you finish it and write the number down.',
+  },
+  {
+    q: 'Does the diameter tolerance of the filament change the result?',
+    a: 'Slightly. Weight depends on the square of the diameter, so filament that measures 1.72 mm instead of 1.75 mm is about 3.4% lighter per metre. Weight is what you pay for and what the slicer reports reliably, so use weight whenever you can and treat length as approximate.',
+  },
+  {
+    q: 'Is 2.85 mm filament the same as 3 mm?',
+    a: 'Filament sold as 3 mm is in practice almost always 2.85 mm. A true 3.00 mm filament carries about 11% more material per metre than 2.85 mm, so pick the value that matches what a caliper measures on your spool.',
+  },
+  {
+    q: 'Why does my slicer report a different length than this calculator?',
+    a: 'Both use the same formula, so a difference means a different density or diameter setting. Check the filament profile in the slicer: many profiles ship with a generic density that does not match the brand you are using.',
+  },
+];
+---
+
+<ToolPage
+  locale="en"
+  tool={tool}
+  title="Filament Calculator — Weight to Length, Cost and Spool Left"
+  description="Free filament calculator: convert grams to metres for PLA, PETG, ABS, TPU and more, get the cost, and find out how much filament is left on your spool."
+  h1="Filament Calculator"
+  lede="Convert filament weight to length and cost for any material and diameter, and find out how much is left on a spool from its weight on the scale."
+  faqTitle="Frequently asked questions"
+  faqs={faqs}
+>
+  <FilamentCalculator slot="tool" client:load labels={FILAMENT_LABELS.en} />
+
+  <h2>How filament weight and length are related</h2>
+  <p>
+    Filament is a long cylinder. Its volume is the cross-section times the length, and its weight is
+    that volume times the density of the plastic.
+  </p>
+  <pre class="formula">cross-section (mm²) = π × (diameter ÷ 2)²
+grams per metre     = cross-section (mm²) × density (g/cm³)
+length (m)          = weight (g) ÷ grams per metre
+cost                = weight (g) ÷ 1000 × price per kg</pre>
+  <p>
+    The units work out neatly: one metre of filament has a volume of the cross-section in mm² times
+    1000 mm, and 1000 mm³ is 1 cm³. So the cross-section in mm² is also the volume of one metre in
+    cm³, and multiplying it by g/cm³ gives grams per metre directly.
+  </p>
+
+  <h2>Worked example</h2>
+  <p>How long is 100 g of 1.75 mm PLA, and what does it cost from a 20 spool of 1 kg?</p>
+  <table>
+    <tbody>
+      <tr><td>Cross-section</td><td>π × 0.875²</td><td class="n">2.405 mm²</td></tr>
+      <tr><td>Grams per metre</td><td>2.405 × 1.24</td><td class="n">2.98 g</td></tr>
+      <tr><td>Length</td><td>100 ÷ 2.98</td><td class="n">33.5 m</td></tr>
+      <tr><td>Cost</td><td>100 ÷ 1000 × 20</td><td class="n">2.00</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Metres in a 1 kg spool, by material</h2>
+  <p>Calculated with the typical densities used by this tool. Your brand may differ by a few percent.</p>
+  <table>
+    <thead>
+      <tr><th>Material</th><th class="n">Density</th><th class="n">1.75 mm</th><th class="n">2.85 mm</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>PLA</td><td class="n">1.24</td><td class="n">335 m</td><td class="n">126 m</td></tr>
+      <tr><td>PETG</td><td class="n">1.27</td><td class="n">327 m</td><td class="n">123 m</td></tr>
+      <tr><td>ABS</td><td class="n">1.04</td><td class="n">400 m</td><td class="n">151 m</td></tr>
+      <tr><td>ASA</td><td class="n">1.07</td><td class="n">389 m</td><td class="n">146 m</td></tr>
+      <tr><td>TPU</td><td class="n">1.21</td><td class="n">344 m</td><td class="n">130 m</td></tr>
+      <tr><td>Nylon (PA6)</td><td class="n">1.14</td><td class="n">365 m</td><td class="n">138 m</td></tr>
+      <tr><td>PC</td><td class="n">1.20</td><td class="n">346 m</td><td class="n">131 m</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Densities are typical values from manufacturer technical datasheets. Filled filaments (carbon
+    fibre, glass fibre, wood, metal) and foaming or silk blends can be far from these numbers: enter
+    the density from the datasheet of your spool.
+  </p>
+
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>
+      <strong>Assuming every 1 kg spool has the same length.</strong> A kilogram of ABS is almost 20%
+      longer than a kilogram of PLA. If a printer or slicer tracks filament by length, a material
+      change needs a new number.
+    </li>
+    <li>
+      <strong>Forgetting the empty spool.</strong> A full "1 kg" spool weighs noticeably more than
+      1 kg on the scale. Subtracting nothing makes you think you have filament you do not have.
+    </li>
+    <li>
+      <strong>Trusting a generic empty-spool weight.</strong> Cardboard and plastic spools from
+      different brands differ by well over 100 g. Weigh your own.
+    </li>
+    <li>
+      <strong>Running a spool to the last gram.</strong> Leave a margin: the last turns are tightly
+      curled and the slicer's estimate does not include every purge line.
+    </li>
+  </ul>
+</ToolPage>

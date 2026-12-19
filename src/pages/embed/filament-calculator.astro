@@ -1,0 +1,12 @@
+---
+import EmbedPage from '../../components/EmbedPage.astro';
+import FilamentCalculator from '../../components/FilamentCalculator';
+import { FILAMENT_LABELS } from '../../i18n/filament';
+import { TOOLS } from '../../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'filament')!;
+---
+
+<EmbedPage locale="en" tool={tool}>
+  <FilamentCalculator client:load labels={FILAMENT_LABELS.en} embed />
+</EmbedPage>

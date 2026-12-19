@@ -170,3 +170,10 @@ h1 { font-size: clamp(1.6rem, 4.5vw, 2.25rem); line-height: 1.15; font-weight: 7
   .quote-sheet th:nth-child(n + 2), .quote-sheet td:nth-child(n + 2), .quote-sheet tfoot td:last-child { text-align: right; }
   .quote-sheet tr.strong td { font-weight: 700; font-size: 14pt; border-bottom: 0; }
 }
+
+.verdict { margin: 0.75rem 0 0; padding: 0.6rem 0.75rem; border-radius: 8px; font-weight: 600; font-size: 0.93rem; border: 1px solid var(--line); }
+.verdict.is-ok { border-color: var(--c-5); }
+.verdict.is-ok::before { content: '✓ '; color: var(--c-5); }
+.verdict.is-bad { border-color: var(--danger); }
+.verdict.is-bad::before { content: '✕ '; color: var(--danger); }
+select.field-input { appearance: auto; }

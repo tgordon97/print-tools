@@ -31,6 +31,16 @@ export const TOOLS: ToolMeta[] = [
       es: 'Filamento, luz, desgaste de la máquina, mano de obra, fallas y margen: cuánto te cuesta imprimir una pieza y a cuánto venderla.',
     },
   },
+  {
+    id: 'filament',
+    paths: { en: '/filament-calculator/', es: '/es/calculadora-de-filamento/' },
+    embedPaths: { en: '/embed/filament-calculator/', es: '/es/embed/calculadora-de-filamento/' },
+    name: { en: 'Filament Calculator', es: 'Calculadora de filamento' },
+    blurb: {
+      en: 'Convert filament weight to length and cost for any material and diameter, and find out how much is left on a spool.',
+      es: 'Convierte peso de filamento a metros y costo para cualquier material y diámetro, y averigua cuánto queda en una bobina.',
+    },
+  },
 ];
 
 export const PAGES = {
