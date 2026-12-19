@@ -34,7 +34,7 @@ export function useSeen(ref: RefObject<Element | null>): boolean {
           observer.disconnect();
         }
       },
-      { rootMargin: '150px' },
+      { rootMargin: '0px' },
     );
     observer.observe(el);
     return () => observer.disconnect();
