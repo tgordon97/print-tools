@@ -16,11 +16,13 @@
 - Repositorio público en GitHub con Issues y Discussions activados.
 - Hosting: Cloudflare Workers (archivos estáticos); se compila y publica con cada push a `main`.
 - Nombre ExtrudeKit y dominio extrudekit.com (registrado en Cloudflare el 2026-12-19) conectados al sitio. La dirección sale de `src/config/site.ts`; una dirección `*.workers.dev` o `*.pages.dev` pasada por `SITE_URL` lleva `noindex`.
+- Google Search Console: dominio verificado por registro TXT y sitemap enviado (2026-12-19). HTTPS forzado en la zona.
 - `llms.txt`, `robots.txt`, sitemap, `CONTRIBUTING.md`, `ROADMAP.md`.
 
 ## Falta
 
-- Search Console y Bing Webmaster: verificar el dominio y enviar el sitemap (necesita el inicio de sesión del dueño).
+- Bing Webmaster: agregar el sitio y enviar el sitemap (necesita el inicio de sesión del dueño).
+- `www.extrudekit.com` sirve el mismo sitio (con canonical al dominio sin www); falta convertirlo en redirección 301.
 - Imagen Open Graph por página.
 - Página "Sugerir herramienta" alimentada desde GitHub Discussions, comentarios con giscus, perfiles JSON de impresoras y materiales con validación, página de créditos.
 - Componente de anuncios, `ads.txt`, banner de consentimiento y enlaces de afiliado (todo apagado hasta la aprobación de AdSense).
