@@ -23,6 +23,7 @@ test.describe('box generator', () => {
     await expect(page.getByTestId('outer')).toHaveText('83.2 × 53.2 × 32.4 mm');
     await expect(page.getByTestId('body')).toHaveText('83.2 × 53.2 × 31.2 mm');
     await expect(page.getByTestId('lid')).toHaveText('83.2 × 53.2 × 6.2 mm');
+    await page.locator('.viewer canvas').scrollIntoViewIfNeeded();
     await expect(page.locator('.viewer canvas')).toHaveAttribute('data-ready', 'true');
     await expect(page.getByTestId('volume')).toContainText('cm³');
     await expect(page.getByTestId('adjusted')).toHaveCount(0);
@@ -74,6 +75,7 @@ test.describe('tolerance test generator', () => {
     await expect(page.getByTestId('clearances')).toHaveText('0.10 · 0.15 · 0.20 · 0.25 · 0.30 · 0.35 mm');
     await expect(page.getByTestId('plate')).toHaveText('71.4 × 20.85 × 5 mm');
     await expect(page.getByTestId('pin')).toHaveText('15 mm');
+    await page.locator('.viewer canvas').scrollIntoViewIfNeeded();
     await expect(page.locator('.viewer canvas')).toHaveAttribute('data-ready', 'true');
 
     const plate = await stl(page, 'dl-plate');
@@ -107,6 +109,7 @@ test.describe('tolerance test generator', () => {
 test('generators: no horizontal overflow, screenshots', async ({ page }, info) => {
   for (const [name, path] of [['box', BOX], ['tolerance', TOL], ['box-embed', '/embed/parametric-box-generator/']] as const) {
     await page.goto(path);
+    await page.locator('.viewer canvas').scrollIntoViewIfNeeded();
     await expect(page.locator('.viewer canvas')).toHaveAttribute('data-ready', 'true');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, `horizontal overflow on ${path}`).toBeLessThanOrEqual(0);

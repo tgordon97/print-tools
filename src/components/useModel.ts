@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
+import type { RefObject } from 'preact';
 import type { M, Solid } from '../lib/geometry/shapes';
 import { meshToBinaryStl, type TriMesh } from '../lib/geometry/stl';
 import { downloadBytes, loadManifold } from './geometry';
@@ -17,14 +18,43 @@ function toMesh(solid: Solid): TriMesh {
   return { numProp: mesh.numProp, vertProperties: mesh.vertProperties.slice(), triVerts: mesh.triVerts.slice() };
 }
 
-/** Rebuilds the preview model whenever `key` changes, shortly after the user stops typing. */
-export function useModel(build: (m: M) => Solid, key: string): { model: Model | null; status: ModelStatus } {
+/** True once the element has come near the viewport; stays true afterwards. */
+export function useSeen(ref: RefObject<Element | null>): boolean {
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setSeen(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setSeen(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '150px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return seen;
+}
+
+/**
+ * Rebuilds the preview model whenever `key` changes, shortly after the user stops typing.
+ * Nothing is loaded or built while `active` is false, so the 3D engine costs nothing
+ * until the preview is actually on screen.
+ */
+export function useModel(build: (m: M) => Solid, key: string, active = true): { model: Model | null; status: ModelStatus } {
   const [model, setModel] = useState<Model | null>(null);
   const [status, setStatus] = useState<ModelStatus>('loading');
   const latest = useRef(build);
   latest.current = build;
 
   useEffect(() => {
+    if (!active) return;
     let cancelled = false;
     const timer = setTimeout(() => {
       loadManifold()
@@ -43,7 +73,7 @@ export function useModel(build: (m: M) => Solid, key: string): { model: Model | 
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [key]);
+  }, [key, active]);
 
   return { model, status };
 }

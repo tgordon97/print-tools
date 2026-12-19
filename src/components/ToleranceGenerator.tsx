@@ -1,4 +1,5 @@
 import type { JSX } from 'preact';
+import { useRef } from 'preact/hooks';
 import { SITE } from '../config/site';
 import type { GeneratorLabels } from '../i18n/generators';
 import {
@@ -8,7 +9,7 @@ import {
 import type { M, Solid } from '../lib/geometry/shapes';
 import StlViewer from './StlViewer';
 import { num, NumField, ShareReset, useToolState } from './ui';
-import { downloadStl, useModel } from './useModel';
+import { downloadStl, useModel, useSeen } from './useModel';
 
 const DEFAULTS = { d: '8', t: '5', c0: '0.1', st: '0.05', n: '6' };
 
@@ -28,7 +29,9 @@ export default function ToleranceGenerator({ labels: L }: Props): JSX.Element {
   const layout = couponLayout(p);
   const pin = pinSize(p);
   const list = clearances(p);
-  const { model, status } = useModel((m) => buildCouponSet(m, p), JSON.stringify(p));
+  const view = useRef<HTMLElement>(null);
+  const seen = useSeen(view);
+  const { model, status } = useModel((m) => buildCouponSet(m, p), JSON.stringify(p), seen);
 
   const fmt = (n: number) => n.toLocaleString(L.locale, { maximumFractionDigits: 2 });
   const fixed = (n: number) => n.toLocaleString(L.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -58,7 +61,7 @@ export default function ToleranceGenerator({ labels: L }: Props): JSX.Element {
           <ShareReset share={L.share} shared={L.shared} reset={L.reset} onReset={reset} />
         </form>
 
-        <section class="calc-result" aria-labelledby="result-title">
+        <section class="calc-result" aria-labelledby="result-title" ref={view}>
           <h2 id="result-title" class="result-title">{L.result}</h2>
           <StlViewer mesh={model?.mesh ?? null} label={C.preview} hint={L.viewerHint} />
           {status === 'loading' && <p class="status" role="status">{L.loading}</p>}

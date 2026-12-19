@@ -1,11 +1,12 @@
 import type { JSX } from 'preact';
+import { useRef } from 'preact/hooks';
 import { SITE } from '../config/site';
 import type { GeneratorLabels } from '../i18n/generators';
 import { boxSize, buildBoxBody, buildBoxLid, buildBoxPlate, normalizeBox, type BoxParams } from '../lib/geometry/box';
 import type { M, Solid } from '../lib/geometry/shapes';
 import StlViewer from './StlViewer';
 import { num, NumField, ShareReset, useToolState } from './ui';
-import { downloadStl, useModel } from './useModel';
+import { downloadStl, useModel, useSeen } from './useModel';
 
 const DEFAULTS = { w: '80', d: '50', h: '30', t: '1.6', f: '1.2', r: '4', c: '0.2', l: '5' };
 
@@ -24,7 +25,9 @@ export default function BoxGenerator({ labels: L }: Props): JSX.Element {
   const p = normalizeBox(typed);
   const adjusted = (Object.keys(p) as (keyof BoxParams)[]).some((k) => Math.abs(p[k] - typed[k]) > 1e-9);
   const size = boxSize(p);
-  const { model, status } = useModel((m) => buildBoxPlate(m, p), JSON.stringify(p));
+  const view = useRef<HTMLElement>(null);
+  const seen = useSeen(view);
+  const { model, status } = useModel((m) => buildBoxPlate(m, p), JSON.stringify(p), seen);
 
   const fmt = (n: number) => n.toLocaleString(L.locale, { maximumFractionDigits: 2 });
   const dims = (a: number, b: number, c: number) => `${fmt(a)} × ${fmt(b)} × ${fmt(c)} ${L.unit.mm}`;
@@ -62,7 +65,7 @@ export default function BoxGenerator({ labels: L }: Props): JSX.Element {
           <ShareReset share={L.share} shared={L.shared} reset={L.reset} onReset={reset} />
         </form>
 
-        <section class="calc-result" aria-labelledby="result-title">
+        <section class="calc-result" aria-labelledby="result-title" ref={view}>
           <h2 id="result-title" class="result-title">{L.result}</h2>
           <StlViewer mesh={model?.mesh ?? null} label={B.preview} hint={L.viewerHint} />
           {status === 'loading' && <p class="status" role="status">{L.loading}</p>}
