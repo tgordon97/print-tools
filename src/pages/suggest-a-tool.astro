@@ -1,0 +1,55 @@
+---
+import TextPage from '../components/TextPage.astro';
+import { SITE, REPO_URL } from '../config/site';
+import { PAGES } from '../i18n';
+import { PLANNED } from '../data/roadmap';
+---
+
+<TextPage
+  locale="en"
+  paths={PAGES.suggest}
+  title="Suggest a tool"
+  description={`Tell ${SITE.name} which 3D printing calculator or generator to build next, vote on other people's ideas and see what is already planned.`}
+>
+  <p>
+    {SITE.name} grows from what people who print actually need. If a calculation keeps sending you
+    to a spreadsheet, or you keep redrawing the same part in CAD, that is a good candidate.
+  </p>
+
+  <h2>How to suggest one</h2>
+  <ol>
+    <li>
+      <a href={`${REPO_URL}/discussions/categories/ideas`} rel="noopener">Look through the ideas already posted</a>
+      and add a thumbs-up to the ones you want. Votes decide the order.
+    </li>
+    <li>
+      If yours is not there, <a href={`${REPO_URL}/discussions/new?category=ideas`} rel="noopener">post a new idea</a>.
+      It takes a free GitHub account.
+    </li>
+  </ol>
+  <p>A suggestion is much easier to build when it says:</p>
+  <ul>
+    <li>the problem you are trying to solve, in one or two sentences;</li>
+    <li>what you would type in and what you expect to get out;</li>
+    <li>how you solve it today, and what is annoying about that.</li>
+  </ul>
+
+  <h2>What gets built</h2>
+  <p>
+    A tool has to do one job well, run entirely in your browser and give a result that can be
+    checked: every formula is shown on the page and tested, and every generated model is verified
+    to be printable. Ideas that need an account, a server or data we cannot source are not a fit.
+  </p>
+
+  <h2>Already planned</h2>
+  <p>In this order, unless votes say otherwise:</p>
+  <ol>
+    {PLANNED.map((p) => <li>{p.en}</li>)}
+  </ol>
+
+  <h2>Found a wrong result?</h2>
+  <p>
+    That is a bug, not a suggestion, and it goes first.
+    <a href={`${REPO_URL}/issues/new`} rel="noopener">Report it here</a> with the link to the page and your numbers.
+  </p>
+</TextPage>

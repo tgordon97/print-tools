@@ -79,6 +79,7 @@ export const PAGES = {
   contact: { en: '/contact/', es: '/es/contacto/' },
   privacy: { en: '/privacy/', es: '/es/privacidad/' },
   terms: { en: '/terms/', es: '/es/terminos/' },
+  suggest: { en: '/suggest-a-tool/', es: '/es/sugerir-herramienta/' },
 } satisfies Record<string, LocalizedPaths>;
 
 export const UI = {
@@ -88,6 +89,8 @@ export const UI = {
     footer: {
       about: 'About',
       contact: 'Contact',
+      suggest: 'Suggest a tool',
+      ad: 'Advertisement',
       privacy: 'Privacy',
       terms: 'Terms',
       source: 'Open source on GitHub',
@@ -111,6 +114,8 @@ export const UI = {
     footer: {
       about: 'Acerca',
       contact: 'Contacto',
+      suggest: 'Sugerir una herramienta',
+      ad: 'Publicidad',
       privacy: 'Privacidad',
       terms: 'Términos',
       source: 'Código abierto en GitHub',

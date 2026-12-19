@@ -20,5 +20,4 @@ Ordered by expected usefulness. Each one ships in English and Spanish, with test
 ## Site
 
 - Printer and material profiles as JSON files with a schema, validated on pull requests.
-- Suggestions page listing the most voted ideas from GitHub Discussions.
-- Open Graph image per page.
+- Suggestions page: live at /suggest-a-tool/; still to do, list the most voted ideas from GitHub Discussions automatically.

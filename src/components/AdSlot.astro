@@ -1,0 +1,34 @@
+---
+/**
+ * One ad placement. Renders nothing at all while ads are off (SITE.ads.enabled false or no
+ * client ID), so pages stay exactly as they are until AdSense approves the site.
+ * The space is reserved up front so a late-loading ad never shifts the page.
+ * Rule: at most three slots on a page, never above the tool and never inside it.
+ */
+import { SITE } from '../config/site';
+
+interface Props {
+  /** The ad unit ID from AdSense for this placement. */
+  slot: string;
+  label: string;
+}
+const { slot, label } = Astro.props;
+const on = SITE.ads.enabled && SITE.ads.adsenseClient !== '' && slot !== '';
+---
+
+{
+  on && (
+    <aside class="ad no-print" aria-label={label}>
+      <span class="ad-label">{label}</span>
+      <ins
+        class="adsbygoogle"
+        style="display:block"
+        data-ad-client={SITE.ads.adsenseClient}
+        data-ad-slot={slot}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+      <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  )
+}

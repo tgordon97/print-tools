@@ -1,0 +1,56 @@
+---
+import TextPage from '../../components/TextPage.astro';
+import { SITE, REPO_URL } from '../../config/site';
+import { PAGES } from '../../i18n';
+import { PLANNED } from '../../data/roadmap';
+---
+
+<TextPage
+  locale="es"
+  paths={PAGES.suggest}
+  title="Sugerir una herramienta"
+  description={`Cuéntale a ${SITE.name} qué calculadora o generador de impresión 3D construir, vota las ideas de otras personas y mira lo que ya está planeado.`}
+>
+  <p>
+    {SITE.name} crece a partir de lo que necesita la gente que imprime. Si un cálculo te manda una
+    y otra vez a una planilla, o redibujas siempre la misma pieza en CAD, es un buen candidato.
+  </p>
+
+  <h2>Cómo sugerir una</h2>
+  <ol>
+    <li>
+      <a href={`${REPO_URL}/discussions/categories/ideas`} rel="noopener">Revisa las ideas ya publicadas</a>
+      y suma un pulgar arriba a las que quieras. Los votos definen el orden.
+    </li>
+    <li>
+      Si la tuya no está, <a href={`${REPO_URL}/discussions/new?category=ideas`} rel="noopener">publica una idea nueva</a>.
+      Hace falta una cuenta gratuita de GitHub. Puedes escribir en español.
+    </li>
+  </ol>
+  <p>Una sugerencia es mucho más fácil de construir si dice:</p>
+  <ul>
+    <li>el problema que quieres resolver, en una o dos frases;</li>
+    <li>qué datos ingresarías y qué resultado esperas;</li>
+    <li>cómo lo resuelves hoy y qué te molesta de eso.</li>
+  </ul>
+
+  <h2>Qué se construye</h2>
+  <p>
+    Una herramienta tiene que hacer bien una sola cosa, funcionar por completo en tu navegador y
+    dar un resultado que se pueda comprobar: cada fórmula se muestra en la página y está probada, y
+    cada modelo generado se verifica como imprimible. Las ideas que necesitan una cuenta, un
+    servidor o datos que no podemos respaldar no encajan.
+  </p>
+
+  <h2>Ya planeado</h2>
+  <p>En este orden, salvo que los votos digan otra cosa:</p>
+  <ol>
+    {PLANNED.map((p) => <li>{p.es}</li>)}
+  </ol>
+
+  <h2>¿Encontraste un resultado incorrecto?</h2>
+  <p>
+    Eso es un error, no una sugerencia, y va primero.
+    <a href={`${REPO_URL}/issues/new`} rel="noopener">Repórtalo aquí</a> con el enlace de la página y tus números.
+  </p>
+</TextPage>

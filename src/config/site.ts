@@ -25,6 +25,8 @@ export const SITE = {
   ads: {
     enabled: false,
     adsenseClient: '', // e.g. "ca-pub-0000000000000000"
+    /** Ad unit IDs from AdSense, one per placement. Empty = that placement is not rendered. */
+    slots: { afterContent: '', afterFaq: '' },
   },
   /** Affiliate IDs. Empty string = affiliate links are not rendered. */
   affiliates: {

@@ -36,3 +36,10 @@
 - El presupuesto impreso en papel.
 - Lighthouse en producción para filamento, caudal y generadores.
 - Una impresión física de la caja y de la prueba de tolerancias.
+
+## 2026-12-19 (tarde)
+
+- Página de sugerencias en inglés y español, enlazada en el pie.
+- Imagen para compartir (1200 × 630) por herramienta e idioma: `npm run og` las regenera en `public/og/`.
+- Anuncios preparados y apagados: `AdSlot.astro`, `ads.txt` y script de AdSense solo se activan con `ads.enabled` y el ID en `src/config/site.ts`. Falta el aviso de consentimiento (CMP), obligatorio antes de encenderlos para visitantes de Europa.
+- Borradores de lanzamiento en `launch/`. Nada publicado todavía.

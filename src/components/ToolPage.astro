@@ -1,4 +1,5 @@
 ---
+import AdSlot from './AdSlot.astro';
 import Base from '../layouts/Base.astro';
 import { SITE, REPO_URL } from '../config/site';
 import { PAGES, TOOLS, UI, type Locale, type ToolMeta } from '../i18n';
@@ -68,7 +69,7 @@ const issueUrl = `${REPO_URL}/issues/new?${new URLSearchParams({
 }).toString()}`;
 ---
 
-<Base locale={locale} title={title} description={description} paths={tool.paths} jsonLd={jsonLd}>
+<Base locale={locale} title={title} description={description} paths={tool.paths} jsonLd={jsonLd} image={`/og/${tool.id}-${locale}.png`}>
   <nav class="crumbs" aria-label="Breadcrumb">
     <ol>
       <li><a href={PAGES.home[locale]}>{t.home}</a></li>
@@ -83,6 +84,7 @@ const issueUrl = `${REPO_URL}/issues/new?${new URLSearchParams({
   <article class="prose">
     <slot />
 
+    <AdSlot slot={SITE.ads.slots.afterContent} label={t.footer.ad} />
     <h2>{faqTitle}</h2>
     {
       faqs.map((f) => (

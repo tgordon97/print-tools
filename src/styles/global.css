@@ -186,3 +186,7 @@ select.field-input { appearance: auto; }
 .download-row { display: grid; gap: 0.5rem; margin-top: 0.9rem; }
 .download-row .btn-primary { margin-top: 0; }
 .status { font-size: 0.9rem; color: var(--muted); margin: 0.5rem 0 0; }
+
+/* ---------- Ads (only rendered when enabled) ---------- */
+.ad { margin: 2rem 0; min-height: 280px; }
+.ad-label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.3rem; }

@@ -12,13 +12,17 @@ interface Props {
   jsonLd?: object[];
   /** Embedded widget pages: bare layout, not indexed. */
   embed?: boolean;
+  /** Sharing image, as a path under /og/. */
+  image?: string;
 }
 
-const { locale, title, description, paths, jsonLd = [], embed = false } = Astro.props;
+const { locale, title, description, paths, jsonLd = [], embed = false, image } = Astro.props;
 const t = UI[locale];
 const other: Locale = locale === 'en' ? 'es' : 'en';
 const abs = (path: string) => new URL(path, SITE.url).href;
 const canonical = abs(paths[locale]);
+const ogImage = abs(image ?? `/og/home-${locale}.png`);
+const adsOn = SITE.ads.enabled && SITE.ads.adsenseClient !== '' && !embed;
 ---
 
 <!doctype html>
@@ -47,7 +51,20 @@ const canonical = abs(paths[locale]);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={OG_LOCALE[locale]} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    {
+      adsOn && (
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.ads.adsenseClient}`}
+          crossorigin="anonymous"
+        />
+      )
+    }
     <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -87,6 +104,7 @@ const canonical = abs(paths[locale]);
           <div class="wrap">
             <ul>
               <li><a href={PAGES.about[locale]}>{t.footer.about}</a></li>
+              <li><a href={PAGES.suggest[locale]}>{t.footer.suggest}</a></li>
               <li><a href={PAGES.contact[locale]}>{t.footer.contact}</a></li>
               <li><a href={PAGES.privacy[locale]}>{t.footer.privacy}</a></li>
               <li><a href={PAGES.terms[locale]}>{t.footer.terms}</a></li>
