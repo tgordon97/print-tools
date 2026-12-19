@@ -41,6 +41,16 @@ export const TOOLS: ToolMeta[] = [
       es: 'Convierte peso de filamento a metros y costo para cualquier material y diámetro, y averigua cuánto queda en una bobina.',
     },
   },
+  {
+    id: 'flow',
+    paths: { en: '/volumetric-flow-calculator/', es: '/es/calculadora-caudal-volumetrico/' },
+    embedPaths: { en: '/embed/volumetric-flow-calculator/', es: '/es/embed/calculadora-caudal-volumetrico/' },
+    name: { en: 'Volumetric Flow & Max Speed Calculator', es: 'Calculadora de caudal volumétrico y velocidad máxima' },
+    blurb: {
+      en: 'Find the fastest print speed your hotend can feed for a given nozzle, line width and layer height, and check whether a speed is over the limit.',
+      es: 'Averigua la velocidad máxima que tu hotend puede alimentar según boquilla, ancho de línea y altura de capa, y comprueba si una velocidad supera el límite.',
+    },
+  },
 ];
 
 export const PAGES = {

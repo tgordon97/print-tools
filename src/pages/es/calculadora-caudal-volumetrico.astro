@@ -1,0 +1,118 @@
+---
+import ToolPage from '../../components/ToolPage.astro';
+import FlowCalculator from '../../components/FlowCalculator';
+import { FLOW_LABELS } from '../../i18n/flow';
+import { TOOLS } from '../../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'flow')!;
+const faqs = [
+  {
+    q: '¿Qué es el caudal volumétrico en impresión 3D?',
+    a: 'Es el volumen de plástico que el hotend funde y empuja por segundo, en milímetros cúbicos por segundo (mm³/s). Es igual al ancho de línea por la altura de capa por la velocidad. Cada hotend tiene un máximo que puede fundir bien; por encima, el plástico sale subextruido.',
+  },
+  {
+    q: '¿Cómo se calcula la velocidad máxima de impresión?',
+    a: 'Se divide el caudal volumétrico máximo por la sección de la línea. Con una línea de 0,45 mm, capas de 0,2 mm y un límite de 12 mm³/s: 12 ÷ (0,45 × 0,2) = 133 mm/s. Con capas más altas o líneas más anchas esa velocidad baja en proporción.',
+  },
+  {
+    q: '¿Cómo averiguo el caudal máximo de mi hotend?',
+    a: 'Midiéndolo. Imprime una prueba de caudal que suba la velocidad por tramos y fíjate dónde las paredes se ponen mates, finas o con huecos; después baja un 10 o 20 %. OrcaSlicer trae una calibración de caudal máximo para esto. El resultado depende del hotend, la boquilla, la temperatura y el filamento concreto, así que el número de otra persona es solo un punto de partida.',
+  },
+  {
+    q: '¿Por qué el laminador permite más velocidad que esta calculadora?',
+    a: 'Los laminadores de la familia Slic3r modelan la línea como un rectángulo con extremos redondeados, que tiene algo menos de área que ancho × alto, así que el mismo límite de caudal da más velocidad. La calculadora muestra las dos: el rectángulo simple como cifra principal y más prudente, y la del perfil redondeado debajo.',
+  },
+  {
+    q: '¿Una boquilla más grande permite imprimir más rápido?',
+    a: 'Una boquilla más grande deposita más plástico por segundo, pero en general no a mayor velocidad de cabezal: la línea más ancha y más alta pide más caudal por cada milímetro recorrido. La impresión termina antes porque hay menos líneas y menos capas, no porque el cabezal se mueva más rápido.',
+  },
+  {
+    q: '¿Subir la temperatura aumenta el caudal máximo?',
+    a: 'Hasta cierto punto. Una boquilla más caliente funde más rápido y el límite sube, pero con demasiada temperatura aparecen hilos, voladizos caídos y, en algunos materiales, degradación. Conviene quedarse dentro del rango que indica el fabricante del filamento y repetir la prueba de caudal a la temperatura elegida.',
+  },
+];
+---
+
+<ToolPage
+  locale="es"
+  tool={tool}
+  title="Calculadora de caudal volumétrico — Velocidad máxima de impresión 3D"
+  description="Calculadora gratis de caudal volumétrico: obtén la velocidad máxima según boquilla, ancho de línea y altura de capa, y comprueba si superas tu hotend."
+  h1="Calculadora de caudal volumétrico y velocidad máxima"
+  lede="Averigua la velocidad máxima que tu hotend puede alimentar de verdad para un ancho de línea y una altura de capa, y comprueba si la velocidad de tu perfil supera el límite."
+  faqTitle="Preguntas frecuentes"
+  faqs={faqs}
+>
+  <FlowCalculator slot="tool" client:load labels={FLOW_LABELS.es} />
+
+  <h2>Cómo el caudal volumétrico limita la velocidad</h2>
+  <p>
+    Un hotend solo puede fundir cierta cantidad de plástico por segundo. La velocidad, el ancho de
+    línea y la altura de capa salen todos de ese mismo presupuesto, así que el límite real de una
+    impresora suele ser el hotend y no el sistema de movimiento.
+  </p>
+  <pre class="formula">caudal (mm³/s)          = ancho de línea × altura de capa × velocidad
+velocidad máxima (mm/s) = caudal máximo ÷ (ancho de línea × altura de capa)
+avance del filamento    = caudal ÷ (π × (diámetro del filamento ÷ 2)²)
+plástico por hora       = caudal ÷ 1000 × densidad × 3600</pre>
+
+  <h2>Ejemplo resuelto</h2>
+  <p>Boquilla de 0,4 mm, líneas de 0,45 mm y capas de 0,2 mm, con un hotend que rinde 12 mm³/s.</p>
+  <table>
+    <tbody>
+      <tr><td>Sección de la línea</td><td>0,45 × 0,2</td><td class="n">0,09 mm²</td></tr>
+      <tr><td>Velocidad máxima</td><td>12 ÷ 0,09</td><td class="n">133 mm/s</td></tr>
+      <tr><td>Caudal a 120 mm/s</td><td>120 × 0,09</td><td class="n">10,8 mm³/s</td></tr>
+      <tr><td>Caudal a 200 mm/s</td><td>200 × 0,09</td><td class="n">18 mm³/s</td></tr>
+      <tr><td>Avance del filamento en el límite</td><td>12 ÷ 2,405</td><td class="n">4,99 mm/s</td></tr>
+      <tr><td>PLA fundido por hora en el límite</td><td>0,012 × 1,24 × 3600</td><td class="n">53,6 g</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Es decir: un perfil a 200 mm/s en este hotend pide 18 mm³/s, un 50 % más de lo que puede
+    fundir. El laminador recorta la velocidad sin avisar, si el perfil de filamento tiene un límite
+    volumétrico, o la pieza sale subextruida.
+  </p>
+
+  <h2>¿Rectángulo o línea redondeada?</h2>
+  <p>
+    Ancho × alto trata la línea extruida como un rectángulo. Los laminadores de la familia Slic3r
+    (PrusaSlicer, OrcaSlicer, Bambu Studio, SuperSlicer) usan un rectángulo con extremos
+    semicirculares:
+  </p>
+  <pre class="formula">área = (ancho − alto) × alto + π × (alto ÷ 2)²</pre>
+  <p>
+    Para una línea de 0,45 × 0,2 mm eso da 0,0814 mm² en vez de 0,09 mm², cerca de un 10 % menos, y
+    convierte 133 mm/s en 147 mm/s. La calculadora pone primero el rectángulo porque es la cifra
+    prudente, y muestra la redondeada para que coincida con lo que informa tu laminador.
+  </p>
+
+  <h2>Errores comunes</h2>
+  <ul>
+    <li>
+      <strong>Tomar la velocidad máxima de la ficha de la impresora.</strong> Un sistema de
+      movimiento que soporta 500 mm/s no dice nada sobre cuánto plástico funde el hotend. Con capas
+      de 0,2 mm y línea de 0,45 mm, 500 mm/s necesitan 45 mm³/s.
+    </li>
+    <li>
+      <strong>Subir la altura de capa sin tocar la velocidad.</strong> Pasar de 0,2 a 0,3 mm pide un
+      50 % más de caudal a la misma velocidad. Con capas altas es donde primero se queda corto el
+      hotend.
+    </li>
+    <li>
+      <strong>Usar un solo límite de caudal para todos los filamentos.</strong> El límite cambia con
+      el material, la marca, el color y la temperatura. Va en cada perfil de filamento, no en el de
+      la impresora.
+    </li>
+    <li>
+      <strong>Ajustar justo en el límite.</strong> La prueba muestra dónde la extrusión falla a la
+      vista. La pieza pierde resistencia y acabado antes de ese punto, así que conviene dejar
+      margen.
+    </li>
+    <li>
+      <strong>Olvidar que solo los tramos rectos largos llegan a la velocidad máxima.</strong> En
+      piezas pequeñas el cabezal casi nunca la alcanza, y el tiempo lo define la aceleración, no el
+      caudal.
+    </li>
+  </ul>
+</ToolPage>

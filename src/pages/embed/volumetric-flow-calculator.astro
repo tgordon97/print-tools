@@ -1,0 +1,12 @@
+---
+import EmbedPage from '../../components/EmbedPage.astro';
+import FlowCalculator from '../../components/FlowCalculator';
+import { FLOW_LABELS } from '../../i18n/flow';
+import { TOOLS } from '../../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'flow')!;
+---
+
+<EmbedPage locale="en" tool={tool}>
+  <FlowCalculator client:load labels={FLOW_LABELS.en} embed />
+</EmbedPage>

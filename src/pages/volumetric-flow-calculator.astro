@@ -1,0 +1,113 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import FlowCalculator from '../components/FlowCalculator';
+import { FLOW_LABELS } from '../i18n/flow';
+import { TOOLS } from '../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'flow')!;
+const faqs = [
+  {
+    q: 'What is volumetric flow in 3D printing?',
+    a: 'It is the volume of plastic the hotend melts and pushes out every second, in cubic millimetres per second (mm³/s). It equals line width times layer height times print speed. Every hotend has a maximum it can melt cleanly; above it the plastic comes out under-extruded.',
+  },
+  {
+    q: 'How do I calculate the maximum print speed?',
+    a: 'Divide the maximum volumetric flow by the line cross-section. With a 0.45 mm line, 0.2 mm layers and a limit of 12 mm³/s: 12 ÷ (0.45 × 0.2) = 133 mm/s. Thicker layers or wider lines lower that speed in proportion.',
+  },
+  {
+    q: 'How do I find the max volumetric flow of my hotend?',
+    a: 'Measure it. Print a flow test that raises the speed in steps and note where the walls turn matte, thin or start to show gaps; then back off by 10–20%. OrcaSlicer has a built-in "Max flowrate" calibration for this. The result depends on the hotend, the nozzle, the temperature and the specific filament, so a number from someone else is only a starting point.',
+  },
+  {
+    q: 'Why does my slicer allow a faster speed than this calculator?',
+    a: 'Slicers in the Slic3r family model the line as a rectangle with rounded ends, which has slightly less area than width × height, so the same flow limit gives a higher speed. The calculator shows both: the plain rectangle as the main, more cautious figure, and the rounded-profile figure below it.',
+  },
+  {
+    q: 'Does a bigger nozzle let me print faster?',
+    a: 'A bigger nozzle lets you lay down more plastic per second, but usually not at a higher head speed: the wider, taller line needs more flow for every millimetre travelled. The print finishes sooner because there are fewer lines and fewer layers, not because the head moves faster.',
+  },
+  {
+    q: 'Does raising the temperature increase the max flow?',
+    a: 'Up to a point. A hotter nozzle melts plastic faster, so the limit rises, but too hot causes stringing, drooping overhangs and, for some materials, degradation. Stay inside the temperature range the filament maker gives and re-run the flow test at the temperature you settle on.',
+  },
+];
+---
+
+<ToolPage
+  locale="en"
+  tool={tool}
+  title="Volumetric Flow Calculator — Max Print Speed for Your Hotend"
+  description="Free volumetric flow calculator for 3D printing: get the max print speed for your nozzle, line width and layer height, and check if a speed exceeds your hotend."
+  h1="Volumetric Flow & Max Speed Calculator"
+  lede="Find the fastest speed your hotend can actually feed for a given line width and layer height, and check whether the speed in your profile is over the limit."
+  faqTitle="Frequently asked questions"
+  faqs={faqs}
+>
+  <FlowCalculator slot="tool" client:load labels={FLOW_LABELS.en} />
+
+  <h2>How volumetric flow limits print speed</h2>
+  <p>
+    A hotend can only melt so much plastic per second. Print speed, line width and layer height all
+    draw from that one budget, so the real speed limit of a printer is very often the hotend, not
+    the motion system.
+  </p>
+  <pre class="formula">flow (mm³/s)     = line width × layer height × speed
+max speed (mm/s) = max flow ÷ (line width × layer height)
+filament feed    = flow ÷ (π × (filament diameter ÷ 2)²)
+plastic per hour = flow ÷ 1000 × density × 3600</pre>
+
+  <h2>Worked example</h2>
+  <p>A 0.4 mm nozzle printing 0.45 mm lines at 0.2 mm layers, with a hotend that manages 12 mm³/s.</p>
+  <table>
+    <tbody>
+      <tr><td>Line cross-section</td><td>0.45 × 0.2</td><td class="n">0.09 mm²</td></tr>
+      <tr><td>Max speed</td><td>12 ÷ 0.09</td><td class="n">133 mm/s</td></tr>
+      <tr><td>Flow at 120 mm/s</td><td>120 × 0.09</td><td class="n">10.8 mm³/s</td></tr>
+      <tr><td>Flow at 200 mm/s</td><td>200 × 0.09</td><td class="n">18 mm³/s</td></tr>
+      <tr><td>Filament feed at the limit</td><td>12 ÷ 2.405</td><td class="n">4.99 mm/s</td></tr>
+      <tr><td>PLA melted per hour at the limit</td><td>0.012 × 1.24 × 3600</td><td class="n">53.6 g</td></tr>
+    </tbody>
+  </table>
+  <p>
+    So a profile set to 200 mm/s on this hotend asks for 18 mm³/s, half as much again as it can
+    melt. The slicer will either cap the speed silently, if a volumetric limit is set in the
+    filament profile, or the print will come out under-extruded.
+  </p>
+
+  <h2>Rectangle or rounded line?</h2>
+  <p>
+    Width × height treats the extruded line as a rectangle. Slic3r-family slicers (PrusaSlicer,
+    OrcaSlicer, Bambu Studio, SuperSlicer) use a rectangle with semicircular ends:
+  </p>
+  <pre class="formula">area = (width − height) × height + π × (height ÷ 2)²</pre>
+  <p>
+    For a 0.45 × 0.2 mm line that is 0.0814 mm² instead of 0.09 mm², about 10% less, which turns
+    133 mm/s into 147 mm/s. The calculator leads with the rectangle because it is the cautious
+    figure, and shows the rounded one so you can match what your slicer reports.
+  </p>
+
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>
+      <strong>Reading the speed limit off the printer's spec sheet.</strong> A motion system rated
+      for 500 mm/s says nothing about how much plastic the hotend can melt. At 0.2 mm layers and a
+      0.45 mm line, 500 mm/s needs 45 mm³/s.
+    </li>
+    <li>
+      <strong>Raising layer height and keeping the speed.</strong> Going from 0.2 to 0.3 mm layers
+      needs 50% more flow at the same speed. Thick layers are where hotends run out first.
+    </li>
+    <li>
+      <strong>Using one flow limit for every filament.</strong> The limit changes with material,
+      brand, colour and temperature. Store it per filament profile, not per printer.
+    </li>
+    <li>
+      <strong>Tuning right at the limit.</strong> A test tells you where extrusion visibly fails.
+      Parts lose strength and surface quality before that point, so keep a margin.
+    </li>
+    <li>
+      <strong>Forgetting that only long straight moves reach top speed.</strong> On small parts the
+      head rarely gets there, so acceleration, not flow, sets the print time.
+    </li>
+  </ul>
+</ToolPage>

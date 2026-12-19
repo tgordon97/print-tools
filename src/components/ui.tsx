@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { JSX } from 'preact';
 
 /** Parses "1.5", "1,5" or "" (→ 0). Returns null when the text is not a number. */
@@ -73,7 +73,8 @@ export function useToolState<T extends State>(
     ready.current = true;
   }, []);
 
-  useEffect(() => {
+  // Layout effect: saved synchronously, so leaving the page right after typing loses nothing.
+  useLayoutEffect(() => {
     if (!ready.current) return;
     writeStorage(storageKey, state);
     const params = new URLSearchParams();

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { JSX } from 'preact';
 import { calculateCost, LB_TO_KG, OZ_TO_G, type CostInput } from '../lib/cost';
 import type { CostLabels } from '../i18n/cost';
@@ -189,7 +189,8 @@ export default function CostCalculator({ labels: L, embed = false }: Props): JSX
     ready.current = true;
   }, []);
 
-  useEffect(() => {
+  // Layout effect: saved synchronously, so leaving the page right after typing loses nothing.
+  useLayoutEffect(() => {
     if (!ready.current) return;
     writeStorage(STORAGE_KEY, { raw, units, currency });
     try {
@@ -199,7 +200,7 @@ export default function CostCalculator({ labels: L, embed = false }: Props): JSX
     }
   }, [raw, units, currency]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (ready.current) writeStorage(QUOTE_KEY, quote);
   }, [quote]);
 
