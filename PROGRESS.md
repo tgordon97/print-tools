@@ -4,29 +4,34 @@
 
 ## Hecho y verificado
 
-- Proyecto Astro 7 + Preact + Tailwind 4 + TypeScript estricto. Git local con email noreply.
-- **Calculadora de costos** (`/3d-print-cost-calculator/`, `/es/calculadora-costo-impresion-3d/`):
-  - Fórmulas en `src/lib/cost.ts`, 12 tests unitarios en verde.
-  - Interfaz con métrico/imperial, 20 monedas (solo formato), estado en URL y localStorage, presupuesto imprimible/PDF por hoja de estilos de impresión.
-  - 24 tests de navegador en verde (escritorio y móvil): cálculo, enlace compartido, recarga, unidades, impuestos, validación, sin desborde horizontal ni errores de consola.
-  - Contenido experto EN y ES, FAQ, JSON-LD (WebApplication, FAQPage, BreadcrumbList), canonical y hreflang verificados por test.
-  - Versión embebible (`/embed/...`, noindex) y código de inserción con enlace de crédito.
-- Home EN/ES, About, Contact, Privacy, Terms en los dos idiomas, sitemap, robots.txt.
-- Lighthouse móvil (local, build de producción): rendimiento 96–100, accesibilidad 100, buenas prácticas 100, SEO 100, CLS 0.
+- Esqueleto: Astro + islas Preact + TypeScript estricto + Tailwind; inglés en la raíz y español en `/es/`.
+- Cinco herramientas, cada una con página en inglés y en español, versión embebible, fórmulas, ejemplo resuelto, preguntas frecuentes y datos estructurados:
+  1. Calculadora de costo de impresión 3D (con presupuesto imprimible)
+  2. Calculadora de filamento (peso, largo, costo, resto de bobina)
+  3. Calculadora de caudal volumétrico y velocidad máxima
+  4. Generador de prueba de tolerancias (STL)
+  5. Generador de cajas paramétricas (STL)
+- Geometría: manifold-3d (WebAssembly) y vista previa three.js, cargados solo cuando hacen falta; exportación STL binaria.
+- Tests: 58 unitarios (fórmulas; malla cerrada, medidas y volumen) y 66 de navegador (escritorio y móvil), que incluyen descargar cada STL y revisar el archivo.
+- Repositorio público en GitHub con Issues y Discussions activados.
+- Hosting: Cloudflare Workers (archivos estáticos); se compila y publica con cada push a `main`.
+- La dirección del sitio sale de `src/config/site.ts`, o de la variable de build `SITE_URL` en el deploy. Mientras la dirección sea `*.workers.dev` o `*.pages.dev`, todas las páginas llevan `noindex`: solo se indexa el dominio final.
+- `llms.txt`, `robots.txt`, sitemap, `CONTRIBUTING.md`, `ROADMAP.md`.
 
-## Decisiones
+## Falta
 
-- Español neutro (tú) en vez de rioplatense: el público es todo el mundo hispanohablante.
-- Las fallas encarecen material, electricidad y máquina, no la mano de obra ni los extras.
-- Datos del presupuesto (nombre, cliente) solo en localStorage, nunca en la URL.
-- En móvil: campos primero y resumen fijo abajo.
+- Nombre y dominio definitivos (decisión y compra del dueño). Después: poner `name` y la `url` por defecto en `src/config/site.ts`, agregar el dominio en Cloudflare y borrar la variable `SITE_URL`.
+- Search Console y Bing Webmaster: verificar el dominio y enviar el sitemap (necesita el dominio).
+- Imagen Open Graph por página.
+- Página "Sugerir herramienta" alimentada desde GitHub Discussions, comentarios con giscus, perfiles JSON de impresoras y materiales con validación, página de créditos.
+- Componente de anuncios, `ads.txt`, banner de consentimiento y enlaces de afiliado (todo apagado hasta la aprobación de AdSense).
+- Token de Cloudflare Web Analytics.
+- Borradores de lanzamiento en `/launch`.
 
-## Pendiente
+## Sin verificar
 
-- Elegir dominio. Libres por RDAP el 2026-12-19: extrudekit.com, filabench.com, hotendkit.com, fdmbench.com, slicermath.com, fdmwise.com, nozzlegauge.com, layeroven.com. Confirmar en el registrador al comprar.
-- Crear repo público en GitHub y deploy en Cloudflare Pages (requiere OK de Tomás).
-- Herramientas 2 a 5: filamento, caudal volumétrico, cupón de tolerancias (STL), caja paramétrica (STL).
-- Imágenes Open Graph por página, llms.txt, componente de anuncios, afiliados, CMP.
-- Comunidad: Suggest a tool, giscus, perfiles JSON con validación, CONTRIBUTING, créditos.
-- Sin verificar todavía: JSON-LD en el validador de Google, lector de pantalla real, impresión del presupuesto en papel.
-- Borradores de lanzamiento en `/launch` y `ROADMAP.md`.
+- Datos estructurados en la prueba de resultados enriquecidos de Google.
+- Una pasada con lector de pantalla real.
+- El presupuesto impreso en papel.
+- Lighthouse en producción para filamento, caudal y generadores.
+- Una impresión física de la caja y de la prueba de tolerancias.
