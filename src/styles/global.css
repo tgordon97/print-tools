@@ -148,6 +148,7 @@ h1 { font-size: clamp(1.6rem, 4.5vw, 2.25rem); line-height: 1.15; font-weight: 7
 .breakdown th i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 3px; margin-right: 0.5rem; }
 .breakdown td { text-align: right; font-variant-numeric: tabular-nums; padding: 0.3rem 0 0.3rem 0.5rem; white-space: nowrap; }
 .breakdown td.pct { color: var(--muted); width: 3.2rem; }
+.breakdown td.wrap { white-space: normal; }
 .breakdown tr.strong th, .breakdown tr.strong td { font-weight: 700; border-top: 1px solid var(--line); padding-top: 0.5rem; }
 .quote-form { margin-top: 1rem; }
 .quote-form h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.15rem; }

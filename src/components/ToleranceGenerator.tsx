@@ -69,7 +69,7 @@ export default function ToleranceGenerator({ labels: L }: Props): JSX.Element {
           {adjusted && <p class="verdict is-bad" data-testid="adjusted">{L.adjusted}</p>}
           <table class="breakdown" style={{ marginTop: '0.9rem' }}>
             <tbody>
-              <tr><th scope="row">{C.holes}</th><td data-testid="clearances">{list.map(fixed).join(' · ')} {L.unit.mm}</td></tr>
+              <tr><th scope="row">{C.holes}</th><td class="wrap" data-testid="clearances">{list.map(fixed).join(' · ')} {L.unit.mm}</td></tr>
               <tr><th scope="row">{C.plateSize}</th><td data-testid="plate">{fmt(layout.length)} × {fmt(layout.width)} × {fmt(p.thickness)} {L.unit.mm}</td></tr>
               <tr><th scope="row">{C.pinSize}</th><td data-testid="pin">{fmt(pin.height)} {L.unit.mm}</td></tr>
               <tr><th scope="row">{L.volume}</th><td data-testid="volume">{model ? `${fmt(model.volume / 1000)} ${L.unit.cm3}` : '…'}</td></tr>
