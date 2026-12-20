@@ -1,0 +1,126 @@
+---
+import ToolPage from '../../components/ToolPage.astro';
+import EstepsCalculator from '../../components/EstepsCalculator';
+import { ESTEPS_LABELS } from '../../i18n/esteps';
+import { TOOLS } from '../../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'esteps')!;
+const faqs = [
+  {
+    q: '¿Qué son los E-steps?',
+    a: 'Son los pasos de motor que el firmware envía al extrusor para mover un milímetro de filamento. Si el número es bajo, la impresora subextruye todo; si es alto, sobreextruye. Marlin lo guarda como pasos por mm (M92 E). Klipper guarda el mismo dato al revés, como rotation_distance: los milímetros de filamento que mueve una vuelta completa.',
+  },
+  {
+    q: '¿Cómo se calculan los E-steps nuevos?',
+    a: 'Se multiplican los E-steps actuales por la longitud pedida y se divide por la longitud que realmente entró. Con 93 pasos/mm, 100 mm pedidos y 97 mm medidos: 93 × 100 ÷ 97 = 95,88 pasos/mm.',
+  },
+  {
+    q: '¿Cómo se calcula el rotation_distance en Klipper?',
+    a: 'Se multiplica el rotation_distance actual por la longitud que realmente entró y se divide por la longitud pedida. Con 33,5, 100 mm pedidos y 97 mm medidos: 33,5 × 97 ÷ 100 = 32,495. Es la corrección inversa a la de Marlin porque un rotation_distance mayor significa menos filamento, no más.',
+  },
+  {
+    q: '¿Dónde veo mis E-steps actuales?',
+    a: 'En Marlin, envía M503 desde una terminal y lee el valor E de la línea M92, o búscalo en el menú de la impresora en Control > Movimiento > Pasos/mm. En Klipper, abre printer.cfg y lee rotation_distance en la sección [extruder].',
+  },
+  {
+    q: '¿Calibro los E-steps o el flujo?',
+    a: 'Primero los E-steps, una vez por extrusor. Corrigen la máquina: cuánto filamento alimenta el motor. El flujo (multiplicador de extrusión) se ajusta después en el laminador, por filamento, y compensa el diámetro y el comportamiento de ese material. Corregir un problema de filamento con los E-steps deja mal todos los demás filamentos.',
+  },
+  {
+    q: '¿Cada cuánto hay que repetirlo?',
+    a: 'Solo cuando cambia el extrusor: un extrusor o engranaje nuevo, otra relación de reducción, o un firmware recién instalado con valores por defecto. Cambiar de filamento o de boquilla no cambia los E-steps.',
+  },
+];
+---
+
+<ToolPage
+  locale="es"
+  tool={tool}
+  title="Calculadora de E-steps — Calibrar el extrusor, Marlin y Klipper"
+  description="Calculadora gratis de E-steps: ingresa tu prueba de extrusión y obtén los pasos del extrusor para Marlin o el rotation_distance para Klipper, con los comandos."
+  h1="Calculadora de E-steps y rotation distance"
+  lede="Pídele 100 mm a tu extrusor, mide cuánto entró de verdad y obtén los E-steps corregidos para Marlin o el rotation_distance para Klipper, listos para pegar."
+  faqTitle="Preguntas frecuentes"
+  faqs={faqs}
+>
+  <EstepsCalculator slot="tool" client:load labels={ESTEPS_LABELS.es} />
+
+  <h2>Cómo hacer la prueba de extrusión</h2>
+  <ol>
+    <li>Calienta el hotend a la temperatura de impresión del filamento cargado. El firmware no extruye en frío.</li>
+    <li>
+      Mide 120 mm sobre el filamento, desde el punto donde entra al extrusor hacia arriba, y haz
+      una marca fina.
+    </li>
+    <li>
+      Extruye 100 mm despacio, para que la presión de la boquilla no altere el resultado. En
+      Marlin: <code>M83</code> y luego <code>G1 E100 F100</code>. En Klipper: <code>M83</code> y
+      luego <code>G1 E100 F60</code>.
+    </li>
+    <li>
+      Mide desde la entrada del extrusor hasta la marca. Si entraron exactamente 100 mm, quedan
+      20 mm. Escribe en la calculadora lo que mediste.
+    </li>
+    <li>Guarda el valor nuevo y repite la prueba una vez para confirmar.</li>
+  </ol>
+
+  <h2>Las fórmulas</h2>
+  <pre class="formula">longitud real           = distancia de la marca − distancia que queda hasta la marca
+E-steps nuevos (Marlin) = E-steps actuales × pedido ÷ real
+rotation_distance nuevo = rotation_distance actual × real ÷ pedido   (Klipper)
+error de extrusión (%)  = (real − pedido) ÷ pedido × 100</pre>
+
+  <h2>Ejemplo resuelto</h2>
+  <p>Marca a 120 mm, 100 mm pedidos y 23 mm hasta la marca al terminar.</p>
+  <table>
+    <tbody>
+      <tr><td>Longitud real</td><td>120 − 23</td><td class="n">97 mm</td></tr>
+      <tr><td>Error de extrusión</td><td>(97 − 100) ÷ 100</td><td class="n">−3 %</td></tr>
+      <tr><td>Marlin, desde 93 pasos/mm</td><td>93 × 100 ÷ 97</td><td class="n">95,88 pasos/mm</td></tr>
+      <tr><td>Klipper, desde 33,5</td><td>33,5 × 97 ÷ 100</td><td class="n">32,495</td></tr>
+    </tbody>
+  </table>
+  <p>
+    El extrusor alimentaba un 3 % de menos. En Marlin el número sube, en Klipper baja, y los dos
+    cambios hacen lo mismo: más movimiento de motor por cada milímetro pedido.
+  </p>
+
+  <h2>Cómo guardar el resultado</h2>
+  <p>
+    <strong>Marlin:</strong> envía <code>M92 E95.88</code> para aplicarlo y <code>M500</code> para
+    guardarlo. Sin <code>M500</code> el valor se pierde al apagar la impresora. Si el G-code de
+    inicio de tu laminador tiene su propia línea <code>M92</code>, cámbiala también o pisará tu
+    valor en cada impresión.
+  </p>
+  <p>
+    <strong>Klipper:</strong> edita <code>rotation_distance</code> en la sección
+    <code>[extruder]</code> de <code>printer.cfg</code>, guarda y reinicia. La documentación de
+    Klipper lo redondea a tres decimales.
+  </p>
+
+  <h2>Errores comunes</h2>
+  <ul>
+    <li>
+      <strong>Extruir rápido.</strong> A velocidades normales de impresión la boquilla ofrece
+      resistencia y el engranaje patina un poco, así que la medición mezcla dos problemas. Mantén
+      100 mm/min o menos.
+    </li>
+    <li>
+      <strong>Medir hasta un punto distinto.</strong> Las dos mediciones tienen que ir al mismo
+      punto fijo del extrusor. Un milímetro de error es un 1 % completo del resultado.
+    </li>
+    <li>
+      <strong>Usar la fórmula al revés en Klipper.</strong> Aplicar la fórmula de Marlin al
+      rotation_distance duplica el error en vez de quitarlo.
+    </li>
+    <li>
+      <strong>Calibrar para tapar una falla.</strong> Un error de más del 10 o 20 % casi nunca
+      viene de los E-steps. Revisa si la boquilla está parcialmente tapada, si el engranaje está
+      gastado o flojo, la tensión, o si el valor de partida es incorrecto.
+    </li>
+    <li>
+      <strong>Saltarse la segunda prueba.</strong> Una pasada más después de guardar detecta
+      errores de tipeo y valores que no quedaron guardados.
+    </li>
+  </ul>
+</ToolPage>

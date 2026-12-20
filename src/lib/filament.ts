@@ -2,6 +2,7 @@
  * Filament maths: weight ↔ length ↔ cost, and what is left on a spool.
  * Pure functions, no DOM.
  */
+import data from '../data/materials.json';
 
 export interface Material {
   id: string;
@@ -11,21 +12,10 @@ export interface Material {
 }
 
 /**
- * Typical densities as published in manufacturer technical datasheets
- * (e.g. Prusament PLA 1.24, PETG 1.27, ASA 1.07; generic ABS/HIPS 1.04).
+ * Community-maintained list in src/data/materials.json: each entry names its source.
  * Filled and blended filaments (CF, wood, silk) differ: use the custom density.
  */
-export const MATERIALS: Material[] = [
-  { id: 'pla', name: 'PLA', density: 1.24 },
-  { id: 'petg', name: 'PETG', density: 1.27 },
-  { id: 'abs', name: 'ABS', density: 1.04 },
-  { id: 'asa', name: 'ASA', density: 1.07 },
-  { id: 'tpu', name: 'TPU', density: 1.21 },
-  { id: 'pa', name: 'Nylon (PA6)', density: 1.14 },
-  { id: 'pc', name: 'PC', density: 1.2 },
-  { id: 'hips', name: 'HIPS', density: 1.04 },
-  { id: 'pva', name: 'PVA', density: 1.23 },
-];
+export const MATERIALS: Material[] = data.materials.map(({ id, name, density }) => ({ id, name, density }));
 
 export const G_PER_OZ = 28.349523125;
 export const G_PER_LB = 453.59237;

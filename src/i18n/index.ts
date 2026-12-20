@@ -52,6 +52,16 @@ export const TOOLS: ToolMeta[] = [
     },
   },
   {
+    id: 'esteps',
+    paths: { en: '/e-steps-calculator/', es: '/es/calculadora-e-steps/' },
+    embedPaths: { en: '/embed/e-steps-calculator/', es: '/es/embed/calculadora-e-steps/' },
+    name: { en: 'E-Steps & Rotation Distance Calculator', es: 'Calculadora de E-steps y rotation distance' },
+    blurb: {
+      en: 'Calibrate your extruder: from a 100 mm extrusion test to the corrected E-steps for Marlin or rotation_distance for Klipper, with the commands to save it.',
+      es: 'Calibra tu extrusor: de una prueba de extrusión de 100 mm a los E-steps corregidos para Marlin o el rotation_distance para Klipper, con los comandos para guardarlo.',
+    },
+  },
+  {
     id: 'tolerance',
     paths: { en: '/tolerance-test-generator/', es: '/es/generador-prueba-de-tolerancias/' },
     embedPaths: { en: '/embed/tolerance-test-generator/', es: '/es/embed/generador-prueba-de-tolerancias/' },
@@ -80,6 +90,7 @@ export const PAGES = {
   privacy: { en: '/privacy/', es: '/es/privacidad/' },
   terms: { en: '/terms/', es: '/es/terminos/' },
   suggest: { en: '/suggest-a-tool/', es: '/es/sugerir-herramienta/' },
+  credits: { en: '/credits/', es: '/es/creditos/' },
 } satisfies Record<string, LocalizedPaths>;
 
 export const UI = {
@@ -90,6 +101,7 @@ export const UI = {
       about: 'About',
       contact: 'Contact',
       suggest: 'Suggest a tool',
+      credits: 'Credits',
       ad: 'Advertisement',
       privacy: 'Privacy',
       terms: 'Terms',
@@ -115,6 +127,7 @@ export const UI = {
       about: 'Acerca',
       contact: 'Contacto',
       suggest: 'Sugerir una herramienta',
+      credits: 'Créditos',
       ad: 'Publicidad',
       privacy: 'Privacidad',
       terms: 'Términos',

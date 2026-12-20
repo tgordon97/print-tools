@@ -12,6 +12,8 @@ const pages = [
   ['filament', 'es', 'es/calculadora-de-filamento/index.html'],
   ['flow', 'en', 'volumetric-flow-calculator/index.html'],
   ['flow', 'es', 'es/calculadora-caudal-volumetrico/index.html'],
+  ['esteps', 'en', 'e-steps-calculator/index.html'],
+  ['esteps', 'es', 'es/calculadora-e-steps/index.html'],
   ['tolerance', 'en', 'tolerance-test-generator/index.html'],
   ['tolerance', 'es', 'es/generador-prueba-de-tolerancias/index.html'],
   ['box', 'en', 'parametric-box-generator/index.html'],

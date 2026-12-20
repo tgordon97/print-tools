@@ -1,0 +1,46 @@
+---
+import TextPage from '../components/TextPage.astro';
+import { SITE, REPO_URL } from '../config/site';
+import { PAGES } from '../i18n';
+import { CONTRIBUTORS } from '../data/community';
+import materials from '../data/materials.json';
+import { LIBRARIES } from '../data/libraries';
+---
+
+<TextPage
+  locale="en"
+  paths={PAGES.credits}
+  title="Credits"
+  description={`The people who contribute to ${SITE.name}, the open-source libraries it is built on and where its material data comes from.`}
+>
+  <h2>People</h2>
+  <p>Everyone who has had a change merged into the project, in order of contributions:</p>
+  <ul>
+    {CONTRIBUTORS.map((c) => <li><a href={c.url} rel="noopener">{c.login}</a></li>)}
+  </ul>
+  <p>
+    Want your name here? Fix a number, add a material or build a tool: the
+    <a href={`${REPO_URL}/blob/main/CONTRIBUTING.md`} rel="noopener">contributing guide</a> explains how.
+    The list updates once a day.
+  </p>
+
+  <h2>Open-source software</h2>
+  <p>The site stands on these projects:</p>
+  <ul>
+    {LIBRARIES.map((l) => <li><a href={l.url} rel="noopener">{l.name}</a> ({l.license}): {l.use.en}</li>)}
+  </ul>
+
+  <h2>Material data</h2>
+  <p>
+    Densities are starting values you can always overwrite with the figure on your own spool.
+    Each one names its source in
+    <a href={`${REPO_URL}/blob/main/src/data/materials.json`} rel="noopener">the data file</a>,
+    which anyone can correct with a pull request:
+  </p>
+  <table>
+    <thead><tr><th>Material</th><th class="n">g/cm³</th><th>Source</th></tr></thead>
+    <tbody>
+      {materials.materials.map((m) => <tr><td>{m.name}</td><td class="n">{m.density}</td><td>{m.source}</td></tr>)}
+    </tbody>
+  </table>
+</TextPage>

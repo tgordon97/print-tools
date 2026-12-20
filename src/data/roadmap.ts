@@ -9,10 +9,6 @@ export const PLANNED: { en: string; es: string }[] = [
     es: 'Filamento restante por peso, con una lista comunitaria de pesos de bobinas vacías',
   },
   {
-    en: 'Extruder E-steps and rotation distance calibration (Marlin and Klipper)',
-    es: 'Calibración de pasos del extrusor y rotation distance (Marlin y Klipper)',
-  },
-  {
     en: 'Flow rate (extrusion multiplier) calibration from a measured wall',
     es: 'Calibración de flujo (multiplicador de extrusión) a partir de una pared medida',
   },

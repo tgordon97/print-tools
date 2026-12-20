@@ -1,0 +1,14 @@
+{
+  "$schema": "./materials.schema.json",
+  "materials": [
+    { "id": "pla", "name": "PLA", "density": 1.24, "source": "Prusament PLA technical data sheet (Prusa Polymers)" },
+    { "id": "petg", "name": "PETG", "density": 1.27, "source": "Prusament PETG technical data sheet (Prusa Polymers)" },
+    { "id": "abs", "name": "ABS", "density": 1.04, "source": "Typical published value for unfilled ABS; check your spool's data sheet" },
+    { "id": "asa", "name": "ASA", "density": 1.07, "source": "Prusament ASA technical data sheet (Prusa Polymers)" },
+    { "id": "tpu", "name": "TPU", "density": 1.21, "source": "Typical published value for TPU 95A; check your spool's data sheet" },
+    { "id": "pa", "name": "Nylon (PA6)", "density": 1.14, "source": "Typical published value for unfilled PA6; check your spool's data sheet" },
+    { "id": "pc", "name": "PC", "density": 1.2, "source": "Typical published value for unfilled polycarbonate; check your spool's data sheet" },
+    { "id": "hips", "name": "HIPS", "density": 1.04, "source": "Typical published value for HIPS; check your spool's data sheet" },
+    { "id": "pva", "name": "PVA", "density": 1.23, "source": "Typical published value for PVA support filament; check your spool's data sheet" }
+  ]
+}

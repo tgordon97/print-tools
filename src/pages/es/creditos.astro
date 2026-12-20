@@ -1,0 +1,46 @@
+---
+import TextPage from '../../components/TextPage.astro';
+import { SITE, REPO_URL } from '../../config/site';
+import { PAGES } from '../../i18n';
+import { CONTRIBUTORS } from '../../data/community';
+import materials from '../../data/materials.json';
+import { LIBRARIES } from '../../data/libraries';
+---
+
+<TextPage
+  locale="es"
+  paths={PAGES.credits}
+  title="Créditos"
+  description={`Las personas que colaboran con ${SITE.name}, las bibliotecas de código abierto en las que se apoya y de dónde salen sus datos de materiales.`}
+>
+  <h2>Personas</h2>
+  <p>Todas las personas con algún cambio incorporado al proyecto, ordenadas por cantidad de aportes:</p>
+  <ul>
+    {CONTRIBUTORS.map((c) => <li><a href={c.url} rel="noopener">{c.login}</a></li>)}
+  </ul>
+  <p>
+    ¿Quieres aparecer aquí? Corrige un número, agrega un material o construye una herramienta: la
+    <a href={`${REPO_URL}/blob/main/CONTRIBUTING.md`} rel="noopener">guía para colaborar</a> (en inglés) explica cómo.
+    La lista se actualiza una vez al día.
+  </p>
+
+  <h2>Software de código abierto</h2>
+  <p>El sitio se apoya en estos proyectos:</p>
+  <ul>
+    {LIBRARIES.map((l) => <li><a href={l.url} rel="noopener">{l.name}</a> ({l.license}): {l.use.es}</li>)}
+  </ul>
+
+  <h2>Datos de materiales</h2>
+  <p>
+    Las densidades son valores iniciales que siempre puedes reemplazar por el dato de tu propia
+    bobina. Cada una indica su fuente en
+    <a href={`${REPO_URL}/blob/main/src/data/materials.json`} rel="noopener">el archivo de datos</a> (en inglés),
+    que cualquiera puede corregir con un pull request:
+  </p>
+  <table>
+    <thead><tr><th>Material</th><th class="n">g/cm³</th><th>Fuente</th></tr></thead>
+    <tbody>
+      {materials.materials.map((m) => <tr><td>{m.name}</td><td class="n">{m.density}</td><td>{m.source}</td></tr>)}
+    </tbody>
+  </table>
+</TextPage>

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { JSX } from 'preact';
 
 /** Parses "1.5", "1,5" or "" (→ 0). Returns null when the text is not a number. */
@@ -54,7 +54,9 @@ export function useToolState<T extends State>(
     return options ? options.includes(v) : parseNum(v) !== null;
   };
 
-  useEffect(() => {
+  // Layout effect: runs before the browser handles any input, so an early click or selection
+  // is applied on top of the restored state instead of being overwritten by it.
+  useLayoutEffect(() => {
     const next: State = { ...defaults };
     const params = new URLSearchParams(location.search);
     const fromUrl = keys.some((k) => params.has(k));
@@ -75,7 +77,8 @@ export function useToolState<T extends State>(
 
   // Layout effect: saved synchronously, so leaving the page right after typing loses nothing.
   useLayoutEffect(() => {
-    if (!ready.current) return;
+    // `state === defaults` is only true before the restore above has been applied.
+    if (!ready.current || state === defaults) return;
     writeStorage(storageKey, state);
     const params = new URLSearchParams();
     for (const k of keys) if (state[k] !== defaults[k]) params.set(k, state[k]);
@@ -88,7 +91,7 @@ export function useToolState<T extends State>(
   }, [state]);
 
   const patch = (p: Partial<T>) => setState((s) => ({ ...s, ...p }));
-  const reset = () => setState(defaults);
+  const reset = () => setState({ ...defaults });
   return [state, patch, reset];
 }
 

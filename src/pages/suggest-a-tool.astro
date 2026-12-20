@@ -3,6 +3,7 @@ import TextPage from '../components/TextPage.astro';
 import { SITE, REPO_URL } from '../config/site';
 import { PAGES } from '../i18n';
 import { PLANNED } from '../data/roadmap';
+import { IDEAS } from '../data/community';
 ---
 
 <TextPage
@@ -33,6 +34,20 @@ import { PLANNED } from '../data/roadmap';
     <li>what you would type in and what you expect to get out;</li>
     <li>how you solve it today, and what is annoying about that.</li>
   </ul>
+
+  {
+    IDEAS.length > 0 && (
+      <>
+        <h2>Most voted right now</h2>
+        <ol>
+          {IDEAS.map((i) => (
+            <li><a href={i.url} rel="noopener nofollow ugc">{i.title}</a> ({i.votes} votes)</li>
+          ))}
+        </ol>
+        <p>Updated once a day from GitHub. An idea shows up here once someone besides its author votes for it.</p>
+      </>
+    )
+  }
 
   <h2>What gets built</h2>
   <p>

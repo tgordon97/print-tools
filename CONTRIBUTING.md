@@ -6,6 +6,7 @@ Thanks for helping. This site is a set of free 3D-printing tools that run entire
 
 - **Report a wrong number or a broken page.** Every tool page has a "Report a problem" link that opens a prefilled issue. Say what you typed, what you got and what you expected.
 - **Suggest a tool.** Open a discussion in the *Ideas* category. Describe the problem you want solved, not only the tool.
+- **Add or correct a material.** Edit `src/data/materials.json`: id, name, density in g/cm³ and where the number comes from (the maker's data sheet is best). Tests check the file on every pull request.
 - **Fix or add something.** Pull requests are welcome; see below.
 
 ## Running it
@@ -32,6 +33,7 @@ npx astro build && npx playwright test   # browser tests against the built site
 - `src/components/` — the interactive parts (Preact islands).
 - `src/pages/` — one page per tool and language, with the explanation and FAQ.
 - `src/i18n/` — tool registry and interface text.
+- `src/data/` — data files anyone can correct (materials), plus the planned-tools list.
 - `src/config/site.ts` — site name, address and IDs, in one place.
 - `e2e/` — browser tests.
 

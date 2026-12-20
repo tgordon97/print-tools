@@ -3,6 +3,7 @@ import TextPage from '../../components/TextPage.astro';
 import { SITE, REPO_URL } from '../../config/site';
 import { PAGES } from '../../i18n';
 import { PLANNED } from '../../data/roadmap';
+import { IDEAS } from '../../data/community';
 ---
 
 <TextPage
@@ -33,6 +34,20 @@ import { PLANNED } from '../../data/roadmap';
     <li>qué datos ingresarías y qué resultado esperas;</li>
     <li>cómo lo resuelves hoy y qué te molesta de eso.</li>
   </ul>
+
+  {
+    IDEAS.length > 0 && (
+      <>
+        <h2>Las más votadas ahora</h2>
+        <ol>
+          {IDEAS.map((i) => (
+            <li><a href={i.url} rel="noopener nofollow ugc">{i.title}</a> ({i.votes} votos)</li>
+          ))}
+        </ol>
+        <p>Se actualiza una vez al día desde GitHub. Una idea aparece aquí cuando la vota alguien más que su autor.</p>
+      </>
+    )
+  }
 
   <h2>Qué se construye</h2>
   <p>

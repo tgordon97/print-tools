@@ -1,0 +1,124 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import EstepsCalculator from '../components/EstepsCalculator';
+import { ESTEPS_LABELS } from '../i18n/esteps';
+import { TOOLS } from '../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'esteps')!;
+const faqs = [
+  {
+    q: 'What are E-steps?',
+    a: 'E-steps are the number of motor steps the firmware sends to the extruder to move one millimetre of filament. If the number is too low the printer under-extrudes everything; too high and it over-extrudes. Marlin stores it as steps per mm (M92 E). Klipper stores the same information the other way round, as rotation_distance: the millimetres of filament moved by one full turn.',
+  },
+  {
+    q: 'How do I calculate new E-steps?',
+    a: 'Multiply the current E-steps by the length you asked for and divide by the length that actually went in. With 93 steps/mm, 100 mm requested and 97 mm measured: 93 × 100 ÷ 97 = 95.88 steps/mm.',
+  },
+  {
+    q: 'How do I calculate rotation_distance in Klipper?',
+    a: 'Multiply the current rotation_distance by the length that actually went in and divide by the length you asked for. With 33.5, 100 mm requested and 97 mm measured: 33.5 × 97 ÷ 100 = 32.495. It is the inverse of the Marlin correction because a larger rotation_distance means less filament, not more.',
+  },
+  {
+    q: 'Where do I find my current E-steps?',
+    a: 'In Marlin, send M503 from a terminal and read the E value on the M92 line, or look in the printer menu under Control > Motion > Steps/mm. In Klipper, open printer.cfg and read rotation_distance in the [extruder] section.',
+  },
+  {
+    q: 'Should I calibrate E-steps or flow rate?',
+    a: 'E-steps first, once per extruder. It corrects the machine: how much filament the motor feeds. Flow rate (extrusion multiplier) is set afterwards in the slicer, per filament, and corrects for that material’s diameter and behaviour. Fixing a filament problem with E-steps makes every other filament wrong.',
+  },
+  {
+    q: 'How often do I need to redo it?',
+    a: 'Only when the extruder changes: a new extruder or drive gear, a different gear ratio, or new firmware flashed with default values. Changing filament or nozzle does not change E-steps.',
+  },
+];
+---
+
+<ToolPage
+  locale="en"
+  tool={tool}
+  title="E-Steps Calculator — Extruder Calibration, Marlin & Klipper"
+  description="Free E-steps calculator: enter your extrusion test and get the corrected E-steps for Marlin or rotation_distance for Klipper, with the commands to save it."
+  h1="E-Steps & Rotation Distance Calculator"
+  lede="Ask your extruder for 100 mm, measure what really went in, and get the corrected E-steps for Marlin or rotation_distance for Klipper, ready to paste."
+  faqTitle="Frequently asked questions"
+  faqs={faqs}
+>
+  <EstepsCalculator slot="tool" client:load labels={ESTEPS_LABELS.en} />
+
+  <h2>How to run the extrusion test</h2>
+  <ol>
+    <li>Heat the hotend to the printing temperature of the loaded filament. Firmware refuses to extrude cold.</li>
+    <li>
+      Measure 120 mm up the filament from the point where it enters the extruder and make a fine
+      mark there.
+    </li>
+    <li>
+      Extrude 100 mm slowly, so nozzle pressure does not distort the result. In Marlin: <code>M83</code> then <code>G1 E100 F100</code>. In Klipper: <code>M83</code> then <code>G1 E100 F60</code>.
+    </li>
+    <li>
+      Measure from the extruder inlet to the mark. If exactly 100 mm went in, 20 mm are left. Type
+      what you measured into the calculator.
+    </li>
+    <li>Save the new value, then repeat the test once to confirm.</li>
+  </ol>
+
+  <h2>The formulas</h2>
+  <pre class="formula">actual length         = mark distance − distance left to the mark
+new E-steps (Marlin)  = current E-steps × requested ÷ actual
+new rotation_distance = current rotation_distance × actual ÷ requested   (Klipper)
+extrusion error (%)   = (actual − requested) ÷ requested × 100</pre>
+
+  <h2>Worked example</h2>
+  <p>Mark at 120 mm, 100 mm requested, 23 mm left to the mark afterwards.</p>
+  <table>
+    <tbody>
+      <tr><td>Actual length</td><td>120 − 23</td><td class="n">97 mm</td></tr>
+      <tr><td>Extrusion error</td><td>(97 − 100) ÷ 100</td><td class="n">−3%</td></tr>
+      <tr><td>Marlin, from 93 steps/mm</td><td>93 × 100 ÷ 97</td><td class="n">95.88 steps/mm</td></tr>
+      <tr><td>Klipper, from 33.5</td><td>33.5 × 97 ÷ 100</td><td class="n">32.495</td></tr>
+    </tbody>
+  </table>
+  <p>
+    The extruder was feeding 3% too little. In Marlin the number goes up, in Klipper it goes down,
+    and both changes do the same thing: more motor movement per millimetre asked.
+  </p>
+
+  <h2>Saving the result</h2>
+  <p>
+    <strong>Marlin:</strong> send <code>M92 E95.88</code> to apply it and <code>M500</code> to store
+    it. Without <code>M500</code> the value is lost at the next power cycle. If your slicer's start
+    G-code contains its own <code>M92</code> line, change it there too or it will overwrite yours
+    on every print.
+  </p>
+  <p>
+    <strong>Klipper:</strong> edit <code>rotation_distance</code> in the <code>[extruder]</code>
+    section of <code>printer.cfg</code>, save and restart. The Klipper documentation rounds it to
+    three decimals.
+  </p>
+
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>
+      <strong>Extruding fast.</strong> At normal print feed rates the nozzle pushes back and the
+      drive gear slips a little, so the measurement mixes two problems. Keep it at 100 mm/min or
+      less.
+    </li>
+    <li>
+      <strong>Measuring to the wrong point.</strong> Both measurements must go to the same fixed
+      spot on the extruder. A millimetre of error is a full 1% of the result.
+    </li>
+    <li>
+      <strong>Using the formula upside down in Klipper.</strong> Copying the Marlin formula for
+      rotation_distance doubles the error instead of removing it.
+    </li>
+    <li>
+      <strong>Calibrating around a fault.</strong> An error above 10–20% almost never comes from
+      E-steps. Look for a partly clogged nozzle, a worn or loose drive gear, wrong tension, or a
+      wrong starting value.
+    </li>
+    <li>
+      <strong>Skipping the second test.</strong> One extra run after saving catches typos and
+      values that did not get stored.
+    </li>
+  </ul>
+</ToolPage>

@@ -46,3 +46,13 @@
 - `www` redirige con 301 al dominio sin www (regla en Cloudflare) y la dirección workers.dev quedó apagada (`workers_dev: false`).
 - IndexNow: clave publicada y 22 URLs enviadas (respuesta 202). Tras cada despliegue con páginas nuevas: `npm run build && npm run indexnow`.
 - Bing Webmaster: pendiente, necesita el inicio de sesión del dueño; después se importa el sitio desde Search Console.
+
+## 2026-12-19 (noche)
+
+- Herramienta nueva: calculadora de E-steps y rotation distance (Marlin y Klipper), en inglés y español, con versión para insertar, pruebas e imagen para compartir.
+- Materiales en `src/data/materials.json` con fuente por dato y esquema; `tests/data.test.ts` valida el archivo.
+- GitHub Actions: `ci.yml` corre tipos, pruebas, build y pruebas de navegador en cada pull request y push; `community.yml` actualiza una vez al día `src/data/community.json` (ideas con 2 o más votos y colaboradores) y solo hace commit si cambió.
+- Página de créditos (`/credits/`, `/es/creditos/`): colaboradores, bibliotecas y fuentes de los materiales.
+- Corregido: una selección hecha justo al cargar la página ya no se pierde al restaurar el estado guardado (`useToolState`).
+- Aviso de consentimiento: no se construye uno propio. Google exige una plataforma certificada para Europa; se usa la de AdSense ("Privacidad y mensajes"), gratis, que se activa desde la cuenta de AdSense cuando se aprueben los anuncios.
+- Pendiente del dueño: instalar la app de giscus en el repositorio si se quieren comentarios; token de Cloudflare Web Analytics; Bing Webmaster.

@@ -1,0 +1,12 @@
+---
+import EmbedPage from '../../components/EmbedPage.astro';
+import EstepsCalculator from '../../components/EstepsCalculator';
+import { ESTEPS_LABELS } from '../../i18n/esteps';
+import { TOOLS } from '../../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'esteps')!;
+---
+
+<EmbedPage locale="en" tool={tool}>
+  <EstepsCalculator client:load labels={ESTEPS_LABELS.en} embed />
+</EmbedPage>
