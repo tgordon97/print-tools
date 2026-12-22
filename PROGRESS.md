@@ -66,3 +66,4 @@
 - Páginas legales, contacto y acerca de reescritas para AdSense, sin nombres personales. Anuncios apagados; `ads.txt` y etiqueta de verificación activos con el ID de AdSense.
 - Enlace "Sugerir una mejora" con plantilla de issue.
 - `contact@extrudekit.com` activo desde el 2026-12-22 con Email Routing de Cloudflare (gratis, reenvía al dueño). Entrega comprobada con un correo real.
+- AdSense: extrudekit.com verificado (por `ads.txt`) y revisión pedida el 2026-12-22. Al aprobarse: crear los bloques, cargar `ads.slots`, activar el mensaje de consentimiento en AdSense y recién entonces `ads.enabled: true`, con el OK de Tomás.
