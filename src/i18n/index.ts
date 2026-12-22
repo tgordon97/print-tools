@@ -89,6 +89,7 @@ export const PAGES = {
   contact: { en: '/contact/', es: '/es/contacto/' },
   privacy: { en: '/privacy/', es: '/es/privacidad/' },
   terms: { en: '/terms/', es: '/es/terminos/' },
+  guides: { en: '/guides/', es: '/es/guias/' },
   suggest: { en: '/suggest-a-tool/', es: '/es/sugerir-herramienta/' },
   credits: { en: '/credits/', es: '/es/creditos/' },
 } satisfies Record<string, LocalizedPaths>;
@@ -96,7 +97,7 @@ export const PAGES = {
 export const UI = {
   en: {
     tagline: 'Free, accurate tools for 3D printing',
-    nav: { tools: 'Tools', about: 'About', github: 'GitHub' },
+    nav: { tools: 'Tools', guides: 'Guides', about: 'About', github: 'GitHub' },
     footer: {
       about: 'About',
       contact: 'Contact',
@@ -106,14 +107,16 @@ export const UI = {
       privacy: 'Privacy',
       terms: 'Terms',
       source: 'Open source on GitHub',
-      rights: 'Free to use. No sign-up, no tracking cookies.',
+      rights: 'Free to use. No sign-up.',
+      improve: 'Suggest an improvement',
     },
     langSwitch: 'Español',
     langSwitchLabel: 'Ver esta página en español',
     home: 'Home',
     skip: 'Skip to the tool',
     related: 'Related tools',
-    improve: 'Report a problem or improve this page',
+    guides: 'Guides that go with this tool',
+    improve: 'Suggest an improvement to this page',
     embedTitle: 'Embed this calculator on your site',
     embedText: 'Copy this code into your page. It is free; the only condition is keeping the credit link visible.',
     copy: 'Copy code',
@@ -122,7 +125,7 @@ export const UI = {
   },
   es: {
     tagline: 'Herramientas gratis y precisas para impresión 3D',
-    nav: { tools: 'Herramientas', about: 'Acerca', github: 'GitHub' },
+    nav: { tools: 'Herramientas', guides: 'Guías', about: 'Acerca', github: 'GitHub' },
     footer: {
       about: 'Acerca',
       contact: 'Contacto',
@@ -132,18 +135,55 @@ export const UI = {
       privacy: 'Privacidad',
       terms: 'Términos',
       source: 'Código abierto en GitHub',
-      rights: 'Uso libre. Sin registro ni cookies de seguimiento.',
+      rights: 'Uso libre. Sin registro.',
+      improve: 'Sugerir una mejora',
     },
     langSwitch: 'English',
     langSwitchLabel: 'View this page in English',
     home: 'Inicio',
     skip: 'Ir a la herramienta',
     related: 'Herramientas relacionadas',
-    improve: 'Reportar un problema o mejorar esta página',
+    guides: 'Guías que acompañan esta herramienta',
+    improve: 'Sugerir una mejora para esta página',
     embedTitle: 'Inserta esta calculadora en tu sitio',
     embedText: 'Copia este código en tu página. Es gratis; la única condición es dejar visible el enlace de crédito.',
     copy: 'Copiar código',
     copied: 'Copiado',
     poweredBy: 'Calculadora de',
+  },
+} as const;
+
+export const GUIDE_UI = {
+  en: {
+    guides: 'Guides',
+    contents: 'In this guide',
+    faq: 'Frequently asked questions',
+    tools: 'Tools used in this guide',
+    related: 'Keep reading',
+    sources: 'Sources',
+    updated: 'Updated',
+    minutes: 'min read',
+    indexTitle: '3D Printing Guides: Cost, Materials, Calibration, Design',
+    indexDescription:
+      'Practical 3D printing guides with worked numbers: real cost, quoting, materials, calibration, tolerances, support-free design and troubleshooting.',
+    indexH1: '3D printing guides',
+    indexLede:
+      'Short, practical guides with real arithmetic in them. Each one explains a decision you make when you print, works through an example and links to the tool that does the math for you.',
+  },
+  es: {
+    guides: 'Guías',
+    contents: 'En esta guía',
+    faq: 'Preguntas frecuentes',
+    tools: 'Herramientas usadas en esta guía',
+    related: 'Sigue leyendo',
+    sources: 'Fuentes',
+    updated: 'Actualizada el',
+    minutes: 'min de lectura',
+    indexTitle: 'Guías de impresión 3D: costos, materiales y calibración',
+    indexDescription:
+      'Guías prácticas de impresión 3D con números resueltos: costo real, presupuestos, materiales, calibración, tolerancias, diseño sin soportes y fallas.',
+    indexH1: 'Guías de impresión 3D',
+    indexLede:
+      'Guías cortas y prácticas, con las cuentas a la vista. Cada una explica una decisión que tomas al imprimir, resuelve un ejemplo y enlaza la herramienta que hace el cálculo por ti.',
   },
 } as const;

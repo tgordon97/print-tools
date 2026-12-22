@@ -5,7 +5,7 @@
  * The space is reserved up front so a late-loading ad never shifts the page.
  * Rule: at most three slots on a page, never above the tool and never inside it.
  */
-import { SITE } from '../config/site';
+import { ADS_ON, PUBLISHER_ID } from '../config/site';
 
 interface Props {
   /** The ad unit ID from AdSense for this placement. */
@@ -13,7 +13,7 @@ interface Props {
   label: string;
 }
 const { slot, label } = Astro.props;
-const on = SITE.ads.enabled && SITE.ads.adsenseClient !== '' && slot !== '';
+const on = ADS_ON && slot !== '';
 ---
 
 {
@@ -23,7 +23,7 @@ const on = SITE.ads.enabled && SITE.ads.adsenseClient !== '' && slot !== '';
       <ins
         class="adsbygoogle"
         style="display:block"
-        data-ad-client={SITE.ads.adsenseClient}
+        data-ad-client={`ca-${PUBLISHER_ID}`}
         data-ad-slot={slot}
         data-ad-format="auto"
         data-full-width-responsive="true"

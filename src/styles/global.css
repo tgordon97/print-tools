@@ -93,6 +93,21 @@ h1 { font-size: clamp(1.6rem, 4.5vw, 2.25rem); line-height: 1.15; font-weight: 7
 .card span { color: var(--muted); font-size: 0.93rem; }
 .embed-code { width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: 0.82rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem; resize: vertical; }
 
+.section-title { font-size: 1.4rem; font-weight: 700; margin: 2.25rem 0 0.6rem; }
+.section-title a { color: var(--ink); text-decoration: none; }
+.section-title a:hover { text-decoration: underline; }
+
+/* ---------- guides ---------- */
+.byline { color: var(--muted); font-size: 0.88rem; margin: 0 0 1rem; }
+.toc { max-width: 46rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1.1rem; }
+.toc p { font-weight: 700; margin: 0 0 0.35rem; }
+.toc ol { list-style: decimal; padding-left: 1.3rem; margin: 0; }
+.toc a { display: inline-block; padding: 0.25rem 0; }
+.prose.guide { margin-top: 1.5rem; }
+.guide h2, .guide h3 { scroll-margin-top: 1rem; }
+.guide pre { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem 1rem; margin: 0 0 1rem; overflow-x: auto; }
+.guide table { display: block; width: fit-content; max-width: 100%; overflow-x: auto; }
+
 /* ---------- calculator ---------- */
 .calc { margin-top: 0.5rem; }
 .calc-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-bottom: 0.9rem; }

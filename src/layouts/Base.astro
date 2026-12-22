@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, REPO_URL } from '../config/site';
+import { ADS_ON, PUBLISHER_ID, REPO_URL, SITE, issueUrl } from '../config/site';
 import { HTML_LANG, OG_LOCALE, PAGES, UI, type Locale, type LocalizedPaths } from '../i18n';
 
 interface Props {
@@ -14,15 +14,17 @@ interface Props {
   embed?: boolean;
   /** Sharing image, as a path under /og/. */
   image?: string;
+  /** Set on guides: marks the page as an article. ISO dates. */
+  article?: { published: string; updated: string };
 }
 
-const { locale, title, description, paths, jsonLd = [], embed = false, image } = Astro.props;
+const { locale, title, description, paths, jsonLd = [], embed = false, image, article } = Astro.props;
 const t = UI[locale];
 const other: Locale = locale === 'en' ? 'es' : 'en';
 const abs = (path: string) => new URL(path, SITE.url).href;
 const canonical = abs(paths[locale]);
 const ogImage = abs(image ?? `/og/home-${locale}.png`);
-const adsOn = SITE.ads.enabled && SITE.ads.adsenseClient !== '' && !embed;
+const adsOn = ADS_ON && !embed;
 ---
 
 <!doctype html>
@@ -45,22 +47,26 @@ const adsOn = SITE.ads.enabled && SITE.ads.adsenseClient !== '' && !embed;
         </>
       )
     }
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    {article && <meta property="article:published_time" content={article.published} />}
+    {article && <meta property="article:modified_time" content={article.updated} />}
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={OG_LOCALE[locale]} />
+    <meta property="og:locale:alternate" content={OG_LOCALE[other]} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
+    {PUBLISHER_ID && !embed && <meta name="google-adsense-account" content={`ca-${PUBLISHER_ID}`} />}
     {
       adsOn && (
         <script
           async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.ads.adsenseClient}`}
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${PUBLISHER_ID}`}
           crossorigin="anonymous"
         />
       )
@@ -92,6 +98,7 @@ const adsOn = SITE.ads.enabled && SITE.ads.adsenseClient !== '' && !embed;
             <a class="brand" href={PAGES.home[locale]}>{SITE.name}</a>
             <nav class="site-nav" aria-label="Main">
               <a href={PAGES.home[locale]}>{t.nav.tools}</a>
+              <a href={PAGES.guides[locale]}>{t.nav.guides}</a>
               <a href={PAGES.about[locale]}>{t.nav.about}</a>
               <a href={paths[other]} hreflang={other} lang={other} aria-label={t.langSwitchLabel}>{t.langSwitch}</a>
             </nav>
@@ -103,12 +110,14 @@ const adsOn = SITE.ads.enabled && SITE.ads.adsenseClient !== '' && !embed;
         <footer class="site-footer">
           <div class="wrap">
             <ul>
+              <li><a href={PAGES.guides[locale]}>{t.nav.guides}</a></li>
               <li><a href={PAGES.about[locale]}>{t.footer.about}</a></li>
               <li><a href={PAGES.suggest[locale]}>{t.footer.suggest}</a></li>
               <li><a href={PAGES.credits[locale]}>{t.footer.credits}</a></li>
               <li><a href={PAGES.contact[locale]}>{t.footer.contact}</a></li>
               <li><a href={PAGES.privacy[locale]}>{t.footer.privacy}</a></li>
               <li><a href={PAGES.terms[locale]}>{t.footer.terms}</a></li>
+              <li><a href={issueUrl(title, canonical)} rel="noopener">{t.footer.improve}</a></li>
               <li><a href={REPO_URL} rel="noopener">{t.footer.source}</a></li>
             </ul>
             <p>© {new Date().getFullYear()} {SITE.name}. {t.footer.rights}</p>

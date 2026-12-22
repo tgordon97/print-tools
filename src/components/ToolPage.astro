@@ -1,7 +1,9 @@
 ---
+import { getEntry } from 'astro:content';
 import AdSlot from './AdSlot.astro';
 import Base from '../layouts/Base.astro';
-import { SITE, REPO_URL } from '../config/site';
+import { SITE, issueUrl } from '../config/site';
+import { GUIDES } from '../data/guides';
 import { PAGES, TOOLS, UI, type Locale, type ToolMeta } from '../i18n';
 
 export interface Faq {
@@ -25,6 +27,13 @@ const t = UI[locale];
 const abs = (path: string) => new URL(path, SITE.url).href;
 const url = abs(tool.paths[locale]);
 const related = TOOLS.filter((x) => x.id !== tool.id);
+
+const guides = await Promise.all(
+  GUIDES.filter((g) => g.tools.includes(tool.id)).map(async (meta) => ({
+    meta,
+    data: (await getEntry('guides', `${locale}/${meta.id}`))!.data,
+  })),
+);
 
 const jsonLd = [
   {
@@ -63,10 +72,6 @@ const jsonLd = [
 const embedCode = `<iframe src="${abs(tool.embedPaths[locale])}" title="${tool.name[locale]}" width="100%" height="900" style="border:0" loading="lazy"></iframe>
 <p><a href="${url}">${tool.name[locale]}</a> — ${SITE.name}</p>`;
 
-const issueUrl = `${REPO_URL}/issues/new?${new URLSearchParams({
-  title: `[${tool.name.en}] `,
-  body: `Page: ${url}\n\nWhat is wrong or what could be better?\n\n`,
-}).toString()}`;
 ---
 
 <Base locale={locale} title={title} description={description} paths={tool.paths} jsonLd={jsonLd} image={`/og/${tool.id}-${locale}.png`}>
@@ -96,6 +101,24 @@ const issueUrl = `${REPO_URL}/issues/new?${new URLSearchParams({
     }
 
     {
+      guides.length > 0 && (
+        <>
+          <h2>{t.guides}</h2>
+          <ul class="card-list">
+            {guides.map((g) => (
+              <li>
+                <a class="card" href={g.meta.paths[locale]}>
+                  <strong>{g.data.h1}</strong>
+                  <span>{g.data.blurb}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+
+    {
       related.length > 0 && (
         <>
           <h2>{t.related}</h2>
@@ -117,6 +140,6 @@ const issueUrl = `${REPO_URL}/issues/new?${new URLSearchParams({
     <p>{t.embedText}</p>
     <textarea class="embed-code" rows="4" readonly aria-label={t.embedTitle} onclick="this.select()">{embedCode}</textarea>
 
-    <p><a href={issueUrl} rel="noopener">{t.improve}</a></p>
+    <p><a href={issueUrl(tool.name.en, url)} rel="noopener">{t.improve}</a></p>
   </article>
 </Base>

@@ -1,7 +1,9 @@
 ---
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
-import { PAGES, TOOLS, type Locale } from '../i18n';
+import { GUIDES } from '../data/guides';
+import { GUIDE_UI, PAGES, TOOLS, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
@@ -11,7 +13,7 @@ const copy = {
   en: {
     title: `${SITE.name} — Free 3D Printing Calculators and Generators`,
     description:
-      'Free, accurate 3D printing tools that run in your browser: cost and pricing calculator and more. No sign-up, no tracking cookies, open source.',
+      'Free, accurate 3D printing tools that run in your browser: cost, filament, flow and E-steps calculators, STL generators and practical guides. No sign-up.',
     h1: 'Free tools for 3D printing',
     lede: 'Calculators and generators made by people who print. Everything runs in your browser: nothing to install, no account, and your numbers never leave your device.',
     tools: 'Tools',
@@ -26,7 +28,7 @@ const copy = {
   es: {
     title: `${SITE.name} — Calculadoras y generadores gratis para impresión 3D`,
     description:
-      'Herramientas gratis y precisas para impresión 3D que funcionan en tu navegador: calculadora de costos y precios y más. Sin registro ni cookies de seguimiento.',
+      'Herramientas gratis para impresión 3D en tu navegador: calculadoras de costo, filamento, caudal y E-steps, generadores de STL y guías prácticas. Sin registro.',
     h1: 'Herramientas gratis para impresión 3D',
     lede: 'Calculadoras y generadores hechos por gente que imprime. Todo funciona en tu navegador: sin instalar nada, sin cuenta, y tus números no salen de tu dispositivo.',
     tools: 'Herramientas',
@@ -39,6 +41,10 @@ const copy = {
     ],
   },
 }[locale];
+
+const guides = await Promise.all(
+  GUIDES.map(async (meta) => ({ meta, data: (await getEntry('guides', `${locale}/${meta.id}`))!.data })),
+);
 
 const jsonLd = [
   {
@@ -62,6 +68,19 @@ const jsonLd = [
           <a class="card" href={tool.paths[locale]}>
             <strong>{tool.name[locale]}</strong>
             <span>{tool.blurb[locale]}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <h2 class="section-title"><a href={PAGES.guides[locale]}>{GUIDE_UI[locale].indexH1}</a></h2>
+  <ul class="card-list">
+    {
+      guides.map((g) => (
+        <li>
+          <a class="card" href={g.meta.paths[locale]}>
+            <strong>{g.data.h1}</strong>
+            <span>{g.data.blurb}</span>
           </a>
         </li>
       ))

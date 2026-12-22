@@ -1,10 +1,20 @@
 import type { APIRoute } from 'astro';
 import { REPO_URL, SITE } from '../config/site';
-import { TOOLS } from '../i18n';
+import { getEntry } from 'astro:content';
+import { GUIDES } from '../data/guides';
+import { TOOLS, type Locale } from '../i18n';
 
 const abs = (path: string) => new URL(path, SITE.url).href;
 
-export const GET: APIRoute = () =>
+const guideLines = (locale: Locale) =>
+  Promise.all(
+    GUIDES.map(async (g) => {
+      const { data } = (await getEntry('guides', `${locale}/${g.id}`))!;
+      return `- [${data.h1}](${abs(g.paths[locale])}): ${data.blurb}`;
+    }),
+  );
+
+export const GET: APIRoute = async () =>
   new Response(
     [
       `# ${SITE.name}`,
@@ -16,6 +26,12 @@ export const GET: APIRoute = () =>
       '',
       '## Herramientas (español)',
       ...TOOLS.map((t) => `- [${t.name.es}](${abs(t.paths.es)}): ${t.blurb.es}`),
+      '',
+      '## Guides',
+      ...(await guideLines('en')),
+      '',
+      '## Guías (español)',
+      ...(await guideLines('es')),
       '',
       '## Source',
       `- [Source code, formulas and tests (MIT)](${REPO_URL})`,

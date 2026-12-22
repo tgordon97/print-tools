@@ -16,15 +16,20 @@ export const SITE = {
    * *.pages.dev address, so the final domain is the only one that ever gets indexed.
    */
   indexable: !/\.(workers|pages)\.dev$/.test(new URL(url).hostname),
-  author: 'Tomás',
+  /** Mailbox on the site's own domain. Cloudflare Email Routing must be on before this is published. */
+  contactEmail: 'contact@extrudekit.com',
   github: {
     owner: 'tgordon97',
     repo: 'print-tools',
   },
-  /** Ads stay off until AdSense approves the site. When off, ad slots render nothing. */
+  /**
+   * Ads stay off until AdSense approves the site. When off, ad slots render nothing.
+   * Replace PUB_ID_AQUI with the publisher ID ("pub-" and 16 digits): that alone publishes ads.txt
+   * and the verification tag. Ads themselves need `enabled: true` as well.
+   */
   ads: {
     enabled: false,
-    adsenseClient: '', // e.g. "ca-pub-0000000000000000"
+    publisherId: 'PUB_ID_AQUI',
     /** Ad unit IDs from AdSense, one per placement. Empty = that placement is not rendered. */
     slots: { afterContent: '', afterFaq: '' },
   },
@@ -46,3 +51,12 @@ export const SITE = {
 };
 
 export const REPO_URL = `https://github.com/${SITE.github.owner}/${SITE.github.repo}`;
+
+/** The publisher ID when it is a real one, or null while the placeholder is still there. */
+export const PUBLISHER_ID: string | null = /^pub-\d{16}$/.test(SITE.ads.publisherId) ? SITE.ads.publisherId : null;
+/** Ads are shown only with a real publisher ID and the switch on. */
+export const ADS_ON: boolean = SITE.ads.enabled && PUBLISHER_ID !== null;
+
+/** New GitHub issue about one page, using the "Suggest an improvement" template. */
+export const issueUrl = (name: string, url: string): string =>
+  `${REPO_URL}/issues/new?${new URLSearchParams({ template: 'improvement.yml', title: `[${name}] `, page: url })}`;

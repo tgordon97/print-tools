@@ -14,5 +14,6 @@ export default defineConfig({
       i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } },
     }),
   ],
+  markdown: { syntaxHighlight: false },
   vite: { plugins: [tailwindcss()] },
 });

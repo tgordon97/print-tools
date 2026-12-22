@@ -1,0 +1,156 @@
+---
+import { getEntry, render } from 'astro:content';
+import AdSlot from './AdSlot.astro';
+import Base from '../layouts/Base.astro';
+import { SITE, issueUrl } from '../config/site';
+import { GUIDES, type GuideMeta } from '../data/guides';
+import { GUIDE_UI, PAGES, TOOLS, UI, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  guide: GuideMeta;
+}
+const { locale, guide } = Astro.props;
+const t = UI[locale];
+const g = GUIDE_UI[locale];
+const abs = (path: string) => new URL(path, SITE.url).href;
+const url = abs(guide.paths[locale]);
+
+const entry = (await getEntry('guides', `${locale}/${guide.id}`))!;
+const { data } = entry;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+const tools = TOOLS.filter((x) => guide.tools.includes(x.id));
+const related = await Promise.all(
+  guide.related.map(async (id) => ({
+    meta: GUIDES.find((x) => x.id === id)!,
+    data: (await getEntry('guides', `${locale}/${id}`))!.data,
+  })),
+);
+const image = `/og/guide-${guide.id}-${locale}.png`;
+const words = `${entry.body} ${data.faqs.map((f) => `${f.q} ${f.a}`).join(' ')}`.split(/\s+/).length;
+const minutes = Math.max(1, Math.round(words / 220));
+const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(data.updated));
+
+const org = { '@type': 'Organization', name: SITE.name, url: SITE.url };
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: data.h1,
+    description: data.description,
+    image: abs(image),
+    datePublished: data.published,
+    dateModified: data.updated,
+    inLanguage: locale,
+    mainEntityOfPage: url,
+    author: org,
+    publisher: org,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: data.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.home, item: abs(PAGES.home[locale]) },
+      { '@type': 'ListItem', position: 2, name: g.guides, item: abs(PAGES.guides[locale]) },
+      { '@type': 'ListItem', position: 3, name: data.h1, item: url },
+    ],
+  },
+];
+---
+
+<Base
+  locale={locale}
+  title={data.title}
+  description={data.description}
+  paths={guide.paths}
+  jsonLd={jsonLd}
+  image={image}
+  article={{ published: data.published, updated: data.updated }}
+>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href={PAGES.home[locale]}>{t.home}</a></li>
+      <li><a href={PAGES.guides[locale]}>{g.guides}</a></li>
+      <li aria-current="page">{data.h1}</li>
+    </ol>
+  </nav>
+  <h1>{data.h1}</h1>
+  <p class="lede">{data.lede}</p>
+  <p class="byline">
+    {g.updated} <time datetime={data.updated}>{date}</time> · {minutes} {g.minutes}
+  </p>
+
+  <nav class="toc" aria-labelledby="toc-title">
+    <p id="toc-title">{g.contents}</p>
+    <ol>
+      {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      <li><a href="#faq">{g.faq}</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose guide">
+    <Content />
+
+    <AdSlot slot={SITE.ads.slots.afterContent} label={t.footer.ad} />
+    <h2 id="faq">{g.faq}</h2>
+    {
+      data.faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))
+    }
+
+    <h2>{g.tools}</h2>
+    <ul class="card-list">
+      {
+        tools.map((x) => (
+          <li>
+            <a class="card" href={x.paths[locale]}>
+              <strong>{x.name[locale]}</strong>
+              <span>{x.blurb[locale]}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>{g.related}</h2>
+    <ul class="card-list">
+      {
+        related.map((r) => (
+          <li>
+            <a class="card" href={r.meta.paths[locale]}>
+              <strong>{r.data.h1}</strong>
+              <span>{r.data.blurb}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      data.sources.length > 0 && (
+        <>
+          <h2>{g.sources}</h2>
+          <ul>
+            {data.sources.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}
+          </ul>
+        </>
+      )
+    }
+
+    <p><a href={issueUrl(data.h1, url)} rel="noopener">{t.improve}</a></p>
+  </article>
+</Base>
