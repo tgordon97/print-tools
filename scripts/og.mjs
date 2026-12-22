@@ -1,6 +1,6 @@
 // Renders the 1200 × 630 sharing images into public/og/. Run with: npm run og
 // Reads names and pitches from the built site, so run `npm run build` first.
-import { mkdirSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, existsSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 
 const pages = [
@@ -18,7 +18,19 @@ const pages = [
   ['tolerance', 'es', 'es/generador-prueba-de-tolerancias/index.html'],
   ['box', 'en', 'parametric-box-generator/index.html'],
   ['box', 'es', 'es/generador-de-cajas-parametricas/index.html'],
+  ['guides', 'en', 'guides/index.html'],
+  ['guides', 'es', 'es/guias/index.html'],
 ];
+// Guide pages name their own sharing image, so they need no list here.
+for (const [locale, dir] of [['en', 'guides'], ['es', 'es/guias']]) {
+  for (const entry of readdirSync(`dist/${dir}`, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const file = `${dir}/${entry.name}/index.html`;
+    const id = readFileSync(`dist/${file}`, 'utf8').match(/\/og\/(guide-[a-z-]+)-(?:en|es)\.png/)[1];
+    pages.push([id, locale, file]);
+  }
+}
+const only = process.argv[2];
 
 const pick = (html, re) => (html.match(re)?.[1] ?? '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -41,12 +53,18 @@ mkdirSync('public/og', { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const [id, locale, file] of pages) {
+  if (only && !id.startsWith(only)) continue;
   const html = readFileSync(`dist/${file}`, 'utf8');
   const site = pick(html, /property="og:site_name" content="([^"]*)"/);
-  const heading = id === 'home' ? pick(html, /<h1[^>]*>([^<]*)</) : pick(html, /<h1[^>]*>([^<]*)</);
+  const heading = pick(html, /<h1[^>]*>([^<]*)</);
   const lede = pick(html, /<p class="lede"[^>]*>([^<]*)</);
   const tag = locale === 'es' ? 'Gratis · sin registro' : 'Free · no sign-up';
   await page.setContent(card({ site, heading, lede, tag }));
+  // Guide headings are longer than tool names: shrink until everything fits.
+  await page.evaluate(() => {
+    const h1 = document.querySelector('h1');
+    for (let size = 76; size > 48 && document.documentElement.scrollHeight > 630; size -= 4) h1.style.fontSize = `${size}px`;
+  });
   await page.screenshot({ path: `public/og/${id}-${locale}.png` });
   console.log(`og/${id}-${locale}.png  ${heading}`);
 }
