@@ -1,6 +1,8 @@
-# Printables and MakerWorld
+# Printables
 
-Print both models first and use photos of the real prints. Files are in `launch/models/`.
+Tomás decided on 2026-12-22 not to print the models, so the listings use renders and say so. Files are in `launch/models/`, pictures in `launch/images/`.
+
+MakerWorld is on hold: its rules, as quoted in the Bambu Lab forum, ask for at least three photos of the real print. Do not upload renders there as photos.
 
 ## Model 1: tolerance test
 
@@ -8,7 +10,11 @@ Print both models first and use photos of the real prints. Files are in `launch/
 
 **Files:** `tolerance-test-8mm-plate.stl`, `tolerance-test-8mm-pin.stl`
 
+**Pictures:** `render-tolerance-1.png` (cover), `render-tolerance-2.png`
+
 **Description:**
+
+The pictures are renders of the exact files. I have not printed this version yet. The files slice without errors in Bambu Studio for the A1 and A1 mini. If you print it, please post a photo and tell me how it fits.
 
 Find the clearance your printer and filament need for parts that fit together.
 
@@ -33,7 +39,11 @@ https://extrudekit.com/tolerance-test-generator/
 
 **Files:** `box-80x50x30mm-body.stl`, `box-80x50x30mm-lid.stl`
 
+**Pictures:** `render-box-2.png` (cover), `render-box-1.png`
+
 **Description:**
+
+The pictures are renders of the exact files. I have not printed this version yet. The files slice without errors in Bambu Studio for the A1 and A1 mini. If you print it, please post a photo and tell me how it fits.
 
 A plain box with rounded corners and a lid that fits inside the walls.
 
@@ -44,8 +54,10 @@ A plain box with rounded corners and a lid that fits inside the walls.
 For another size, thicker walls or a tighter lid, make your own for free in the browser:
 https://extrudekit.com/parametric-box-generator/
 
-**Print settings:** fill in the layer height, material and printer you really used. Print the parts as they are oriented in the files.
+**Print settings:** suggested, not tested on a printer: 0.2 mm layers, no supports. Print the parts as they are oriented in the files.
 
 **Tags:** box, container, storage, lid, parametric
 
 **Licence for both:** CC BY 4.0.
+
+**AI tag:** the shapes come from a parametric script, not from an AI model generator. The site code was written with help from AI. Choose the option that says this most accurately when uploading.

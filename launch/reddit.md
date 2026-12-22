@@ -2,7 +2,7 @@
 
 Check each community's self-promotion rule on the day. Each text goes to one place only.
 
-## 1. r/3Dprinting (with a photo of the printed test)
+## 1. r/3Dprinting (with `render-tolerance-1.png`, labelled as a render)
 
 **Title:** I made a free tolerance test generator: pick your pin size and clearances, download the STL
 
@@ -15,6 +15,8 @@ Set the pin diameter, the first clearance, the step and the number of holes. You
 https://extrudekit.com/tolerance-test-generator/
 
 Clearances are on the diameter: a hole marked 0.20 is 0.20 mm wider than the pin. The tightest hole the pin still enters is your number for that printer and material.
+
+The picture is a render: I have not printed this plate yet, so results from your printer are welcome.
 
 It is my own site. The tools are free and the code is open source. There is an optional paid plan for people who sell prints, and this generator does not need it.
 
@@ -36,7 +38,7 @@ The formula is on the page, with and without the slicer's rounded line profile. 
 
 If your slicer gives a different number for the same inputs, tell me which one and I will check it.
 
-## 3. r/functionalprint (with a photo of the printed box)
+## 3. r/functionalprint (only if the rules allow renders)
 
 **Title:** Box with a fitted lid in any size, from the browser to STL
 
@@ -47,6 +49,8 @@ This one is 80 × 50 × 30 mm inside. The generator takes the inside size, wall,
 The lid clearance is one number per side, so once you know what your printer needs you can reuse it.
 
 https://extrudekit.com/parametric-box-generator/
+
+The picture is a render, not a print.
 
 My own site. The generator is free and needs no account.
 

@@ -2,25 +2,26 @@
 
 Textos, modelos y capturas listos. **Nada está publicado.** Los publica Tomás desde sus cuentas.
 
-## Antes de empezar (una sola vez)
+## Imágenes
 
-1. Abrir en Bambu Studio `print/imprimir-A1.3mf` o `print/imprimir-A1-mini.3mf`, según la impresora. Trae las 4 piezas juntas, ya laminadas: PLA Basic, 0,2 mm, boquilla de 0,4 y placa PEI texturada, cerca de 1 hora y 36 g.
-2. Al terminar, probar el perno en los agujeros y la tapa en la caja.
-3. Sacar 2 o 3 fotos de cada una con luz natural y fondo liso. **Todavía no se imprimió ninguna.** No publicar los modelos sin haberlos impreso.
-4. Si algo no encaja o sale mal, corregir la herramienta antes de publicar.
+Tomás decidió el 2026-12-22 no imprimir los modelos. Se usan los renders de `images/`, hechos con los STL reales, y cada texto aclara que son renders y que el modelo no se imprimió.
+
+- Printables: acepta renders fieles al archivo.
+- MakerWorld: en pausa, porque pide al menos tres fotos de la impresión real.
+- Si más adelante se imprime: `print/` tiene las 4 piezas ya laminadas para la A1 y la A1 mini.
 
 ## Orden, un lugar por día
 
 | Paso | Dónde | Archivo | Necesita fotos |
 |---|---|---|---|
 | 1 | Comunidad en español | `reddit.md`, texto 4 | No |
-| 2 | Printables y MakerWorld | `printables-makerworld.md` | Sí |
-| 3 | r/3Dprinting | `reddit.md`, texto 1 | Sí |
+| 2 | Printables | `printables-makerworld.md` | No, renders |
+| 3 | r/3Dprinting | `reddit.md`, texto 1 | No, render |
 | 4 | Una comunidad de tu impresora | `reddit.md`, texto 2 | No |
-| 5 | r/functionalprint | `reddit.md`, texto 3 | Sí |
+| 5 | r/functionalprint | `reddit.md`, texto 3 | No, render si las reglas lo permiten |
 | 6 | Hacker News, martes a jueves a la mañana de EE. UU. | `show-hn.md` | No |
 | 7 | Sitios y listas, de a uno | `outreach.md` | No |
-| Más adelante | Product Hunt, con 8 a 10 herramientas (hoy hay 6) | `product-hunt.md` | Una |
+| Más adelante | Product Hunt, con 8 a 10 herramientas (hoy hay 6) | `product-hunt.md` | No |
 
 ## Reglas
 

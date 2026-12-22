@@ -27,7 +27,7 @@
 - Página "Sugerir herramienta" alimentada desde GitHub Discussions, comentarios con giscus, perfiles JSON de impresoras y materiales con validación, página de créditos.
 - Componente de anuncios, `ads.txt`, banner de consentimiento y enlaces de afiliado (todo apagado hasta la aprobación de AdSense).
 - Cloudflare Web Analytics: activo con instalación automática (comprobado el 2026-12-22); no hace falta token.
-- Lanzamiento: textos, STL y capturas listos en `launch/` (2026-12-22). Falta imprimir los dos modelos, sacar fotos y publicar (Tomás).
+- Lanzamiento: textos, STL y capturas listos en `launch/` (2026-12-22). Se publica con renders, sin imprimir (decisión de Tomás). Falta iniciar sesión en Printables para subir los dos modelos. MakerWorld en pausa: pide fotos reales.
 
 ## Sin verificar
 

@@ -22,4 +22,4 @@ All the tools are free. ExtrudeKit Pro is optional: it adds your logo to quotes,
 
 Which calculation still sends you to a spreadsheet?
 
-**Gallery:** the six screenshots in `launch/images/`, plus one photo of a printed tolerance test.
+**Gallery:** the six screenshots in `launch/images/`.
