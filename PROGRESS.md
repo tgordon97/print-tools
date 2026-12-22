@@ -57,7 +57,7 @@
 - Aviso de consentimiento: no se construye uno propio. Google exige una plataforma certificada para Europa; se usa la de AdSense ("Privacidad y mensajes"), gratis, que se activa desde la cuenta de AdSense cuando se aprueben los anuncios.
 - Pendiente del dueño: instalar la app de giscus en el repositorio si se quieren comentarios; token de Cloudflare Web Analytics; Bing Webmaster.
 
-## 2026-12-22 (rama `guides-seo-adsense`, sin publicar)
+## 2026-12-22 (publicado)
 
 - Ocho guías en inglés y español con índice, tabla de contenidos, preguntas frecuentes y datos estructurados; sus números se comprueban contra las calculadoras.
 - Dibujos de líneas en las tarjetas de herramientas y guías.
@@ -65,4 +65,4 @@
 - `_redirects` generado en cada build: 301 de cada dirección sin barra final y de `/sitemap.xml`.
 - Páginas legales, contacto y acerca de reescritas para AdSense, sin nombres personales. Anuncios apagados: falta el ID real en `ads.publisherId`.
 - Enlace "Sugerir una mejora" con plantilla de issue.
-- Antes de publicar: activar Email Routing de Cloudflare (gratis) para que `contact@extrudekit.com` reciba correo. Hoy el dominio no tiene registros MX.
+- Pendiente: activar Email Routing de Cloudflare (gratis) para que `contact@extrudekit.com` reciba correo. Hoy el dominio no tiene registros MX.
