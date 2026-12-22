@@ -45,6 +45,15 @@ const faqs = [
 >
   <BoxGenerator slot="tool" client:load labels={GENERATOR_LABELS.en} />
 
+  <h2>How to use the generator</h2>
+  <ol>
+    <li>Measure what will go inside and enter the inside length, width and height, with a little room to spare.</li>
+    <li>Choose the wall and floor thickness and the corner radius.</li>
+    <li>Set the lid clearance per side. If you do not know yours, print a tolerance test first.</li>
+    <li>Check the preview and the outside size, and make sure it fits on your bed.</li>
+    <li>Download the box and the lid as STL, together or separately, and slice them without scaling.</li>
+  </ol>
+
   <h2>How the box is built</h2>
   <p>You give the inside space. Everything else follows from it:</p>
   <pre class="formula">outside width  = inside width  + 2 × wall

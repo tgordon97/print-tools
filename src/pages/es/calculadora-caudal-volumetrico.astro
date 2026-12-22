@@ -45,6 +45,14 @@ const faqs = [
 >
   <FlowCalculator slot="tool" client:load labels={FLOW_LABELS.es} />
 
+  <h2>Cómo usar la calculadora</h2>
+  <ol>
+    <li>Elige tu boquilla. La calculadora propone un ancho de línea y una altura de capa que puedes cambiar.</li>
+    <li>Ingresa el caudal máximo de tu hotend con ese filamento, sacado de una prueba o del perfil de filamento de tu laminador.</li>
+    <li>Lee la velocidad máxima y la tabla con el límite para cada altura de capa.</li>
+    <li>Escribe la velocidad de tu perfil para ver qué parte del límite usa y si lo supera.</li>
+  </ol>
+
   <h2>Cómo el caudal volumétrico limita la velocidad</h2>
   <p>
     Un hotend solo puede fundir cierta cantidad de plástico por segundo. La velocidad, el ancho de

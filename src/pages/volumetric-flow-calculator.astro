@@ -45,6 +45,14 @@ const faqs = [
 >
   <FlowCalculator slot="tool" client:load labels={FLOW_LABELS.en} />
 
+  <h2>How to use the calculator</h2>
+  <ol>
+    <li>Choose your nozzle. The calculator proposes a line width and a layer height that you can change.</li>
+    <li>Enter the maximum flow of your hotend with that filament, from a flow test or from your slicer's filament profile.</li>
+    <li>Read the maximum speed, and the table with the limit for every layer height.</li>
+    <li>Type the speed of your profile to see how much of the limit it uses and whether it goes over.</li>
+  </ol>
+
   <h2>How volumetric flow limits print speed</h2>
   <p>
     A hotend can only melt so much plastic per second. Print speed, line width and layer height all
