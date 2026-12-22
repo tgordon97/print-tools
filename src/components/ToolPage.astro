@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import AdSlot from './AdSlot.astro';
+import Card from './Card.astro';
 import Base from '../layouts/Base.astro';
 import { SITE, issueUrl } from '../config/site';
 import { GUIDES } from '../data/guides';
@@ -106,12 +107,7 @@ const embedCode = `<iframe src="${abs(tool.embedPaths[locale])}" title="${tool.n
           <h2>{t.guides}</h2>
           <ul class="card-list">
             {guides.map((g) => (
-              <li>
-                <a class="card" href={g.meta.paths[locale]}>
-                  <strong>{g.data.h1}</strong>
-                  <span>{g.data.blurb}</span>
-                </a>
-              </li>
+              <Card href={g.meta.paths[locale]} title={g.data.h1} text={g.data.blurb} art={`guide-${g.meta.id}`} />
             ))}
           </ul>
         </>
@@ -124,12 +120,7 @@ const embedCode = `<iframe src="${abs(tool.embedPaths[locale])}" title="${tool.n
           <h2>{t.related}</h2>
           <ul class="card-list">
             {related.map((r) => (
-              <li>
-                <a class="card" href={r.paths[locale]}>
-                  <strong>{r.name[locale]}</strong>
-                  <span>{r.blurb[locale]}</span>
-                </a>
-              </li>
+              <Card href={r.paths[locale]} title={r.name[locale]} text={r.blurb[locale]} art={r.id} />
             ))}
           </ul>
         </>

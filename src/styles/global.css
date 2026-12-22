@@ -60,6 +60,11 @@ a { color: var(--accent); text-underline-offset: 2px; }
 .brand { font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
 .site-nav { display: flex; gap: 1rem; font-size: 0.95rem; }
 .site-nav a { padding: 0.75rem 0.15rem; }
+@media (max-width: 30rem) {
+  .site-header .wrap { flex-wrap: wrap; gap: 0 1rem; padding-block: 0.35rem 0; }
+  .site-nav { gap: 0.9rem; font-size: 0.93rem; }
+  .site-nav a { padding: 0.7rem 0; }
+}
 .site-footer { border-top: 1px solid var(--line); margin-top: 3rem; padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: 0.9rem; }
 .site-footer ul { list-style: none; padding: 0; margin: 0 0 0.75rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 .site-footer a { display: inline-block; padding: 0.4rem 0; }
@@ -97,12 +102,18 @@ h1 { font-size: clamp(1.6rem, 4.5vw, 2.25rem); line-height: 1.15; font-weight: 7
 .section-title a { color: var(--ink); text-decoration: none; }
 .section-title a:hover { text-decoration: underline; }
 
+/* ---------- card drawings ---------- */
+.art { display: block; width: 100%; height: 5.5rem; margin-bottom: 0.75rem; border-radius: 8px; background: var(--bg); fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.art .a { stroke: var(--accent); stroke-width: 2; }
+.art .f { fill: var(--accent); fill-opacity: 0.12; stroke: none; }
+.art .k { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+
 /* ---------- guides ---------- */
 .byline { color: var(--muted); font-size: 0.88rem; margin: 0 0 1rem; }
 .toc { max-width: 46rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1.1rem; }
 .toc p { font-weight: 700; margin: 0 0 0.35rem; }
 .toc ol { list-style: decimal; padding-left: 1.3rem; margin: 0; }
-.toc a { display: inline-block; padding: 0.25rem 0; }
+.toc li { padding: 0.25rem 0 0.25rem 0.2rem; }
 .prose.guide { margin-top: 1.5rem; }
 .guide h2, .guide h3 { scroll-margin-top: 1rem; }
 .guide pre { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem 1rem; margin: 0 0 1rem; overflow-x: auto; }

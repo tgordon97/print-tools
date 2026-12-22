@@ -1,5 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
+import Card from './Card.astro';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
 import { GUIDES } from '../data/guides';
@@ -64,12 +65,7 @@ const jsonLd = [
   <ul class="card-list">
     {
       TOOLS.map((tool) => (
-        <li>
-          <a class="card" href={tool.paths[locale]}>
-            <strong>{tool.name[locale]}</strong>
-            <span>{tool.blurb[locale]}</span>
-          </a>
-        </li>
+        <Card href={tool.paths[locale]} title={tool.name[locale]} text={tool.blurb[locale]} art={tool.id} />
       ))
     }
   </ul>
@@ -77,12 +73,7 @@ const jsonLd = [
   <ul class="card-list">
     {
       guides.map((g) => (
-        <li>
-          <a class="card" href={g.meta.paths[locale]}>
-            <strong>{g.data.h1}</strong>
-            <span>{g.data.blurb}</span>
-          </a>
-        </li>
+        <Card href={g.meta.paths[locale]} title={g.data.h1} text={g.data.blurb} art={`guide-${g.meta.id}`} />
       ))
     }
   </ul>
