@@ -237,6 +237,10 @@ select.field-input { appearance: auto; }
 .pro-list div { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
 .pro-list div span { display: block; font-size: 0.85rem; color: var(--muted); }
 .pro-list b { font-variant-numeric: tabular-nums; }
+@media (max-width: 40rem) {
+  .pro-list div { flex-basis: 100%; }
+  .pro-list b { margin-right: auto; }
+}
 .link-btn { font: inherit; font-size: 0.93rem; color: var(--accent); background: none; border: 0; padding: 0.5rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .pro-logo { max-width: 9rem; max-height: 3.5rem; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 0.25rem; }
 .pro-storage { margin-top: 1.4rem; }
