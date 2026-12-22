@@ -5,11 +5,11 @@ import { PAGES } from '../../i18n';
 ---
 
 <TextPage locale="es" paths={PAGES.privacy} title="Política de privacidad" description={`Qué guarda ${SITE.name}, qué no, y qué terceros intervienen.`}>
-  <p>Última actualización: 19 de diciembre de 2026.</p>
+  <p>Última actualización: 22 de diciembre de 2026.</p>
   <h2>Qué datos recopilamos</h2>
   <p>
-    Ninguno que te identifique. {SITE.name} no tiene cuentas, formularios que nos envíen datos ni
-    cookies de seguimiento. Todos los cálculos se hacen en tu navegador.
+    Ninguno que te identifique. {SITE.name} no tiene cuentas ni formularios que nos
+    envíen datos, y no crea cookies propias. Todos los cálculos se hacen en tu navegador.
   </p>
   <h2>Qué se guarda en tu dispositivo</h2>
   <p>
@@ -24,7 +24,12 @@ import { PAGES } from '../../i18n';
     Cualquiera que tenga el enlace puede ver esos números. Los datos del presupuesto nunca se
     incluyen en el enlace.
   </p>
-  <h2>Alojamiento y estadísticas</h2>
+  <h2>Correo</h2>
+  <p>
+    Si escribes a <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>, usamos tu dirección y tu
+    mensaje solo para responderte. No te agregamos a ninguna lista.
+  </p>
+  <h2>Alojamiento y analítica</h2>
   <p>
     El sitio está alojado en Cloudflare, que procesa datos técnicos de cada solicitud, como la
     dirección IP y el tipo de navegador, para entregar las páginas y protegerlas de abusos. Si se
@@ -33,8 +38,39 @@ import { PAGES } from '../../i18n';
   </p>
   <h2>Publicidad</h2>
   <p>
-    Por ahora el sitio no muestra anuncios. Si se agrega publicidad, esta política se actualizará
-    antes de activarla y, donde la ley lo exija, se te pedirá consentimiento primero.
+    Por ahora el sitio no muestra anuncios. Tenemos previsto usar Google AdSense y, cuando haya
+    anuncios, se aplicará lo siguiente:
+  </p>
+  <ul>
+    <li>Proveedores externos, incluido Google, usan cookies para mostrar anuncios según tus visitas anteriores a este sitio o a otros.</li>
+    <li>Las cookies publicitarias de Google permiten que Google y sus socios muestren anuncios según tus visitas a este sitio y a otros sitios de internet.</li>
+    <li>
+      Puedes desactivar la publicidad personalizada en la
+      <a href="https://www.google.com/settings/ads" rel="noopener">Configuración de anuncios de Google</a>. También puedes
+      rechazar los anuncios personalizados de otros proveedores adheridos en
+      <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>.
+    </li>
+    <li>
+      Google explica cómo usa esta información en
+      <a href="https://policies.google.com/technologies/partner-sites?hl=es" rel="noopener">Cómo utiliza Google la información de los sitios que usan sus servicios</a>.
+    </li>
+    <li>
+      En el Espacio Económico Europeo, el Reino Unido, Suiza y donde la ley lo exija, se te pedirá
+      consentimiento antes de usar cookies publicitarias, y podrás cambiar de opinión.
+    </li>
+  </ul>
+  <h2>Cómo controlar las cookies</h2>
+  <p>
+    Todos los navegadores permiten bloquear o borrar cookies en sus ajustes de privacidad. Las
+    herramientas funcionan igual sin ellas. Si además bloqueas el almacenamiento local, siguen
+    funcionando, pero no recordarán tus números.
+  </p>
+  <h2>Menores</h2>
+  <p>El sitio es para público general. No recopilamos a sabiendas datos personales de menores.</p>
+  <h2>Tus derechos</h2>
+  <p>
+    Según dónde vivas, puedes pedir qué datos personales tenemos sobre ti, corregirlos o borrarlos.
+    No tenemos ninguno salvo que nos hayas escrito; usa la dirección de arriba.
   </p>
   <h2>Cambios</h2>
   <p>Cualquier cambio en esta política se publica en esta página con una fecha nueva.</p>

@@ -5,11 +5,11 @@ import { PAGES } from '../i18n';
 ---
 
 <TextPage locale="en" paths={PAGES.privacy} title="Privacy Policy" description={`What ${SITE.name} stores, what it does not, and which third parties are involved.`}>
-  <p>Last updated: December 19, 2026.</p>
+  <p>Last updated: December 22, 2026.</p>
   <h2>What we collect</h2>
   <p>
-    Nothing that identifies you. {SITE.name} has no accounts, no forms that send data to us and no
-    tracking cookies. All calculations happen in your browser.
+    Nothing that identifies you. {SITE.name} has no accounts, and no forms that
+    send data to us, and it sets no cookies of its own. All calculations happen in your browser.
   </p>
   <h2>What is stored on your device</h2>
   <p>
@@ -22,7 +22,12 @@ import { PAGES } from '../i18n';
     The numbers of a calculation are written into the page address so you can share it. Anyone with
     the link can see those numbers. Quote details are never included in the link.
   </p>
-  <h2>Hosting and statistics</h2>
+  <h2>Email</h2>
+  <p>
+    If you write to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>, we use your address and
+    message only to answer you. We do not add you to any list.
+  </p>
+  <h2>Hosting and analytics</h2>
   <p>
     The site is hosted on Cloudflare, which processes technical request data such as IP address and
     browser type in order to deliver the pages and protect them from abuse. If visit statistics are
@@ -31,8 +36,39 @@ import { PAGES } from '../i18n';
   </p>
   <h2>Advertising</h2>
   <p>
-    The site does not show ads at this time. If advertising is added, this policy will be updated
-    before it is switched on and, where the law requires it, you will be asked for consent first.
+    The site does not show ads at this time. We plan to use Google AdSense, and when ads are shown
+    the following applies:
+  </p>
+  <ul>
+    <li>Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this site or to other sites.</li>
+    <li>Google's advertising cookies let Google and its partners serve ads based on your visits to this site and to other sites on the internet.</li>
+    <li>
+      You can turn off personalized advertising in
+      <a href="https://www.google.com/settings/ads" rel="noopener">Google Ads Settings</a>. You can also opt out of
+      personalized ads from other vendors that take part at
+      <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>.
+    </li>
+    <li>
+      Google explains how it uses this information in
+      <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites that use its services</a>.
+    </li>
+    <li>
+      In the European Economic Area, the United Kingdom, Switzerland and anywhere else the law requires it, you
+      will be asked for consent before advertising cookies are used, and you will be able to change your mind.
+    </li>
+  </ul>
+  <h2>How to control cookies</h2>
+  <p>
+    Every browser lets you block or delete cookies in its privacy settings. The tools keep working
+    without them. If you block local storage as well, the tools still work but will not remember your
+    numbers.
+  </p>
+  <h2>Children</h2>
+  <p>The site is for a general audience. We do not knowingly collect personal data from children.</p>
+  <h2>Your rights</h2>
+  <p>
+    Depending on where you live, you may ask what personal data we hold about you, correct it or have it
+    deleted. We hold none unless you have written to us; use the address above.
   </p>
   <h2>Changes</h2>
   <p>Any change to this policy is published on this page with a new date.</p>

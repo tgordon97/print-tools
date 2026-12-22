@@ -1,6 +1,6 @@
 ---
 import TextPage from '../../components/TextPage.astro';
-import { SITE, REPO_URL } from '../../config/site';
+import { SITE, REPO_URL, issueUrl } from '../../config/site';
 import { PAGES } from '../../i18n';
 import { PLANNED } from '../../data/roadmap';
 import { IDEAS } from '../../data/community';
@@ -66,6 +66,6 @@ import { IDEAS } from '../../data/community';
   <h2>¿Encontraste un resultado incorrecto?</h2>
   <p>
     Eso es un error, no una sugerencia, y va primero.
-    <a href={`${REPO_URL}/issues/new`} rel="noopener">Repórtalo aquí</a> con el enlace de la página y tus números.
+    <a href={issueUrl('Resultado', SITE.url)} rel="noopener">Repórtalo aquí</a> con el enlace de la página y tus números.
   </p>
 </TextPage>

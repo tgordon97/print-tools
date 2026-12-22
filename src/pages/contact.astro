@@ -1,14 +1,26 @@
 ---
 import TextPage from '../components/TextPage.astro';
-import { SITE, REPO_URL } from '../config/site';
+import { SITE, REPO_URL, issueUrl } from '../config/site';
 import { PAGES } from '../i18n';
 ---
 
-<TextPage locale="en" paths={PAGES.contact} title="Contact" description={`How to report a problem, suggest a tool or get in touch with ${SITE.name}.`}>
-  <p>The fastest way to reach us is through GitHub, where every report is public and tracked:</p>
+<TextPage locale="en" paths={PAGES.contact} title="Contact" description={`Write to ${SITE.name} by email, report a wrong result or suggest a new 3D printing tool. What to include so we can help you quickly.`}>
+  <h2>By email</h2>
+  <p>
+    For questions, press, corrections or anything you would rather not post in public:
+    <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+  </p>
+  <h2>In public, on GitHub</h2>
+  <p>This is the fastest way for wrong results and ideas, because everybody can follow them:</p>
   <ul>
-    <li><a href={`${REPO_URL}/issues/new`} rel="noopener">Report a problem or a wrong result</a></li>
-    <li><a href={`${REPO_URL}/discussions`} rel="noopener">Suggest a new tool or ask a question</a></li>
+    <li><a href={issueUrl('Contact', SITE.url)} rel="noopener">Suggest an improvement or report a mistake</a></li>
+    <li><a href={`${REPO_URL}/discussions`} rel="noopener">Propose a new tool or ask a question</a></li>
   </ul>
-  <p>Please include the link to the page and, for a calculation, the link with your numbers in it.</p>
+  <h2>What to include</h2>
+  <ul>
+    <li>The link to the page. For a calculation, use the link with your numbers in it.</li>
+    <li>What you expected to see and what you saw instead.</li>
+    <li>For a figure you think is wrong, the source you are comparing with.</li>
+  </ul>
+  <p>Please do not send passwords, payment details or documents with personal data.</p>
 </TextPage>

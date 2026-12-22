@@ -6,9 +6,9 @@ import { PAGES } from '../../i18n';
 
 <TextPage locale="es" paths={PAGES.about} title="Acerca" description={`Quién hace ${SITE.name}, cómo se verifican las herramientas y cómo colaborar.`}>
   <p>
-    {SITE.name} es un conjunto pequeño de herramientas gratis para impresión 3D FDM, hecho por
-    {SITE.author}, que diseña e imprime piezas y se cansó de las calculadoras que esconden sus
-    fórmulas o tapan el resultado con publicidad.
+    {SITE.name} es un conjunto pequeño de herramientas gratis para impresión 3D FDM, un
+    proyecto independiente de gente que diseña e imprime piezas y se cansó de las calculadoras que
+    esconden sus fórmulas o tapan el resultado.
   </p>
   <h2>Cómo están hechas las herramientas</h2>
   <ul>
@@ -17,6 +17,23 @@ import { PAGES } from '../../i18n';
     <li>Los valores iniciales son ejemplos, están indicados como tales y se pueden cambiar todos.</li>
     <li>Todo el sitio es código abierto con licencia MIT.</li>
   </ul>
+  <h2>Qué vas a encontrar</h2>
+  <ul>
+    <li><a href={PAGES.home.es}>Herramientas</a>: calculadoras de costo, filamento, caudal y calibración del extrusor, y generadores que te dan un STL listo para imprimir.</li>
+    <li><a href={PAGES.guides.es}>Guías</a>: cómo cotizar un trabajo, elegir material, calibrar, diseñar piezas que encajan y arreglar impresiones fallidas, con las cuentas a la vista.</li>
+  </ul>
+  <h2>Qué hacemos con los errores</h2>
+  <p>
+    Los datos técnicos indican su fuente y los números de las guías se comprueban de forma
+    automática contra las calculadoras. Cuando alguien reporta un error, la corrección y su prueba
+    son públicas, y cada guía muestra la fecha de su última actualización.
+  </p>
+  <h2>Cómo se paga el sitio</h2>
+  <p>
+    Las herramientas son gratis. Más adelante el sitio puede mostrar publicidad para cubrir sus
+    costos; los anuncios estarán identificados y nunca van a tapar una herramienta ni a decidir lo
+    que dice una calculadora.
+  </p>
   <h2>Ayuda a mejorarlo</h2>
   <p>
     ¿Encontraste un error o te falta una herramienta? Abre un issue o un pull request en

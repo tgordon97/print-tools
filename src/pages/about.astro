@@ -6,9 +6,9 @@ import { PAGES } from '../i18n';
 
 <TextPage locale="en" paths={PAGES.about} title="About" description={`Who makes ${SITE.name}, how the tools are checked and how to contribute.`}>
   <p>
-    {SITE.name} is a small set of free tools for FDM 3D printing, made by {SITE.author}, who designs
-    and prints parts and got tired of calculators that hide their formulas or bury the result under
-    ads.
+    {SITE.name} is a small set of free tools for FDM 3D printing, an independent project by
+    people who design and print parts and got tired of calculators that hide their formulas or bury
+    the result.
   </p>
   <h2>How the tools are made</h2>
   <ul>
@@ -17,6 +17,22 @@ import { PAGES } from '../i18n';
     <li>Starting values are examples, clearly labelled, and you can change all of them.</li>
     <li>The whole site is open source under the MIT license.</li>
   </ul>
+  <h2>What you will find</h2>
+  <ul>
+    <li><a href={PAGES.home.en}>Tools</a>: calculators for cost, filament, flow and extruder calibration, and generators that give you an STL ready to print.</li>
+    <li><a href={PAGES.guides.en}>Guides</a>: how to price a job, choose a material, calibrate, design parts that fit and fix failed prints, with the arithmetic shown.</li>
+  </ul>
+  <h2>How we handle mistakes</h2>
+  <p>
+    Technical figures name their source, and the numbers in the guides are checked automatically
+    against the calculators. When somebody reports a mistake, the fix and its test are public, and
+    guides show the date they were last updated.
+  </p>
+  <h2>How the site is paid for</h2>
+  <p>
+    The tools are free. The site may show advertising in the future to cover its costs; ads will be
+    labelled and will never sit on top of a tool or decide what a calculator says.
+  </p>
   <h2>Help make it better</h2>
   <p>
     Found a mistake, or want a tool that does not exist yet? Open an issue or a pull request on

@@ -1,14 +1,26 @@
 ---
 import TextPage from '../../components/TextPage.astro';
-import { SITE, REPO_URL } from '../../config/site';
+import { SITE, REPO_URL, issueUrl } from '../../config/site';
 import { PAGES } from '../../i18n';
 ---
 
-<TextPage locale="es" paths={PAGES.contact} title="Contacto" description={`Cómo reportar un problema, proponer una herramienta o escribir a ${SITE.name}.`}>
-  <p>La forma más rápida de escribirnos es por GitHub, donde cada reporte es público y queda registrado:</p>
+<TextPage locale="es" paths={PAGES.contact} title="Contacto" description={`Escribe a ${SITE.name} por correo, reporta un resultado incorrecto o propone una herramienta de impresión 3D. Qué incluir para que podamos ayudarte rápido.`}>
+  <h2>Por correo</h2>
+  <p>
+    Para consultas, prensa, correcciones o lo que prefieras no publicar:
+    <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+  </p>
+  <h2>En público, en GitHub</h2>
+  <p>Es la vía más rápida para resultados incorrectos e ideas, porque cualquiera puede seguirlos:</p>
   <ul>
-    <li><a href={`${REPO_URL}/issues/new`} rel="noopener">Reportar un problema o un resultado incorrecto</a></li>
+    <li><a href={issueUrl('Contacto', SITE.url)} rel="noopener">Sugerir una mejora o reportar un error</a></li>
     <li><a href={`${REPO_URL}/discussions`} rel="noopener">Proponer una herramienta o hacer una pregunta</a></li>
   </ul>
-  <p>Incluye el enlace de la página y, si es un cálculo, el enlace con tus números.</p>
+  <h2>Qué incluir</h2>
+  <ul>
+    <li>El enlace de la página. Si es un cálculo, el enlace con tus números.</li>
+    <li>Qué esperabas ver y qué viste.</li>
+    <li>Si crees que un dato está mal, la fuente con la que lo comparas.</li>
+  </ul>
+  <p>No envíes contraseñas, datos de pago ni documentos con datos personales.</p>
 </TextPage>
