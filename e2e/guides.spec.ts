@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PUBLISHER_ID } from '../src/config/site';
+import { PRO_ON, PUBLISHER_ID, SITE } from '../src/config/site';
 import { GUIDES } from '../src/data/guides';
 import { PAGES, TOOLS } from '../src/i18n';
 
@@ -91,8 +91,18 @@ test('ads.txt names Google with the publisher ID', async ({ request }) => {
 });
 
 test('nothing about the paid plan is published while it is off', async ({ page, request }) => {
+  test.skip(PRO_ON, 'Pro is on sale');
   expect((await request.get('/pro/')).status()).toBe(404);
   await page.goto('/3d-print-cost-calculator/');
   await expect(page.locator('.pro-box')).toHaveCount(0);
   await expect(page.locator('a[href*="/pro/"]')).toHaveCount(0);
+});
+
+test('while Pro is on sale, both languages offer it with the real checkout', async ({ page }) => {
+  test.skip(!PRO_ON, 'Pro is off');
+  for (const path of ['/pro/', '/es/pro/']) {
+    await page.goto(path);
+    await expect(page.locator(`a[href="${SITE.pro.checkoutUrl}"]`).first()).toBeVisible();
+    await expect(page.locator('main')).toContainText(String(SITE.pro.pricePerYear));
+  }
 });

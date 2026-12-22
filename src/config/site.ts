@@ -43,7 +43,7 @@ export const SITE = {
    * Nothing here is secret: the organization ID is meant to be used from the browser.
    */
   pro: {
-    enabled: false,
+    enabled: true,
     organizationId: 'b8f7896b-eb24-4c0a-bb08-c953fe063073',
     /** Checkout link from Polar (https://buy.polar.sh/...). */
     checkoutUrl: 'https://buy.polar.sh/polar_cl_JdDhO3f2ntPKwAq7aknmwMDsmcBaiMmh1iBvW4K8eeL',
