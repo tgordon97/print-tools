@@ -1,10 +1,18 @@
 # ExtrudeKit
 
-Free, accurate tools for FDM 3D printing. Everything runs in the browser: no backend, no accounts, no tracking cookies. English at the root, Spanish under `/es/`.
+Free, accurate tools for FDM 3D printing. Everything runs in the browser: no backend, no accounts. English at the root, Spanish under `/es/`.
 
 ## Tools
 
 - **3D Print Cost Calculator** — filament, electricity, printer wear, labor, failed prints, markup, tax, quantity, printable quote.
+- **Filament Calculator** — weight, length, cost and what is left on a spool.
+- **Volumetric Flow Calculator** — maximum speed for your hotend.
+- **E-steps Calculator** — Marlin E-steps and Klipper rotation distance.
+- **Tolerance Test Generator** and **Parametric Box Generator** — STL files made in the browser.
+
+## Guides
+
+Eight guides in English and Spanish live in `src/content/guides/`. `tests/guides.test.ts` checks their links, length and worked numbers against the calculators.
 
 ## Develop
 

@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test';
+import { open } from './ready';
 
 const EN = '/3d-print-cost-calculator/';
 const ES = '/es/calculadora-costo-impresion-3d/';
 
 test.describe('cost calculator', () => {
   test('shows the worked example by default', async ({ page }) => {
-    await page.goto(EN);
+    await open(page, EN);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('3D Print Cost Calculator');
     await expect(page.getByTestId('cost')).toHaveText('$7.90');
     await expect(page.getByTestId('price')).toHaveText('$11.85');
@@ -13,7 +14,7 @@ test.describe('cost calculator', () => {
   });
 
   test('updates as you type and writes the state to the URL', async ({ page }) => {
-    await page.goto(EN);
+    await open(page, EN);
     await page.getByLabel('Filament used').fill('250');
     await page.getByLabel('Filament price').fill('24');
     await expect(page.getByTestId('part-material')).toHaveText('$6.00');
@@ -29,15 +30,15 @@ test.describe('cost calculator', () => {
   });
 
   test('state survives a reload through localStorage', async ({ page }) => {
-    await page.goto(EN);
+    await open(page, EN);
     await page.getByLabel('Markup on cost').fill('100');
     await expect(page.getByTestId('price')).toHaveText('$15.79');
-    await page.goto(EN);
+    await open(page, EN);
     await expect(page.getByLabel('Markup on cost')).toHaveValue('100');
   });
 
   test('imperial units convert the inputs and keep the result', async ({ page }) => {
-    await page.goto(EN);
+    await open(page, EN);
     await page.getByText('Imperial', { exact: true }).click();
     await expect(page.getByLabel('Filament used')).toHaveValue('3.53');
     await expect(page.getByLabel('Filament price')).toHaveValue('9.07');
@@ -52,7 +53,7 @@ test.describe('cost calculator', () => {
   });
 
   test('flags text that is not a number and accepts a decimal comma', async ({ page }) => {
-    await page.goto(EN);
+    await open(page, EN);
     const field = page.getByLabel('Electricity price');
     await field.fill('abc');
     await expect(field).toHaveAttribute('aria-invalid', 'true');
@@ -87,7 +88,7 @@ test.describe('cost calculator', () => {
       await page.goto(path);
       await page.screenshot({ path: `screenshots/${name}-${info.project.name}.png`, fullPage: true });
     }
-    await page.goto(EN);
+    await open(page, EN);
     await page.screenshot({ path: `screenshots/cost-en-fold-${info.project.name}.png` });
   });
 });

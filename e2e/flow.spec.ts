@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test';
+import { open } from './ready';
 
 const EN = '/volumetric-flow-calculator/';
 const ES = '/es/calculadora-caudal-volumetrico/';
 
 test.describe('flow calculator', () => {
   test('defaults: 12 mm³/s through 0.45 × 0.2 → 133 mm/s', async ({ page }) => {
-    await page.goto(EN);
+    await open(page, EN);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Volumetric Flow & Max Speed Calculator');
     await expect(page.getByTestId('speed')).toHaveText('133 mm/s');
     await expect(page.getByTestId('speed-rounded')).toHaveText('147 mm/s');
@@ -19,7 +20,7 @@ test.describe('flow calculator', () => {
   });
 
   test('a speed over the limit is flagged', async ({ page }) => {
-    await page.goto(EN);
+    await open(page, EN);
     await page.getByLabel('Print speed to check').fill('200');
     await expect(page.getByTestId('used')).toHaveText('18 mm³/s');
     await expect(page.getByTestId('used-pct')).toHaveText('150%');
@@ -27,7 +28,7 @@ test.describe('flow calculator', () => {
   });
 
   test('changing the nozzle proposes a line and a layer height', async ({ page }) => {
-    await page.goto(EN);
+    await open(page, EN);
     await page.getByLabel('Nozzle diameter').selectOption('0.6');
     await expect(page.getByLabel('Line width')).toHaveValue('0.68');
     await expect(page.getByLabel('Layer height', { exact: true })).toHaveValue('0.3');
@@ -37,7 +38,7 @@ test.describe('flow calculator', () => {
   });
 
   test('warns about a layer taller than 80 % of the nozzle', async ({ page }) => {
-    await page.goto(EN);
+    await open(page, EN);
     await expect(page.getByTestId('too-tall')).toHaveCount(0);
     await page.getByLabel('Layer height', { exact: true }).fill('0.36');
     await expect(page.getByTestId('too-tall')).toBeVisible();
@@ -67,7 +68,7 @@ test.describe('flow calculator', () => {
   });
 
   test('screenshots', async ({ page }, info) => {
-    await page.goto(EN);
+    await open(page, EN);
     await page.screenshot({ path: `screenshots/flow-en-${info.project.name}.png`, fullPage: true });
   });
 });

@@ -17,6 +17,8 @@ Sitio de herramientas gratis para impresión 3D FDM. Inglés en la raíz, españ
 - Nombre, dominio e IDs de cuentas: solo en `src/config/site.ts`.
 - Lógica pura en `src/lib/` (sin DOM), interfaz en `src/components/`, textos de interfaz en `src/i18n/`.
 - Herramienta nueva: registrarla en `TOOLS` (`src/i18n/index.ts`), página EN y ES con `ToolPage.astro`, página embebible con `EmbedPage.astro`, tests en `tests/` y `e2e/`.
+- Guía nueva: registrarla en `src/data/guides.ts`, texto en `src/content/guides/{en,es}/`, dibujo `guide-<id>` en `Art.astro`, sus números en `tests/guides.test.ts` y luego `npm run build && npm run og`.
+- Cada herramienta y guía lleva un dibujo de líneas en `src/components/Art.astro` (tablero de 160 × 80).
 - Español neutro (tú, sin voseo), redactado, no traducido literal.
 - Cada herramienta: resultado al tipear, estado en la URL y en localStorage con try/catch, métrico e imperial, validación con `aria-invalid`.
 - Anuncios: apagados no renderizan nada; máximo 3 por página y nunca sobre la herramienta.
