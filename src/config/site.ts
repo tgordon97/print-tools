@@ -46,7 +46,7 @@ export const SITE = {
     enabled: false,
     organizationId: 'b8f7896b-eb24-4c0a-bb08-c953fe063073',
     /** Checkout link from Polar (https://buy.polar.sh/...). */
-    checkoutUrl: '',
+    checkoutUrl: 'https://buy.polar.sh/polar_cl_JdDhO3f2ntPKwAq7aknmwMDsmcBaiMmh1iBvW4K8eeL',
     portalUrl: 'https://polar.sh/extrudekit/portal',
     /** Shown on the page. It has to match the price set in Polar. */
     pricePerYear: 29,
