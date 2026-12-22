@@ -36,6 +36,10 @@ I thought it could fit your [page / list / section] on [topic]. If it does not, 
 Thanks,
 [name]
 
+## Checked on 2026-12-22
+
+- ad-si/awesome-3d-printing (GitHub): do not submit yet. It asks for a project at least 4 months old, 100 stars or independent coverage, and a request written by the author in their own words. Look again in late April 2027.
+
 ## Rules
 
 - One message per site, written for that site. No follow-up after a second unanswered note.

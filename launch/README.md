@@ -4,8 +4,8 @@ Textos, modelos y capturas listos. **Nada está publicado.** Los publica Tomás 
 
 ## Antes de empezar (una sola vez)
 
-1. Imprimir la prueba de tolerancias: `models/tolerance-test-8mm-plate.stl` y `models/tolerance-test-8mm-pin.stl`.
-2. Imprimir la caja: `models/box-80x50x30mm-body.stl` y `models/box-80x50x30mm-lid.stl`.
+1. Abrir en Bambu Studio `print/imprimir-A1.3mf` o `print/imprimir-A1-mini.3mf`, según la impresora. Trae las 4 piezas juntas, ya laminadas: PLA Basic, 0,2 mm, boquilla de 0,4 y placa PEI texturada, cerca de 1 hora y 36 g.
+2. Al terminar, probar el perno en los agujeros y la tapa en la caja.
 3. Sacar 2 o 3 fotos de cada una con luz natural y fondo liso. **Todavía no se imprimió ninguna.** No publicar los modelos sin haberlos impreso.
 4. Si algo no encaja o sale mal, corregir la herramienta antes de publicar.
 
