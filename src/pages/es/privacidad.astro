@@ -1,6 +1,6 @@
 ---
 import TextPage from '../../components/TextPage.astro';
-import { SITE } from '../../config/site';
+import { PRO_ON, SITE } from '../../config/site';
 import { PAGES } from '../../i18n';
 ---
 
@@ -29,6 +29,22 @@ import { PAGES } from '../../i18n';
     Si escribes a <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>, usamos tu dirección y tu
     mensaje solo para responderte. No te agregamos a ninguna lista.
   </p>
+  {
+    PRO_ON && (
+      <>
+        <h2>{SITE.name} Pro</h2>
+        <p>
+          Pro es opcional. Lo vende y cobra Polar (<a href="https://polar.sh/legal/privacy-policy" rel="noopener">política de privacidad</a>).
+          Allí podemos ver tu nombre, correo, país y compras para darte soporte, nunca el número de tu tarjeta.
+        </p>
+        <p>
+          Para comprobar tu licencia, tu navegador envía la clave directamente a Polar cuando la activas y luego una vez
+          por día. Los presupuestos, los clientes y tu logo quedan en tu navegador, y los archivos del laminador se leen
+          en tu dispositivo: nada de eso se envía a nosotros ni a Polar.
+        </p>
+      </>
+    )
+  }
   <h2>Alojamiento y analítica</h2>
   <p>
     El sitio está alojado en Cloudflare, que procesa datos técnicos de cada solicitud, como la

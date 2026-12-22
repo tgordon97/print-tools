@@ -1,6 +1,6 @@
 ---
 import TextPage from '../components/TextPage.astro';
-import { SITE } from '../config/site';
+import { PRO_ON, SITE } from '../config/site';
 import { PAGES } from '../i18n';
 ---
 
@@ -27,6 +27,23 @@ import { PAGES } from '../i18n';
     If you write to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>, we use your address and
     message only to answer you. We do not add you to any list.
   </p>
+  {
+    PRO_ON && (
+      <>
+        <h2>{SITE.name} Pro</h2>
+        <p>
+          Pro is optional. Polar (<a href="https://polar.sh/legal/privacy-policy" rel="noopener">privacy policy</a>) sells
+          it and processes your payment. We can see your name, email, country and purchases there in order to give you
+          support, never your card number.
+        </p>
+        <p>
+          To check your license, your browser sends the key directly to Polar when you activate it and then once a day.
+          Saved quotes, clients and your logo stay in your browser, and slicer files are read on your device: none of
+          that is sent to us or to Polar.
+        </p>
+      </>
+    )
+  }
   <h2>Hosting and analytics</h2>
   <p>
     The site is hosted on Cloudflare, which processes technical request data such as IP address and

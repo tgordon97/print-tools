@@ -217,3 +217,35 @@ select.field-input { appearance: auto; }
 /* ---------- Ads (only rendered when enabled) ---------- */
 .ad { margin: 2rem 0; min-height: 280px; }
 .ad-label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.3rem; }
+
+/* ---------- Pro (only rendered while the plan is on) ---------- */
+.pro-box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin: 1rem 0 0; }
+.calc-toolbar + .pro-box { margin: 0 0 1rem; }
+.pro-box h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.15rem; }
+.pro-box h3 { font-size: 0.95rem; font-weight: 700; margin: 1.4rem 0 0.5rem; }
+.pro-box .group-grid { margin-top: 0.75rem; }
+.pro-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0.75rem 0 0; }
+.pro-row .btn { margin-top: 0; display: inline-flex; align-items: center; text-decoration: none; }
+.pro-row > .field-input { flex: 1 1 14rem; width: auto; }
+.pro-count { width: 5rem; }
+.file-btn { position: relative; }
+.file-btn:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pro-key { margin-top: 0.75rem; }
+.pro-key summary { cursor: pointer; font-size: 0.93rem; padding: 0.4rem 0; }
+.pro-list { list-style: none; margin: 0.5rem 0; padding: 0; }
+.pro-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.9rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.pro-list div { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+.pro-list div span { display: block; font-size: 0.85rem; color: var(--muted); }
+.pro-list b { font-variant-numeric: tabular-nums; }
+.link-btn { font: inherit; font-size: 0.93rem; color: var(--accent); background: none; border: 0; padding: 0.5rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.pro-logo { max-width: 9rem; max-height: 3.5rem; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 0.25rem; }
+.pro-storage { margin-top: 1.4rem; }
+.pro-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--line); margin: 1.1rem 0 0; padding-top: 0.5rem; }
+.pro-price { font-size: 2.1rem; font-weight: 700; margin: 0.5rem 0 0; }
+.pro-price small { font-size: 1rem; font-weight: 400; color: var(--muted); }
+.prose a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+.prose a.btn-primary { color: var(--accent-ink); }
+@media print {
+  .quote-sheet header img { display: block; max-width: 60mm; max-height: 24mm; margin-bottom: 6pt; }
+  .quote-sheet header small { display: block; font-size: 10pt; }
+}

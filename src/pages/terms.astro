@@ -1,6 +1,6 @@
 ---
 import TextPage from '../components/TextPage.astro';
-import { SITE } from '../config/site';
+import { PRO_ON, SITE } from '../config/site';
 import { PAGES } from '../i18n';
 ---
 
@@ -11,6 +11,21 @@ import { PAGES } from '../i18n';
     You may use the tools on {SITE.name} for personal or commercial work at no cost. The source code
     is available under the MIT license.
   </p>
+  {
+    PRO_ON && (
+      <>
+        <h2>{SITE.name} Pro</h2>
+        <p>
+          Pro is an optional yearly subscription that renews until you cancel it. Polar is the seller of record: it charges
+          you, issues the invoice and handles taxes. You can cancel at any time from your Polar account, and Pro keeps
+          working until the end of the period you paid for. A key is for one person or business, on up to 3 devices. For
+          refunds, write to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. Nothing here limits the
+          rights your local consumer law gives you.
+        </p>
+        <p>Your quotes are stored only in your browser, so keeping backups is up to you.</p>
+      </>
+    )
+  }
   <h2>No warranty</h2>
   <p>
     The tools are provided as they are. We test the formulas and correct mistakes when they are

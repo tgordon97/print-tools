@@ -92,6 +92,8 @@ export const PAGES = {
   guides: { en: '/guides/', es: '/es/guias/' },
   suggest: { en: '/suggest-a-tool/', es: '/es/sugerir-herramienta/' },
   credits: { en: '/credits/', es: '/es/creditos/' },
+  /** Only exists while Pro is on (see PRO_ON). */
+  pro: { en: '/pro/', es: '/es/pro/' },
 } satisfies Record<string, LocalizedPaths>;
 
 export const UI = {

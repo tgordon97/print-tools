@@ -67,3 +67,4 @@
 - Enlace "Sugerir una mejora" con plantilla de issue.
 - `contact@extrudekit.com` activo desde el 2026-12-22 con Email Routing de Cloudflare (gratis, reenvía al dueño). Entrega comprobada con un correo real.
 - AdSense: extrudekit.com verificado (por `ads.txt`) y revisión pedida el 2026-12-22. Al aprobarse: crear los bloques, cargar `ads.slots`, activar el mensaje de consentimiento en AdSense y recién entonces `ads.enabled: true`, con el OK de Tomás.
+- ExtrudeKit Pro (rama `pro`, sin publicar): hecho y probado con Polar simulado. Apagado con `SITE.pro.enabled: false`; `npm run build:pro && npm run preview:pro` lo muestra en http://localhost:4322. Cuenta de cobro en Polar conectada para Argentina el 2026-12-22. Falta: verificación de identidad (Tomás), confirmar precio, crear el producto anual con beneficio "License keys" (límite de 3 activaciones), cargar `checkoutUrl`, probar una clave real, revisión de Polar y recién entonces encenderlo con el OK de Tomás.

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import type { JSX } from 'preact';
 import { calculateCost, LB_TO_KG, OZ_TO_G, type CostInput } from '../lib/cost';
 import type { CostLabels } from '../i18n/cost';
+import type { ProProps, SheetExtras } from './ProPanel';
 
 type Units = 'metric' | 'imperial';
 type Key =
@@ -117,6 +118,8 @@ interface Props {
   labels: CostLabels;
   /** Embedded in an iframe on another site: skip the quote section. */
   embed?: boolean;
+  /** Set only while the paid plan is on. Its code is loaded apart, so the free tool stays light. */
+  pro?: ProProps;
 }
 
 interface FieldProps {
@@ -153,7 +156,7 @@ function Field({ id, label, unit, hint, value, onInput }: FieldProps): JSX.Eleme
   );
 }
 
-export default function CostCalculator({ labels: L, embed = false }: Props): JSX.Element {
+export default function CostCalculator({ labels: L, embed = false, pro }: Props): JSX.Element {
   const [raw, setRaw] = useState<Raw>(DEFAULTS);
   const [units, setUnits] = useState<Units>('metric');
   const [currency, setCurrency] = useState('USD');
@@ -161,6 +164,13 @@ export default function CostCalculator({ labels: L, embed = false }: Props): JSX
   const [copied, setCopied] = useState(false);
   const [today, setToday] = useState('');
   const ready = useRef(false);
+  const [proModule, setProModule] = useState<typeof import('./ProPanel') | null>(null);
+  const [proActive, setProActive] = useState(false);
+  const [sheet, setSheet] = useState<SheetExtras | null>(null);
+
+  useEffect(() => {
+    if (pro) import('./ProPanel').then((m) => setProModule(() => m)).catch(() => undefined);
+  }, []);
 
   // Restore state: a shared link wins over what was saved on this device.
   useEffect(() => {
@@ -291,6 +301,21 @@ export default function CostCalculator({ labels: L, embed = false }: Props): JSX
             </select>
           </label>
         </div>
+
+        {pro && proModule && proActive && (
+          <proModule.ProSlicer
+            labels={pro.labels}
+            onRead={({ grams, seconds }) =>
+              setRaw((r) => ({
+                ...r,
+                ...(grams === null ? {} : { g: trim(units === 'imperial' ? grams / OZ_TO_G : grams, 2) }),
+                ...(seconds === null
+                  ? {}
+                  : { h: String(Math.floor(Math.round(seconds / 60) / 60)), m: String(Math.round(seconds / 60) % 60) }),
+              }))
+            }
+          />
+        )}
 
         <div class="calc-grid">
           <form class="calc-form" onSubmit={(e) => e.preventDefault()} noValidate>
@@ -455,17 +480,43 @@ export default function CostCalculator({ labels: L, embed = false }: Props): JSX
             </button>
           </section>
         )}
+
+        {pro && proModule && (
+          <proModule.ProPanel
+            {...pro}
+            locale={L.locale}
+            quote={quote}
+            onQuote={setQuote}
+            calculation={{ raw, units, currency, total: result.totalFinalPrice }}
+            onOpen={(saved) => {
+              const restored = sanitize({ ...saved, units: saved.units as Units });
+              if (!restored) return;
+              setRaw(restored.raw);
+              setUnits(restored.units);
+              setCurrency(restored.currency);
+              setQuote(saved.text);
+            }}
+            onActive={setProActive}
+            onSheet={setSheet}
+          />
+        )}
       </div>
 
       {!embed && (
         <section class="quote-sheet print-only" aria-hidden="true">
           <header>
-            <strong>{quote.business || ' '}</strong>
-            <span>{L.quote.heading}</span>
+            <span>
+              {sheet?.logo && <img src={sheet.logo} alt="" />}
+              <strong>{quote.business || ' '}</strong>
+              {sheet?.businessContact && <small>{sheet.businessContact}</small>}
+            </span>
+            <span>{L.quote.heading}{sheet?.number && ` ${sheet.number}`}</span>
           </header>
           <p>
             {L.quote.date}: {today}
             {quote.client && <><br />{L.quote.client}: {quote.client}</>}
+            {sheet?.clientContact && <><br />{sheet.clientContact}</>}
+            {sheet?.validUntil && <><br />{sheet.validUntilLabel}: {sheet.validUntil}</>}
           </p>
           <table>
             <thead>

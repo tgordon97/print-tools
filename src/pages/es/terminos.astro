@@ -1,6 +1,6 @@
 ---
 import TextPage from '../../components/TextPage.astro';
-import { SITE } from '../../config/site';
+import { PRO_ON, SITE } from '../../config/site';
 import { PAGES } from '../../i18n';
 ---
 
@@ -11,6 +11,21 @@ import { PAGES } from '../../i18n';
     Puedes usar las herramientas de {SITE.name} para trabajos personales o comerciales sin costo. El
     código fuente está disponible con licencia MIT.
   </p>
+  {
+    PRO_ON && (
+      <>
+        <h2>{SITE.name} Pro</h2>
+        <p>
+          Pro es una suscripción anual opcional que se renueva hasta que la canceles. Polar es el vendedor: te cobra, emite
+          la factura y se ocupa de los impuestos. Puedes cancelar cuando quieras desde tu cuenta de Polar, y Pro sigue
+          funcionando hasta el final del período que pagaste. Cada clave es para una persona o negocio, en hasta 3
+          dispositivos. Para reembolsos, escribe a <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. Nada
+          de esto limita los derechos que te da la ley de defensa del consumidor de tu país.
+        </p>
+        <p>Tus presupuestos se guardan solo en tu navegador, así que las copias de seguridad quedan a tu cargo.</p>
+      </>
+    )
+  }
   <h2>Sin garantía</h2>
   <p>
     Las herramientas se ofrecen tal como están. Probamos las fórmulas y corregimos los errores que

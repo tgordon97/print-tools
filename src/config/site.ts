@@ -38,6 +38,19 @@ export const SITE = {
     amazonTag: '',
     bambuLab: '',
   },
+  /**
+   * The optional paid plan. Off = no trace of it on the site. It needs a checkout link as well.
+   * Nothing here is secret: the organization ID is meant to be used from the browser.
+   */
+  pro: {
+    enabled: false,
+    organizationId: 'b8f7896b-eb24-4c0a-bb08-c953fe063073',
+    /** Checkout link from Polar (https://buy.polar.sh/...). */
+    checkoutUrl: '',
+    portalUrl: 'https://polar.sh/extrudekit/portal',
+    /** Shown on the page. It has to match the price set in Polar. */
+    pricePerYear: 29,
+  },
   analytics: {
     /** Cloudflare Web Analytics beacon token. Empty = no script. */
     cloudflareToken: '',
@@ -56,6 +69,10 @@ export const REPO_URL = `https://github.com/${SITE.github.owner}/${SITE.github.r
 export const PUBLISHER_ID: string | null = /^pub-\d{16}$/.test(SITE.ads.publisherId) ? SITE.ads.publisherId : null;
 /** Ads are shown only with a real publisher ID and the switch on. */
 export const ADS_ON: boolean = SITE.ads.enabled && PUBLISHER_ID !== null;
+
+/** A build with PRO_PREVIEW=1 shows Pro before it is on sale, with a buy button that goes nowhere. */
+const PRO_PREVIEW = typeof process !== 'undefined' && process.env?.PRO_PREVIEW === '1';
+export const PRO_ON: boolean = PRO_PREVIEW || (SITE.pro.enabled && SITE.pro.checkoutUrl !== '');
 
 /** New GitHub issue about one page, using the "Suggest an improvement" template. */
 export const issueUrl = (name: string, url: string): string =>

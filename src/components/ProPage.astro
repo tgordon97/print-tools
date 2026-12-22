@@ -1,0 +1,100 @@
+---
+import TextPage from './TextPage.astro';
+import { SITE } from '../config/site';
+import { PAGES, TOOLS, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const calculator = TOOLS.find((t) => t.id === 'cost')!.paths[locale];
+const { checkoutUrl, portalUrl, pricePerYear } = SITE.pro;
+const T = {
+  en: {
+    title: 'ExtrudeKit Pro: quotes for people who sell 3D prints',
+    description:
+      'Quote 3D prints faster: your logo on the PDF, saved clients, a searchable quote history, and weight and time read straight from your slicer file.',
+    lede: 'For people who quote prints every week. It adds four things to the cost calculator and saves you typing the same data again.',
+    per: 'per year',
+    tax: 'Taxes may be added depending on your country. Cancel whenever you want.',
+    buy: 'Get Pro',
+    includes: 'What it adds',
+    features: [
+      ['Weight and time from your slicer.', 'Choose the sliced file and both are filled in. It reads Bambu Studio, OrcaSlicer, PrusaSlicer and Cura files (G-code, BGCODE and sliced 3MF).'],
+      ['Your logo and contact details on the quote.', 'With a quote number and an expiry date, ready to print or save as PDF.'],
+      ['Saved clients.', 'Pick a client and the name and contact are filled in.'],
+      ['Quote history.', 'Search by client, part or number, open an old quote with all its numbers and change it.'],
+    ],
+    free: 'What stays free',
+    freeText: 'Every calculator, both STL generators, all the guides and the basic quote. Pro does not take anything away from them.',
+    how: 'How it works',
+    steps: [
+      'Pay on Polar, the store that handles the sale, the invoice and the taxes.',
+      'You receive a license key. It works on up to 3 devices.',
+      'Open the cost calculator, choose "I already have a key" and paste it.',
+    ],
+    open: 'Open the cost calculator',
+    good: 'Good to know',
+    faqs: [
+      ['Where are my quotes and clients stored?', 'Only in your browser. We never receive them. That also means they do not sync by themselves: download a backup and restore it on another device.'],
+      ['What happens if I cancel?', 'Pro keeps working until the end of the year you paid for. After that you can still download a backup of your quotes, and the free calculator keeps working as always.'],
+      ['Does it work without a connection?', 'Pro needs a connection to activate the key and checks it once a day. If you are offline, it keeps working for up to 14 days.'],
+      ['How do I change device or cancel?', 'From your Polar account.'],
+    ],
+    account: 'Go to my account',
+    help: 'Questions before buying?',
+  },
+  es: {
+    title: 'ExtrudeKit Pro: presupuestos para quienes venden impresiones 3D',
+    description:
+      'Presupuesta impresiones 3D más rápido: tu logo en el PDF, clientes guardados, historial con buscador, y peso y tiempo leídos del archivo del laminador.',
+    lede: 'Para quienes presupuestan impresiones todas las semanas. Suma cuatro cosas a la calculadora de costos y te ahorra escribir siempre los mismos datos.',
+    per: 'por año',
+    tax: 'Según tu país pueden sumarse impuestos. Puedes cancelar cuando quieras.',
+    buy: 'Obtener Pro',
+    includes: 'Qué suma',
+    features: [
+      ['Peso y tiempo desde el laminador.', 'Eliges el archivo ya laminado y se completan los dos. Lee archivos de Bambu Studio, OrcaSlicer, PrusaSlicer y Cura (G-code, BGCODE y 3MF laminado).'],
+      ['Tu logo y tus datos en el presupuesto.', 'Con número y fecha de vencimiento, listo para imprimir o guardar como PDF.'],
+      ['Clientes guardados.', 'Eliges un cliente y se completan el nombre y el contacto.'],
+      ['Historial de presupuestos.', 'Buscas por cliente, pieza o número, abres uno viejo con todos sus números y lo cambias.'],
+    ],
+    free: 'Qué sigue siendo gratis',
+    freeText: 'Todas las calculadoras, los dos generadores de STL, todas las guías y el presupuesto básico. Pro no les quita nada.',
+    how: 'Cómo funciona',
+    steps: [
+      'Pagas en Polar, la tienda que se ocupa de la venta, la factura y los impuestos.',
+      'Recibes una clave de licencia. Sirve para hasta 3 dispositivos.',
+      'Abres la calculadora de costos, eliges "Ya tengo una clave" y la pegas.',
+    ],
+    open: 'Abrir la calculadora de costos',
+    good: 'Conviene saber',
+    faqs: [
+      ['¿Dónde se guardan mis presupuestos y clientes?', 'Solo en tu navegador. Nosotros nunca los recibimos. Por eso tampoco se sincronizan solos: descargas una copia y la restauras en el otro dispositivo.'],
+      ['¿Qué pasa si cancelo?', 'Pro sigue funcionando hasta el final del año que pagaste. Después puedes seguir descargando una copia de tus presupuestos, y la calculadora gratis funciona como siempre.'],
+      ['¿Funciona sin conexión?', 'Pro necesita conexión para activar la clave y la comprueba una vez por día. Si estás sin internet, sigue funcionando hasta 14 días.'],
+      ['¿Cómo cambio de dispositivo o cancelo?', 'Desde tu cuenta de Polar.'],
+    ],
+    account: 'Ir a mi cuenta',
+    help: '¿Dudas antes de comprar?',
+  },
+}[locale];
+---
+
+<TextPage locale={locale} paths={PAGES.pro} title={T.title} description={T.description}>
+  <p>{T.lede}</p>
+  <p class="pro-price">USD {pricePerYear} <small>{T.per}</small></p>
+  <p class="field-hint">{T.tax}</p>
+  <p><a class="btn btn-primary" href={checkoutUrl || '#'} rel="noopener">{T.buy}</a></p>
+  <h2>{T.includes}</h2>
+  <ul>{T.features.map(([name, text]) => <li><strong>{name}</strong> {text}</li>)}</ul>
+  <h2>{T.free}</h2>
+  <p>{T.freeText}</p>
+  <h2>{T.how}</h2>
+  <ol>{T.steps.map((s) => <li>{s}</li>)}</ol>
+  <p><a href={calculator}>{T.open}</a></p>
+  <h2>{T.good}</h2>
+  {T.faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+  <p style="margin-top:1rem"><a href={portalUrl} rel="noopener">{T.account}</a></p>
+  <p>{T.help} <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
+</TextPage>

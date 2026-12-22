@@ -2,6 +2,7 @@
 import ToolPage from '../../components/ToolPage.astro';
 import CostCalculator from '../../components/CostCalculator';
 import { COST_LABELS } from '../../i18n/cost';
+import { proProps } from '../../data/pro';
 import { TOOLS } from '../../i18n';
 
 const tool = TOOLS.find((t) => t.id === 'cost')!;
@@ -47,7 +48,7 @@ const faqs = [
   faqTitle="Preguntas frecuentes"
   faqs={faqs}
 >
-  <CostCalculator slot="tool" client:load labels={COST_LABELS.es} />
+  <CostCalculator slot="tool" client:load labels={COST_LABELS.es} pro={proProps('es')} />
 
   <h2>Cómo usar la calculadora</h2>
   <ol>

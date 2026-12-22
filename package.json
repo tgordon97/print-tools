@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:pro": "node scripts/build-pro.mjs",
+    "preview:pro": "node scripts/preview-pro.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",

@@ -1,0 +1,9 @@
+---
+import ProPage from '../components/ProPage.astro';
+import { PRO_ON } from '../config/site';
+
+/** The page is not built at all while Pro is off. */
+export const getStaticPaths = () => (PRO_ON ? [{ params: { pro: 'pro' } }] : []);
+---
+
+<ProPage locale="en" />

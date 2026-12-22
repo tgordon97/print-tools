@@ -89,3 +89,10 @@ test('ads.txt names Google with the publisher ID', async ({ request }) => {
   expect(PUBLISHER_ID).toMatch(/^pub-\d{16}$/);
   expect(text.trim()).toBe(`google.com, ${PUBLISHER_ID}, DIRECT, f08c47fec0942fa0`);
 });
+
+test('nothing about the paid plan is published while it is off', async ({ page, request }) => {
+  expect((await request.get('/pro/')).status()).toBe(404);
+  await page.goto('/3d-print-cost-calculator/');
+  await expect(page.locator('.pro-box')).toHaveCount(0);
+  await expect(page.locator('a[href*="/pro/"]')).toHaveCount(0);
+});
