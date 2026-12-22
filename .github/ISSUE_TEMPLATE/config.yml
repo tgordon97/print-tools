@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Suggest a new tool / Proponer una herramienta
+    url: https://github.com/tgordon97/print-tools/discussions/new?category=ideas
+    about: Ideas for new tools are voted on in Discussions. / Las ideas de herramientas se votan en Discussions.
