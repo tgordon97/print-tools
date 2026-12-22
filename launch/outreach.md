@@ -22,17 +22,27 @@ No contact addresses are listed here on purpose: find the current contact or con
 
 ## Message template
 
-Subject: Free, open-source tolerance test generator (no sign-up)
+Subject: Free, open-source tolerance test generator
 
-Hi — I made a small in-browser tool that generates a clearance test for any pin size and exports the STL: https://extrudekit.com/tolerance-test-generator/
+Hi,
 
-It is free, has no account and the code is MIT licensed. I thought it could fit your [page / list / section] on [topic]. If it is not a fit, no problem, and if you spot a wrong number I would be glad to fix it.
+I made a small browser tool that generates a clearance test for any pin size and exports the STL:
+https://extrudekit.com/tolerance-test-generator/
+
+It is free, needs no account and the code is MIT licensed. The site also has an optional paid plan for people who sell prints, which this tool does not need.
+
+I thought it could fit your [page / list / section] on [topic]. If it does not, no problem.
 
 Thanks,
-Tomás
+[name]
 
 ## Rules
 
 - One message per site, written for that site. No follow-up after a second unanswered note.
 - Never offer payment or link exchanges.
 - Keep a note here of who was contacted and when.
+
+## Log
+
+| Date | Where | Answer |
+|---|---|---|

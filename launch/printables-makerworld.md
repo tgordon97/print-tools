@@ -1,45 +1,51 @@
 # Printables and MakerWorld
 
-Upload models made with the generators. Each listing links back to the tool so people can make their own size. Photos of the real print are required to do well on both sites — print first.
+Print both models first and use photos of the real prints. Files are in `launch/models/`.
 
-## Model 1 — Clearance / tolerance test
+## Model 1: tolerance test
 
-**Name:** Tolerance Test – 8 mm pin, 0.10 to 0.35 mm clearance (customizable online)
+**Name:** Tolerance test: 8 mm pin, 0.10 to 0.35 mm clearance
 
-**Files:** plate STL + pin STL from https://extrudekit.com/tolerance-test-generator/ with the default values (8 mm pin, 5 mm thick, first clearance 0.10 mm, step 0.05 mm, 6 holes).
+**Files:** `tolerance-test-8mm-plate.stl`, `tolerance-test-8mm-pin.stl`
 
 **Description:**
 
-A quick test to find the clearance your printer and filament need for parts that fit together.
+Find the clearance your printer and filament need for parts that fit together.
 
-Print the plate and the pin. Try the pin in each hole. The clearance engraved next to the tightest hole the pin still enters is the value to use in your designs for that material.
+Print the plate and the pin, then try the pin in each hole. The number engraved next to the tightest hole it still enters is the clearance to use in your designs for that material.
 
-Clearances are diametral: a hole marked 0.20 is 0.20 mm larger in diameter than the pin.
+Clearances are on the diameter: a hole marked 0.20 is 0.20 mm wider than the pin.
 
-Need a different pin size, more holes or a finer step? Generate your own in the browser, free and without an account:
+- Plate: 71.4 × 20.85 × 5 mm
+- Pin: 8 mm, 15 mm tall with its base
+- Holes: 0.10, 0.15, 0.20, 0.25, 0.30 and 0.35 mm
+
+For another pin size or a finer step, make your own for free in the browser:
 https://extrudekit.com/tolerance-test-generator/
 
-**Print settings:** 0.2 mm layers, no supports, your normal profile — the point is to test the profile you actually use.
+**Print settings:** your normal profile, since that is what you are testing. Do not scale the files.
 
-**Tags:** tolerance test, clearance test, calibration, fit test, test print
+**Tags:** tolerance, clearance, calibration, fit, test
 
-## Model 2 — Parametric box with lid
+## Model 2: box with lid
 
-**Name:** Simple Box with Fitted Lid – 80 × 50 × 30 mm (any size online)
+**Name:** Box with fitted lid, 80 × 50 × 30 mm inside
 
-**Files:** body STL + lid STL from https://extrudekit.com/parametric-box-generator/ with the default values.
+**Files:** `box-80x50x30mm-body.stl`, `box-80x50x30mm-lid.stl`
 
 **Description:**
 
-A plain box with rounded corners and a lid that slips over a lip. Inside size 80 × 50 × 30 mm.
+A plain box with rounded corners and a lid that fits inside the walls.
 
-Want another size, thicker walls or a tighter lid? Make it in the browser and download the STL:
+- Inside: 80 × 50 × 30 mm
+- Outside, closed: 83.2 × 53.2 × 32.4 mm
+- Lid clearance: 0.2 mm per side
+
+For another size, thicker walls or a tighter lid, make your own for free in the browser:
 https://extrudekit.com/parametric-box-generator/
 
-**Print settings:** 0.2 mm layers, no supports. The lid prints upside down as generated.
+**Print settings:** fill in the layer height, material and printer you really used. Print the parts as they are oriented in the files.
 
-**Tags:** box, container, storage, parametric, customizable
+**Tags:** box, container, storage, lid, parametric
 
-## Licence
-
-Publish both as CC BY 4.0 (or CC0) so remixes are allowed.
+**Licence for both:** CC BY 4.0.

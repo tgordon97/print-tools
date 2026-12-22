@@ -26,8 +26,8 @@
 - Imagen Open Graph por página.
 - Página "Sugerir herramienta" alimentada desde GitHub Discussions, comentarios con giscus, perfiles JSON de impresoras y materiales con validación, página de créditos.
 - Componente de anuncios, `ads.txt`, banner de consentimiento y enlaces de afiliado (todo apagado hasta la aprobación de AdSense).
-- Token de Cloudflare Web Analytics.
-- Borradores de lanzamiento en `/launch`.
+- Cloudflare Web Analytics: activo con instalación automática (comprobado el 2026-12-22); no hace falta token.
+- Lanzamiento: textos, STL y capturas listos en `launch/` (2026-12-22). Falta imprimir los dos modelos, sacar fotos y publicar (Tomás).
 
 ## Sin verificar
 

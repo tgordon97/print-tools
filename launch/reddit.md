@@ -1,61 +1,65 @@
 # Reddit
 
-Check each subreddit's self-promotion rule first. Post as text, with one photo of a real print if the subreddit allows images.
+Check each community's self-promotion rule on the day. Each text goes to one place only.
 
-## r/3Dprinting
+## 1. r/3Dprinting (with a photo of the printed test)
 
 **Title:** I made a free tolerance test generator: pick your pin size and clearances, download the STL
 
 **Body:**
 
-I kept re-drawing the same clearance test every time I changed filament, so I made a generator for it.
+I made a generator for clearance tests, so you can test the exact pin size you are designing for.
 
-You set the pin diameter, the first clearance, the step and how many holes you want. It builds a plate with labelled holes plus the pin, shows a 3D preview and gives you the STL. Everything runs in the browser, nothing is uploaded, no account.
+Set the pin diameter, the first clearance, the step and the number of holes. You get a plate with the clearance engraved next to each hole, plus the pin. There is a 3D preview, everything runs in the browser and there is no account.
 
 https://extrudekit.com/tolerance-test-generator/
 
-The clearances are diametral and engraved next to each hole, so you read the result straight off the print: the tightest hole the pin still goes into is your number for that material and printer.
+Clearances are on the diameter: a hole marked 0.20 is 0.20 mm wider than the pin. The tightest hole the pin still enters is your number for that printer and material.
 
-There are four more tools on the site (print cost, filament weight/length, volumetric flow and max speed, a parametric box with lid). All formulas are written out on each page and it is open source, so if a number looks wrong I would like to hear it.
+It is my own site. The tools are free and the code is open source. There is an optional paid plan for people who sell prints, and this generator does not need it.
 
-What test or calculator do you still do by hand?
+What test do you still draw by hand?
 
-## r/BambuLab, r/klippers, r/prusa3d
+## 2. One community for the printer you own
 
-**Title:** Free max volumetric flow calculator: what speed your hotend can actually feed
+**Title:** Free calculator: the top speed your hotend can actually feed
 
 **Body:**
 
-Small tool for a question I see here a lot: "why does my print under-extrude when I raise the speed?"
+If a print under-extrudes when you raise the speed, the hotend may not be melting plastic fast enough.
 
-Put in line width, layer height and your hotend's max flow in mm³/s, and it gives the top speed that hotend can feed. Or put in a speed and it tells you the flow it demands and whether you are over the limit.
+Enter line width, layer height and your hotend's max flow in mm³/s to get the top speed it can feed. Or enter a speed to see the flow it needs and whether it is over the limit.
 
 https://extrudekit.com/volumetric-flow-calculator/
 
-The formula is on the page (flow = line width × layer height × speed, with the slicer's rounded-edge correction as an option). No sign-up, no ads right now, source is on GitHub.
+The formula is on the page, with and without the slicer's rounded line profile. My own site, free, no sign-up.
 
-If your slicer shows a different number for the same inputs, tell me which slicer and I will check it.
+If your slicer gives a different number for the same inputs, tell me which one and I will check it.
 
-## r/functionalprint
+## 3. r/functionalprint (with a photo of the printed box)
 
-**Title:** Parametric box with a fitted lid, straight from the browser to STL
+**Title:** Box with a fitted lid in any size, from the browser to STL
 
 **Body:**
 
-Inside dimensions, wall, floor, corner radius and lid clearance in; body and lid STL out. The lid clearance is a single number per side, so once you know what your printer needs you reuse it for every box.
+This one is 80 × 50 × 30 mm inside. The generator takes the inside size, wall, floor, corner radius and lid clearance, and gives you the body and the lid as STL.
+
+The lid clearance is one number per side, so once you know what your printer needs you can reuse it.
 
 https://extrudekit.com/parametric-box-generator/
 
-Free, no account, runs locally in the browser. (Add a photo of a printed box here.)
+My own site. The generator is free and needs no account.
 
-## Español — r/impresion3d
+## 4. Comunidad en español de impresión 3D
 
-**Título:** Hice una calculadora gratis de costo de impresión 3D, sin registro
+**Título:** Hice una calculadora gratis para saber cuánto cuesta una impresión 3D y a cuánto venderla
 
 **Texto:**
 
-Para presupuestar piezas armé una calculadora que suma filamento, electricidad, desgaste de la máquina, mano de obra, tasa de fallos y margen, y muestra cuánto pesa cada cosa en el precio final.
+Hice una calculadora que suma filamento, luz, desgaste de la máquina, mano de obra y fallas, y muestra cuánto pesa cada cosa en el costo. Con tu margen, te da el precio de venta.
 
 https://extrudekit.com/es/calculadora-costo-impresion-3d/
 
-Funciona en el navegador, no guarda nada en ningún servidor y se puede compartir el cálculo con un enlace. Las fórmulas están escritas en la página. Si algo no les cierra con sus números, me sirve saberlo.
+Es gratis, no pide registro y las fórmulas están en la página. El sitio es mío: también tiene un plan pago opcional para quienes hacen presupuestos seguido, pero la calculadora completa funciona sin eso.
+
+¿Ustedes qué suman al calcular un precio que acá falte?

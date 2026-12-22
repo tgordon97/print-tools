@@ -1,18 +1,32 @@
 # Lanzamiento
 
-Borradores listos para publicar. Los publica Tomás desde sus cuentas: cada comunidad castiga las cuentas nuevas que solo promocionan, así que conviene participar unos días antes de postear.
+Textos, modelos y capturas listos. **Nada está publicado.** Los publica Tomás desde sus cuentas.
 
-Orden sugerido, uno por día y nunca el mismo texto en dos lugares:
+## Antes de empezar (una sola vez)
 
-1. `reddit.md` — r/3Dprinting (hilo semanal o post propio según reglas), después r/BambuLab, r/klippers, r/prusa3d, r/functionalprint.
-2. `printables-makerworld.md` — subir los STL de prueba generados con el sitio; es el canal que más tráfico sostenido trae.
-3. `show-hn.md` — martes a jueves, 8–10 a. m. hora del Este de EE. UU.
-4. `product-hunt.md` — cuando ya haya 8–10 herramientas.
-5. `outreach.md` — 15 sitios y listas donde pedir que lo agreguen.
+1. Imprimir la prueba de tolerancias: `models/tolerance-test-8mm-plate.stl` y `models/tolerance-test-8mm-pin.stl`.
+2. Imprimir la caja: `models/box-80x50x30mm-body.stl` y `models/box-80x50x30mm-lid.stl`.
+3. Sacar 2 o 3 fotos de cada una con luz natural y fondo liso. **Todavía no se imprimió ninguna.** No publicar los modelos sin haberlos impreso.
+4. Si algo no encaja o sale mal, corregir la herramienta antes de publicar.
 
-Reglas:
+## Orden, un lugar por día
 
-- Leer las reglas de cada subreddit antes de postear; varios solo permiten autopromoción en un hilo fijo.
-- Responder todos los comentarios el primer día. Un error reportado y corregido en horas vale más que el post.
-- No pedir votos. No usar cuentas secundarias.
-- Antes de publicar: imprimir de verdad la caja y la prueba de tolerancias y sacar fotos. Sin fotos reales, Printables y Reddit rinden mucho menos. **Todavía no se imprimió ninguna.**
+| Paso | Dónde | Archivo | Necesita fotos |
+|---|---|---|---|
+| 1 | Comunidad en español | `reddit.md`, texto 4 | No |
+| 2 | Printables y MakerWorld | `printables-makerworld.md` | Sí |
+| 3 | r/3Dprinting | `reddit.md`, texto 1 | Sí |
+| 4 | Una comunidad de tu impresora | `reddit.md`, texto 2 | No |
+| 5 | r/functionalprint | `reddit.md`, texto 3 | Sí |
+| 6 | Hacker News, martes a jueves a la mañana de EE. UU. | `show-hn.md` | No |
+| 7 | Sitios y listas, de a uno | `outreach.md` | No |
+| Más adelante | Product Hunt, con 8 a 10 herramientas (hoy hay 6) | `product-hunt.md` | Una |
+
+## Reglas
+
+- Leer las reglas de cada comunidad el mismo día: no están verificadas acá y varias limitan la autopromoción.
+- Decir siempre que el sitio es propio. No pedir votos ni usar otras cuentas.
+- No copiar el mismo texto en dos lugares.
+- Si preguntan por el precio: todas las herramientas son gratis; Pro (USD 29 por año) es opcional, para quienes venden impresiones.
+- Responder los comentarios el primer día.
+- Anotar en `outreach.md` a quién se escribió y cuándo.

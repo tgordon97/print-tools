@@ -1,23 +1,25 @@
 # Product Hunt
 
-Wait until there are 8–10 tools: one launch per product, and a bigger toolbox makes a stronger first impression.
+Wait for 8 to 10 tools. There are 6 today.
 
 **Name:** ExtrudeKit
 
-**Tagline (60 characters max):** Free 3D printing calculators and STL generators
+**Tagline:** Free 3D printing calculators and STL generators
 
-**Description (260 characters max):**
+**Description:**
 
-Price a print, convert filament weight to length, find the top speed your hotend can feed, and generate tolerance tests and boxes as ready-to-print STL. Runs in your browser: no account, no upload, formulas shown on every page. Open source.
+Price a print, convert filament weight to length, find the top speed your hotend can feed, and make tolerance tests and boxes as STL. It runs in your browser with no account. Open source, with an optional plan for people who sell prints.
+
+**Pricing:** Free, with a paid option (USD 29 per year)
 
 **Topics:** 3D Printing, Maker Tools, Open Source
 
 **First comment:**
 
-Hi, I'm Tomás. I print functional parts and built the tools I kept needing.
+Every formula is shown on its page and covered by tests, and your files and numbers stay in your browser. The STL generators make closed solid meshes, ready for the slicer.
 
-Two rules I held to: every formula is visible and tested, and nothing leaves your browser. The STL generators build real solid geometry in WebAssembly, so the file you download is ready for the slicer.
+All the tools are free. ExtrudeKit Pro is optional: it adds your logo to quotes, saves clients and past quotes, and reads weight and time from slicer files.
 
-It is free and open source. Tell me which calculation still sends you to a spreadsheet and I will look at building it.
+Which calculation still sends you to a spreadsheet?
 
-**Gallery:** five screenshots, one per tool, plus one photo of a printed tolerance test.
+**Gallery:** the six screenshots in `launch/images/`, plus one photo of a printed tolerance test.
