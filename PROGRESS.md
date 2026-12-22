@@ -65,4 +65,4 @@
 - `_redirects` generado en cada build: 301 de cada dirección sin barra final y de `/sitemap.xml`.
 - Páginas legales, contacto y acerca de reescritas para AdSense, sin nombres personales. Anuncios apagados: falta el ID real en `ads.publisherId`.
 - Enlace "Sugerir una mejora" con plantilla de issue.
-- Pendiente: activar Email Routing de Cloudflare (gratis) para que `contact@extrudekit.com` reciba correo. Hoy el dominio no tiene registros MX.
+- `contact@extrudekit.com` activo desde el 2026-12-22 con Email Routing de Cloudflare (gratis, reenvía al dueño). Falta probar la entrega con un correo real.
