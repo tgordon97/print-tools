@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { PUBLISHER_ID } from '../src/config/site';
 import { GUIDES } from '../src/data/guides';
 import { PAGES, TOOLS } from '../src/i18n';
 
@@ -76,15 +77,15 @@ for (const locale of LOCALES) {
     await page.goto(PAGES.privacy[locale]);
     await expect(page.locator('main')).toContainText('Google');
     await expect(page.locator('a[href="https://www.google.com/settings/ads"]')).toHaveCount(1);
-    await expect(page.locator('meta[name="google-adsense-account"]')).toHaveCount(0);
+    await expect(page.locator('meta[name="google-adsense-account"]')).toHaveAttribute('content', `ca-${PUBLISHER_ID}`);
     await page.goto(GUIDES[0]!.paths[locale]);
     await expect(page.locator('ins.adsbygoogle')).toHaveCount(0);
     expect(requests.filter((u) => !u.startsWith('http://localhost'))).toEqual([]);
   });
 }
 
-test('ads.txt keeps the placeholder commented out', async ({ request }) => {
+test('ads.txt names Google with the publisher ID', async ({ request }) => {
   const text = await (await request.get('/ads.txt')).text();
-  expect(text).toContain('PUB_ID_AQUI');
-  expect(text.split('\n').filter((l) => l.trim() && !l.startsWith('#'))).toEqual([]);
+  expect(PUBLISHER_ID).toMatch(/^pub-\d{16}$/);
+  expect(text.trim()).toBe(`google.com, ${PUBLISHER_ID}, DIRECT, f08c47fec0942fa0`);
 });

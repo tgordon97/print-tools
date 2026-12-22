@@ -24,12 +24,12 @@ export const SITE = {
   },
   /**
    * Ads stay off until AdSense approves the site. When off, ad slots render nothing.
-   * Replace PUB_ID_AQUI with the publisher ID ("pub-" and 16 digits): that alone publishes ads.txt
-   * and the verification tag. Ads themselves need `enabled: true` as well.
+   * The publisher ID ("pub-" and 16 digits) is public. On its own it publishes only ads.txt and the
+   * verification tag. Ads themselves need `enabled: true` as well.
    */
   ads: {
     enabled: false,
-    publisherId: 'PUB_ID_AQUI',
+    publisherId: 'pub-4432054898309768',
     /** Ad unit IDs from AdSense, one per placement. Empty = that placement is not rendered. */
     slots: { afterContent: '', afterFaq: '' },
   },

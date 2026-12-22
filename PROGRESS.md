@@ -63,6 +63,6 @@
 - Dibujos de líneas en las tarjetas de herramientas y guías.
 - Sección "cómo usar" en todas las herramientas.
 - `_redirects` generado en cada build: 301 de cada dirección sin barra final y de `/sitemap.xml`.
-- Páginas legales, contacto y acerca de reescritas para AdSense, sin nombres personales. Anuncios apagados: falta el ID real en `ads.publisherId`.
+- Páginas legales, contacto y acerca de reescritas para AdSense, sin nombres personales. Anuncios apagados; `ads.txt` y etiqueta de verificación activos con el ID de AdSense.
 - Enlace "Sugerir una mejora" con plantilla de issue.
 - `contact@extrudekit.com` activo desde el 2026-12-22 con Email Routing de Cloudflare (gratis, reenvía al dueño). Entrega comprobada con un correo real.
