@@ -21,7 +21,7 @@ Tomás decidió el 2026-12-22 no imprimir los modelos. Se usan los renders de `i
 | 5 | r/functionalprint | `reddit.md`, texto 3 | No, render si las reglas lo permiten |
 | 6 | Hacker News, martes a jueves a la mañana de EE. UU. | `show-hn.md` | No |
 | 7 | Sitios y listas, de a uno | `outreach.md` | No |
-| 8 | Product Hunt, borrador cargado; falta que Tomás confirme la fecha (sugerido: martes 29 de diciembre de 2026) | `product-hunt.md` | No |
+| 8 | Product Hunt, programado para el martes 29 de diciembre de 2026, 5:01 de Argentina | `product-hunt.md` | No |
 
 ## Reglas
 

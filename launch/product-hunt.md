@@ -1,12 +1,12 @@
 # Product Hunt
 
-Draft loaded on Product Hunt on 2026-12-23, with 8 tools. Not scheduled. Limits below are from the Product Hunt help centre, read that day.
+Scheduled on Product Hunt for Tuesday 29 December 2026, 5:01 AM in Argentina, with the OK of Tomás. 8 tools. Limits below are from the Product Hunt help centre, read that day.
 
 ## Before the day
 
 - Tomás has his account. It could create the launch and open the date picker the same day.
 - A launch is scheduled from 1 to 30 days ahead. It goes live at 12:01 AM Pacific, 5:01 AM in Argentina, and runs all day.
-- Suggested day: Tuesday 29 December 2026. Tomás asked for an early date and still has to confirm it.
+- Day: Tuesday 29 December 2026. It can still be changed or edited from the launch page.
 - Save it as a draft first. A draft is not public.
 
 ## Fields
@@ -42,7 +42,7 @@ Eight free tools for 3D printing. Work out what a print costs and what to charge
 
 ## First comment
 
-Written for Tomás at his request, from the reasons on the About page. He has to read it before it goes out.
+Written for Tomás at his request, from the reasons on the About page. He approved it on 2026-12-23.
 
 > Hi Product Hunt! I'm Tomás, from Argentina.
 >
