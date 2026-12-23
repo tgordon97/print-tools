@@ -68,3 +68,8 @@
 - `contact@extrudekit.com` activo desde el 2026-12-22 con Email Routing de Cloudflare (gratis, reenvía al dueño). Entrega comprobada con un correo real.
 - AdSense: extrudekit.com verificado (por `ads.txt`) y revisión pedida el 2026-12-22. Al aprobarse: crear los bloques, cargar `ads.slots`, activar el mensaje de consentimiento en AdSense y recién entonces `ads.enabled: true`, con el OK de Tomás.
 - ExtrudeKit Pro: encendido y publicado el 2026-12-22 con el OK de Tomás (`SITE.pro.enabled: true`; en `false` desaparece del sitio); `npm run build:pro && npm run preview:pro` lo muestra en http://localhost:4322. Precio decidido por Tomás: USD 29 por año. El 2026-12-22 se creó en Polar el producto anual (clave de licencia, 3 activaciones) y el enlace de pago, y se probó una clave real con un pedido de USD 0: activar, cuarto equipo rechazado, control diario, liberar equipo y clave dada de baja. Probado el 2026-12-22 con archivos reales de Bambu Studio 2.9.1 y OrcaSlicer (`.gcode` y `.gcode.3mf`): tiempo y peso iguales a los del laminador; los 3MF sin laminar se reconocen. No probado con archivos reales: PrusaSlicer (incluido `.bgcode`) y Cura. Identidad verificada en Polar (Tomás, 2026-12-22). Cuenta de Polar aprobada el 2026-12-22. Falta: probar un cobro real con tarjeta.
+
+## 2026-12-23 (lanzamiento)
+
+- Printables, prueba de tolerancia: publicada. https://www.printables.com/model/1973442-tolerance-test-8-mm-pin-010-to-035-mm-clearance
+- Printables, caja con tapa: publicada. https://www.printables.com/model/1973449-box-with-fitted-lid-80-x-50-x-30-mm-inside

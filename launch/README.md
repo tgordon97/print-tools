@@ -1,6 +1,6 @@
 # Lanzamiento
 
-Textos, modelos y capturas listos. **Nada está publicado.** Los publica Tomás desde sus cuentas.
+Textos, modelos y capturas listos. Publicado hasta ahora: los dos modelos en Printables (2026-12-23, enlaces en `PROGRESS.md`). El resto, no.
 
 ## Imágenes
 
