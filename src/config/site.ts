@@ -51,6 +51,17 @@ export const SITE = {
     /** Shown on the page. It has to match the price set in Polar. */
     pricePerYear: 29,
   },
+  /**
+   * Printable models. Off = no trace of them on the site: no pages, menu entry, files or sitemap lines.
+   * The paid files are never in this repository: Polar delivers them.
+   */
+  models: {
+    enabled: false,
+    /** Checkout link of the one-off pack in Polar. Empty = its button is not shown. */
+    packCheckoutUrl: '',
+    /** Shown on the page. It has to match the price set in Polar. */
+    packPrice: 12,
+  },
   analytics: {
     /** Cloudflare Web Analytics beacon token. Empty = no script. */
     cloudflareToken: '',
@@ -73,6 +84,10 @@ export const ADS_ON: boolean = SITE.ads.enabled && PUBLISHER_ID !== null;
 /** A build with PRO_PREVIEW=1 shows Pro before it is on sale, with a buy button that goes nowhere. */
 const PRO_PREVIEW = typeof process !== 'undefined' && process.env?.PRO_PREVIEW === '1';
 export const PRO_ON: boolean = PRO_PREVIEW || (SITE.pro.enabled && SITE.pro.checkoutUrl !== '');
+
+/** A build with MODELS_PREVIEW=1 (npm run build:models) shows the models before they are published. */
+const MODELS_PREVIEW = typeof process !== 'undefined' && process.env?.MODELS_PREVIEW === '1';
+export const MODELS_ON: boolean = MODELS_PREVIEW || SITE.models.enabled;
 
 /** New GitHub issue about one page, using the "Suggest an improvement" template. */
 export const issueUrl = (name: string, url: string): string =>

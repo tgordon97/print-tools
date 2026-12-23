@@ -30,4 +30,4 @@ The site name, domain and every account ID live in `src/config/site.ts`.
 
 Found a wrong result or want a new tool? Open an issue. Every formula must come with a unit test whose expected values were worked out by hand.
 
-MIT license.
+MIT license, except the models and renders in `public/models/`, which have their own terms (see `public/models/LICENSE.txt`).

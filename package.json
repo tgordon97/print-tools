@@ -5,8 +5,11 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:pro": "node scripts/build-pro.mjs",
-    "preview:pro": "node scripts/preview-pro.mjs",
+    "build:pro": "node scripts/build-preview.mjs pro",
+    "preview:pro": "node scripts/serve-preview.mjs pro",
+    "build:models": "node scripts/build-preview.mjs models",
+    "preview:models": "node scripts/serve-preview.mjs models",
+    "models:images": "node scripts/models.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",

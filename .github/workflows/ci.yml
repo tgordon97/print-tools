@@ -28,7 +28,7 @@ jobs:
       - name: Formulas, meshes and data files
         run: npm test
       - name: Build
-        run: npm run build && npm run build:pro
+        run: npm run build && npm run build:pro && npm run build:models
       - name: Browser tests
         run: |
           npx playwright install --with-deps chromium

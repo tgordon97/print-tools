@@ -114,12 +114,15 @@ export const PAGES = {
   credits: { en: '/credits/', es: '/es/creditos/' },
   /** Only exists while Pro is on (see PRO_ON). */
   pro: { en: '/pro/', es: '/es/pro/' },
+  /** These two only exist while the models are on (see MODELS_ON). */
+  models: { en: '/models/', es: '/es/modelos/' },
+  modelsLicense: { en: '/models/license/', es: '/es/modelos/licencia/' },
 } satisfies Record<string, LocalizedPaths>;
 
 export const UI = {
   en: {
     tagline: 'Free, accurate tools for 3D printing',
-    nav: { tools: 'Tools', guides: 'Guides', about: 'About', github: 'GitHub' },
+    nav: { tools: 'Tools', guides: 'Guides', models: 'Models', about: 'About', github: 'GitHub' },
     footer: {
       about: 'About',
       contact: 'Contact',
@@ -147,7 +150,7 @@ export const UI = {
   },
   es: {
     tagline: 'Herramientas gratis y precisas para impresión 3D',
-    nav: { tools: 'Herramientas', guides: 'Guías', about: 'Acerca', github: 'GitHub' },
+    nav: { tools: 'Herramientas', guides: 'Guías', models: 'Modelos', about: 'Acerca', github: 'GitHub' },
     footer: {
       about: 'Acerca',
       contact: 'Contacto',

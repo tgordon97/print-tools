@@ -1,0 +1,8 @@
+ExtrudeKit models
+
+The model file and the renders in this folder are not covered by the MIT license of the source code.
+
+Peek Bookmarks (04_Peek_Bookmarks.3mf) is free for personal use: print it for yourself, not to sell.
+Do not share, resell or upload the file, modified or not.
+
+Full terms, including the commercial license: https://extrudekit.com/models/license/
