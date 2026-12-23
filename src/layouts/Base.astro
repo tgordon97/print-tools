@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { ADS_ON, PRO_ON, PUBLISHER_ID, REPO_URL, SITE, issueUrl } from '../config/site';
+import { ADS_ON, MODELS_ON, PRO_ON, PUBLISHER_ID, REPO_URL, SITE, issueUrl } from '../config/site';
 import { HTML_LANG, OG_LOCALE, PAGES, UI, type Locale, type LocalizedPaths } from '../i18n';
 
 interface Props {
@@ -96,9 +96,10 @@ const adsOn = ADS_ON && !embed;
         <header class="site-header">
           <div class="wrap">
             <a class="brand" href={PAGES.home[locale]}>{SITE.name}</a>
-            <nav class="site-nav" aria-label="Main">
+            <nav class:list={['site-nav', MODELS_ON && 'is-long']} aria-label="Main">
               <a href={PAGES.home[locale]}>{t.nav.tools}</a>
               <a href={PAGES.guides[locale]}>{t.nav.guides}</a>
+              {MODELS_ON && <a href={PAGES.models[locale]}>{t.nav.models}</a>}
               <a href={PAGES.about[locale]}>{t.nav.about}</a>
               <a href={paths[other]} hreflang={other} lang={other} aria-label={t.langSwitchLabel}>{t.langSwitch}</a>
             </nav>
@@ -111,6 +112,7 @@ const adsOn = ADS_ON && !embed;
           <div class="wrap">
             <ul>
               <li><a href={PAGES.guides[locale]}>{t.nav.guides}</a></li>
+              {MODELS_ON && <li><a href={PAGES.models[locale]}>{t.nav.models}</a></li>}
               {PRO_ON && <li><a href={PAGES.pro[locale]}>{SITE.name} Pro</a></li>}
               <li><a href={PAGES.about[locale]}>{t.footer.about}</a></li>
               <li><a href={PAGES.suggest[locale]}>{t.footer.suggest}</a></li>

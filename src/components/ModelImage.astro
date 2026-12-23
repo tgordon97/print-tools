@@ -1,0 +1,34 @@
+---
+import '../styles/models.css';
+import { RENDER } from '../data/models';
+
+interface Props {
+  /** File name without size, in public/models/img/. */
+  id: string;
+  alt: string;
+  /** The "sizes" attribute: how wide it is shown. */
+  sizes: string;
+  /** The first image of the page: loaded at once and first. */
+  first?: boolean;
+}
+const { id, alt, sizes, first = false } = Astro.props;
+const srcset = (type: string) => RENDER.widths.map((w) => `/models/img/${id}-${w}.${type} ${w}w`).join(', ');
+---
+
+<span class="render">
+  <picture>
+    <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+    <img
+      src={`/models/img/${id}-800.webp`}
+      srcset={srcset('webp')}
+      sizes={sizes}
+      width={RENDER.width}
+      height={RENDER.height}
+      alt={alt}
+      loading={first ? 'eager' : 'lazy'}
+      fetchpriority={first ? 'high' : undefined}
+      decoding="async"
+    />
+  </picture>
+  <span class="render-tag">Render</span>
+</span>

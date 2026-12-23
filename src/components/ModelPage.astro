@@ -1,0 +1,137 @@
+---
+import ModelCards from './ModelCards.astro';
+import ModelImage from './ModelImage.astro';
+import Base from '../layouts/Base.astro';
+import { PRO_ON, SITE } from '../config/site';
+import { LAYER_MM, MODELS, changeLayer, costQuery, formatMinutes, modelPaths, type Model } from '../data/models';
+import { PAGES, TOOLS, UI, type Locale } from '../i18n';
+import { MODELS_UI } from '../i18n/models';
+
+interface Props {
+  locale: Locale;
+  model: Model;
+}
+const { locale, model: m } = Astro.props;
+const T = MODELS_UI[locale];
+const { packCheckoutUrl, packPrice } = SITE.models;
+const abs = (path: string) => new URL(path, SITE.url).href;
+const n = (x: number) => x.toLocaleString(locale);
+const paths = modelPaths(m);
+const calculator = TOOLS.find((t) => t.id === 'cost')!.paths[locale];
+const time = formatMinutes(m.minutes);
+const kind = m.kind[locale];
+const title = `${m.name}: ${kind} (3MF) — ${SITE.name}`;
+const description = `${m.blurb[locale]} ${m.colors.length} ${T.colors}, ${n(m.grams)} g, ${time}.`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': '3DModel',
+    name: m.name,
+    description: m.blurb[locale],
+    url: abs(paths[locale]),
+    image: abs(`/models/img/${m.id}-1200.webp`),
+    encodingFormat: 'model/3mf',
+    inLanguage: locale,
+    isAccessibleForFree: Boolean(m.freeFile),
+    license: abs(PAGES.modelsLicense[locale]),
+    creator: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    ...(m.freeFile && { contentUrl: abs(`/models/${m.freeFile}`) }),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: UI[locale].home, item: abs(PAGES.home[locale]) },
+      { '@type': 'ListItem', position: 2, name: UI[locale].nav.models, item: abs(PAGES.models[locale]) },
+      { '@type': 'ListItem', position: 3, name: m.name, item: abs(paths[locale]) },
+    ],
+  },
+];
+---
+
+<Base locale={locale} title={title} description={description} paths={paths} jsonLd={jsonLd} image={`/models/og/${m.id}-${locale}.jpg`}>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href={PAGES.home[locale]}>{UI[locale].home}</a></li>
+      <li><a href={PAGES.models[locale]}>{UI[locale].nav.models}</a></li>
+      <li aria-current="page">{m.name}</li>
+    </ol>
+  </nav>
+  <div class="model-top">
+    <ModelImage id={m.id} alt={m.alt[locale]} sizes="(max-width: 48rem) 92vw, 30rem" first />
+    <div>
+      <h1>{m.name}</h1>
+      <p class="lede">{m.blurb[locale]}</p>
+      <section class="group model-get" aria-label={T.get}>
+        {
+          m.freeFile ? (
+            <>
+              <p class="access-price">{T.free} <small>{T.accessFree}</small></p>
+              <a class="btn btn-primary" href={`/models/${m.freeFile}`} download>{T.download}</a>
+              <p class="field-hint">{T.freeText}</p>
+            </>
+          ) : (
+            <>
+              <p>
+                {T.inPack} <a href={PAGES.models[locale]}>{m.set}</a> (USD {packPrice}){PRO_ON && <> {T.inPro} (USD {SITE.pro.pricePerYear} {T.accessPro})</>}.
+              </p>
+              <div class="calc-actions">
+                {packCheckoutUrl && <a class="btn btn-primary" href={packCheckoutUrl} rel="noopener">{T.buyPack}</a>}
+                {PRO_ON && <a class="btn" href={PAGES.pro[locale]}>{T.seePro}</a>}
+              </div>
+            </>
+          )
+        }
+      </section>
+      <h2 class="result-sub">{T.data}</h2>
+      <table class="breakdown model-data">
+        <tbody>
+          <tr><th scope="row">{T.pieces}</th><td class="wrap">{m.piecesText[locale]}</td></tr>
+          <tr><th scope="row">{m.pieces > 1 ? T.sizeEach : T.size}</th><td>{m.sizeMm.map(n).join(' × ')} mm</td></tr>
+          <tr>
+            <th scope="row">{T.colorRow}</th>
+            <td class="wrap">
+              {m.colors.map((c) => <span class="swatch"><i style={`background:${c.hex}`} />{c.name[locale]}</span>)}
+            </td>
+          </tr>
+          <tr><th scope="row">{T.weight}</th><td>{n(m.grams)} g</td></tr>
+          <tr><th scope="row">{T.time}</th><td>{time}</td></tr>
+          <tr><th scope="row">{T.format}</th><td class="wrap">{T.formatText}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <article class="prose">
+    {m.about[locale].map((p) => <p>{p}</p>)}
+    <h2>{T.changes}</h2>
+    <p>{T.changesIntro}</p>
+    {m.changeNote && <p>{m.changeNote[locale]}</p>}
+    <p><strong>{T.startWith}:</strong> {m.colors[0]!.name[locale]}.</p>
+    <table>
+      <thead><tr><th scope="col">{T.newColor}</th><th scope="col" class="n">{T.upTo}</th><th scope="col" class="n">{T.layer}</th></tr></thead>
+      <tbody>
+        {
+          m.changeAtMm.map((mm, i) => (
+            <tr>
+              <td>{m.colors[i + 1]!.name[locale]}</td>
+              <td class="n">{n(mm)} mm</td>
+              <td class="n">{changeLayer(mm)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="field-hint" data-layer={LAYER_MM}>{T.layerNote}</p>
+    <h2>{T.cost}</h2>
+    <p>{T.costText}</p>
+    <p><a class="btn" href={calculator + costQuery(m)}>{T.costLink}</a></p>
+    <h2>{T.license}</h2>
+    <p>{m.freeFile ? T.personal : T.commercial} <a href={PAGES.modelsLicense[locale]}>{T.licenseLink}</a></p>
+    <div class="model-notes">
+      <p>{T.renders} {T.credit}</p>
+      <p>{T.estimate}</p>
+    </div>
+  </article>
+  <h2 class="section-title">{T.more}</h2>
+  <ModelCards locale={locale} models={MODELS.filter((x) => x.id !== m.id)} />
+</Base>

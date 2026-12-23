@@ -1,6 +1,6 @@
 ---
 import TextPage from './TextPage.astro';
-import { SITE } from '../config/site';
+import { MODELS_ON, SITE } from '../config/site';
 import { PAGES, TOOLS, type Locale } from '../i18n';
 
 interface Props {
@@ -25,6 +25,10 @@ const T = {
       ['Saved clients.', 'Pick a client and the name and contact are filled in.'],
       ['Quote history.', 'Search by client, part or number, open an old quote with all its numbers and change it.'],
     ],
+    models: 'Models to print and sell',
+    modelsText: 'Every ExtrudeKit model as a 3MF file, including the ones added while your plan is active, with a commercial license for as long as the plan lasts. You download them from your Polar account.',
+    modelsSee: 'See the models',
+    modelsLicense: 'Read the license',
     free: 'What stays free',
     freeText: 'Every calculator, both STL generators, all the guides and the basic quote. Pro does not take anything away from them.',
     how: 'How it works',
@@ -59,6 +63,10 @@ const T = {
       ['Clientes guardados.', 'Eliges un cliente y se completan el nombre y el contacto.'],
       ['Historial de presupuestos.', 'Buscas por cliente, pieza o número, abres uno viejo con todos sus números y lo cambias.'],
     ],
+    models: 'Modelos para imprimir y vender',
+    modelsText: 'Todos los modelos de ExtrudeKit en 3MF, también los que se sumen mientras tu plan esté activo, con licencia comercial mientras dure el plan. Los descargas desde tu cuenta de Polar.',
+    modelsSee: 'Ver los modelos',
+    modelsLicense: 'Leer la licencia',
     free: 'Qué sigue siendo gratis',
     freeText: 'Todas las calculadoras, los dos generadores de STL, todas las guías y el presupuesto básico. Pro no les quita nada.',
     how: 'Cómo funciona',
@@ -88,6 +96,15 @@ const T = {
   <p><a class="btn btn-primary" href={checkoutUrl || '#'} rel="noopener">{T.buy}</a></p>
   <h2>{T.includes}</h2>
   <ul>{T.features.map(([name, text]) => <li><strong>{name}</strong> {text}</li>)}</ul>
+  {
+    MODELS_ON && (
+      <>
+        <h2>{T.models}</h2>
+        <p>{T.modelsText}</p>
+        <p><a href={PAGES.models[locale]}>{T.modelsSee}</a> · <a href={PAGES.modelsLicense[locale]}>{T.modelsLicense}</a></p>
+      </>
+    )
+  }
   <h2>{T.free}</h2>
   <p>{T.freeText}</p>
   <h2>{T.how}</h2>

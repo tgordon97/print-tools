@@ -1,7 +1,8 @@
 import type { APIRoute } from 'astro';
-import { REPO_URL, SITE } from '../config/site';
+import { MODELS_ON, REPO_URL, SITE } from '../config/site';
 import { getEntry } from 'astro:content';
 import { GUIDES } from '../data/guides';
+import { MODELS, modelPaths } from '../data/models';
 import { TOOLS, type Locale } from '../i18n';
 
 const abs = (path: string) => new URL(path, SITE.url).href;
@@ -33,6 +34,13 @@ export const GET: APIRoute = async () =>
       '## Guías (español)',
       ...(await guideLines('es')),
       '',
+      ...(MODELS_ON
+        ? [
+            '## Printable models',
+            ...MODELS.map((m) => `- [${m.name}](${abs(modelPaths(m).en)}): ${m.blurb.en}${m.freeFile ? ' Free for personal use.' : ''}`),
+            '',
+          ]
+        : []),
       '## Source',
       `- [Source code, formulas and tests (MIT)](${REPO_URL})`,
       '',

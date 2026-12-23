@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PRO_ON, PUBLISHER_ID, SITE } from '../src/config/site';
+import { MODELS_ON, PRO_ON, PUBLISHER_ID, SITE } from '../src/config/site';
 import { GUIDES } from '../src/data/guides';
 import { PAGES, TOOLS } from '../src/i18n';
 
@@ -96,6 +96,21 @@ test('nothing about the paid plan is published while it is off', async ({ page, 
   await page.goto('/3d-print-cost-calculator/');
   await expect(page.locator('.pro-box')).toHaveCount(0);
   await expect(page.locator('a[href*="/pro/"]')).toHaveCount(0);
+});
+
+test('nothing about the models is published while they are off', async ({ page, request }) => {
+  test.skip(MODELS_ON, 'The models are published');
+  for (const path of [PAGES.models.en, PAGES.models.es, PAGES.modelsLicense.en, '/models/04_Peek_Bookmarks.3mf', '/models/img/flexi-koi-400.webp']) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
+  for (const path of ['/', '/es/', '/pro/', '/es/pro/', '/terms/', '/es/terminos/']) {
+    await page.goto(path);
+    await expect(page.locator('a[href*="/models/"], a[href*="/modelos/"]')).toHaveCount(0);
+  }
+  for (const path of ['/sitemap-0.xml', '/_redirects', '/llms.txt']) {
+    const response = await request.get(path);
+    if (response.ok()) expect(await response.text(), path).not.toMatch(/\/(models|modelos)\b/);
+  }
 });
 
 test('while Pro is on sale, both languages offer it with the real checkout', async ({ page }) => {

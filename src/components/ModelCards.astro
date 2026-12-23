@@ -1,0 +1,35 @@
+---
+import ModelImage from './ModelImage.astro';
+import { formatMinutes, modelPaths, type Model } from '../data/models';
+import type { Locale } from '../i18n';
+import { MODELS_UI } from '../i18n/models';
+
+interface Props {
+  locale: Locale;
+  models: Model[];
+  /** The grid is at the top of the page. */
+  first?: boolean;
+}
+const { locale, models, first = false } = Astro.props;
+const T = MODELS_UI[locale];
+---
+
+<ul class:list={['model-list', !first && 'is-small']}>
+  {
+    models.map((m, i) => (
+      <li>
+        <a class="card model-card" href={modelPaths(m)[locale]}>
+          <ModelImage id={m.id} alt="" sizes="(max-width: 36rem) 92vw, (max-width: 60rem) 45vw, 20rem" first={first && i === 0} />
+          <strong>
+            {m.name}
+            {m.freeFile && <em class="badge">{T.free}</em>}
+          </strong>
+          <span>{m.blurb[locale]}</span>
+          <span class="model-facts">
+            {m.colors.length} {T.colors} · {m.grams.toLocaleString(locale)} g · {formatMinutes(m.minutes)}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

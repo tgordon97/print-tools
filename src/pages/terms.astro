@@ -1,6 +1,6 @@
 ---
 import TextPage from '../components/TextPage.astro';
-import { PRO_ON, SITE } from '../config/site';
+import { MODELS_ON, PRO_ON, SITE } from '../config/site';
 import { PAGES } from '../i18n';
 ---
 
@@ -23,6 +23,14 @@ import { PAGES } from '../i18n';
           rights your local consumer law gives you.
         </p>
         <p>Your quotes are stored only in your browser, so keeping backups is up to you.</p>
+      </>
+    )
+  }
+  {
+    MODELS_ON && (
+      <>
+        <h2>Models</h2>
+        <p>The printable models have their own terms: see the <a href={PAGES.modelsLicense.en}>model license</a>.</p>
       </>
     )
   }

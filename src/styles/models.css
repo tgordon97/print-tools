@@ -1,0 +1,33 @@
+/* ---------- Models (only rendered while they are on) ---------- */
+.render { position: relative; display: block; }
+.render img { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--line); }
+.render-tag, .card .render-tag { position: absolute; left: 0.6rem; bottom: 0.6rem; background: rgb(0 0 0 / 0.72); color: #fff; font-size: 0.78rem; font-weight: 600; line-height: 1; padding: 0.35rem 0.6rem; border-radius: 999px; }
+.model-list { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); }
+.model-card { padding: 0.75rem 0.75rem 1rem; }
+.model-card .render { margin-bottom: 0.75rem; }
+.model-card > span:not(.render) { display: block; }
+.model-card > .model-facts { margin-top: 0.4rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.badge { font-style: normal; font-size: 0.78rem; font-weight: 600; margin-left: 0.4rem; padding: 0.1rem 0.5rem; border: 1px solid currentColor; border-radius: 999px; }
+.access-list { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); }
+.access-list li { display: flex; flex-direction: column; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem 1.1rem; }
+.access-list h3 { font-weight: 700; }
+.access-list p { margin: 0 0 0.9rem; font-size: 0.95rem; }
+.access-list .btn { margin-top: auto; }
+.access-list .access-price, .access-price { font-size: 1.6rem; font-weight: 700; margin: 0 0 0.5rem; }
+.access-price small { font-size: 0.95rem; font-weight: 400; color: var(--muted); }
+.access-list .btn, .model-get .btn { display: inline-flex; align-items: center; text-decoration: none; }
+.model-get .btn { margin-top: 0; }
+.model-get .calc-actions { margin-top: 0.75rem; }
+.model-top { display: grid; gap: 1.25rem 2rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 48rem) {
+  .model-top { grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); align-items: start; }
+}
+.model-data th, .model-data td { padding-block: 0.5rem; border-top: 1px solid var(--line); vertical-align: top; }
+.swatch { display: inline-flex; align-items: center; margin-left: 0.75rem; }
+.swatch i { width: 0.85rem; height: 0.85rem; margin-right: 0.35rem; border: 1px solid var(--muted); border-radius: 50%; }
+.model-notes { color: var(--muted); font-size: 0.88rem; margin-top: 2rem; max-width: 46rem; }
+.model-notes p { margin: 0 0 0.5rem; }
+@media (min-width: 62rem) {
+  .model-list.is-small { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.prose p a:not(.btn), .model-get p a { text-decoration: underline; }

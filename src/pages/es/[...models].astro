@@ -1,0 +1,24 @@
+---
+import ModelIndex from '../../components/ModelIndex.astro';
+import ModelLicense from '../../components/ModelLicense.astro';
+import ModelPage from '../../components/ModelPage.astro';
+import { MODELS_ON } from '../../config/site';
+import { MODELS } from '../../data/models';
+
+/** The grid, the license and one page per model. None of them is built while the models are off. */
+export const getStaticPaths = () =>
+  MODELS_ON
+    ? [
+        { params: { models: 'modelos' }, props: { view: 'index' } },
+        { params: { models: 'modelos/licencia' }, props: { view: 'license' } },
+        ...MODELS.map((m) => ({ params: { models: `modelos/${m.id}` }, props: { view: m.id } })),
+      ]
+    : [];
+
+const { view } = Astro.props as { view: string };
+const model = MODELS.find((m) => m.id === view);
+---
+
+{view === 'index' && <ModelIndex locale="es" />}
+{view === 'license' && <ModelLicense locale="es" />}
+{model && <ModelPage locale="es" model={model} />}

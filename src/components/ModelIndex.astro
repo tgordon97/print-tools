@@ -1,0 +1,88 @@
+---
+import ModelCards from './ModelCards.astro';
+import Base from '../layouts/Base.astro';
+import { PRO_ON, SITE } from '../config/site';
+import { MODELS, PACK, modelPaths } from '../data/models';
+import { PAGES, type Locale } from '../i18n';
+import { MODELS_UI } from '../i18n/models';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const T = MODELS_UI[locale];
+const { packCheckoutUrl, packPrice } = SITE.models;
+const freeModel = MODELS.find((m) => m.freeFile)!;
+const abs = (path: string) => new URL(path, SITE.url).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: T.h1,
+    description: T.description,
+    url: abs(PAGES.models[locale]),
+    inLanguage: locale,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: MODELS.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.name, url: abs(modelPaths(m)[locale]) })),
+    },
+  },
+  // Offered to search engines only once it can really be bought.
+  ...(packCheckoutUrl
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: `${SITE.name} ${PACK.name}`,
+          description: T.accessPackText,
+          image: abs(`/models/img/${PACK.id}-1200.webp`),
+          brand: { '@type': 'Brand', name: SITE.name },
+          offers: { '@type': 'Offer', price: String(packPrice), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: abs(PAGES.models[locale]) },
+        },
+      ]
+    : []),
+];
+---
+
+<Base
+  locale={locale}
+  title={`${T.title} — ${SITE.name}`}
+  description={T.description}
+  paths={PAGES.models}
+  jsonLd={jsonLd}
+  image={`/models/og/${PACK.id}-${locale}.jpg`}
+>
+  <h1 style="margin-top:1.5rem">{T.h1}</h1>
+  <p class="lede">{T.lede}</p>
+  <ModelCards locale={locale} models={MODELS} first />
+  <h2 class="section-title">{T.access}</h2>
+  <ul class="access-list">
+    <li>
+      <h3>{freeModel.name}</h3>
+      <p class="access-price">{T.free} <small>{T.accessFree}</small></p>
+      <p>{T.accessFreeText}</p>
+      <a class="btn" href={`/models/${freeModel.freeFile}`} download>{T.download}</a>
+    </li>
+    <li>
+      <h3>{PACK.name}</h3>
+      <p class="access-price">USD {packPrice} <small>{T.accessPack}</small></p>
+      <p>{T.accessPackText}</p>
+      {packCheckoutUrl && <a class="btn btn-primary" href={packCheckoutUrl} rel="noopener">{T.buyPack}</a>}
+    </li>
+    {
+      PRO_ON && (
+        <li>
+          <h3>{SITE.name} Pro</h3>
+          <p class="access-price">USD {SITE.pro.pricePerYear} <small>{T.accessPro}</small></p>
+          <p>{T.accessProText}</p>
+          <a class="btn" href={PAGES.pro[locale]}>{T.seePro}</a>
+        </li>
+      )
+    }
+  </ul>
+  <p><a href={PAGES.modelsLicense[locale]}>{T.licenseLink}</a></p>
+  <div class="model-notes">
+    <p>{T.renders} {T.credit}</p>
+    <p>{T.estimate}</p>
+  </div>
+</Base>

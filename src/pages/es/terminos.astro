@@ -1,6 +1,6 @@
 ---
 import TextPage from '../../components/TextPage.astro';
-import { PRO_ON, SITE } from '../../config/site';
+import { MODELS_ON, PRO_ON, SITE } from '../../config/site';
 import { PAGES } from '../../i18n';
 ---
 
@@ -23,6 +23,14 @@ import { PAGES } from '../../i18n';
           de esto limita los derechos que te da la ley de defensa del consumidor de tu país.
         </p>
         <p>Tus presupuestos se guardan solo en tu navegador, así que las copias de seguridad quedan a tu cargo.</p>
+      </>
+    )
+  }
+  {
+    MODELS_ON && (
+      <>
+        <h2>Modelos</h2>
+        <p>Los modelos para imprimir tienen sus propias condiciones: están en la <a href={PAGES.modelsLicense.es}>licencia de los modelos</a>.</p>
       </>
     )
   }
