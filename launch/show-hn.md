@@ -7,7 +7,7 @@
 **First comment:** Hacker News asks people not to post AI-written comments, so there is no text to paste here. Tomás writes it in his own words. Facts he can use:
 
 - Why he made it, told by him.
-- Six tools: print cost, filament, volumetric flow, E-steps, tolerance test and box with lid. English and Spanish.
+- Eight tools: print cost, filament, volumetric flow, E-steps, flow rate, steps per mm, tolerance test and box with lid. English and Spanish.
 - Static site made with Astro and small Preact components. No backend and no accounts. Inputs live in the URL, so a calculation can be shared as a link.
 - The STL generators use Manifold compiled to WebAssembly. Tests check that the meshes are closed and have the expected size and volume.
 - The 3D code loads only when the preview is needed.
