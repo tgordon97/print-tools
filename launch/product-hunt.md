@@ -1,12 +1,12 @@
 # Product Hunt
 
-Ready since 2026-12-23, with 8 tools. Not posted. Limits below are from the Product Hunt help centre, read that day.
+Draft loaded on Product Hunt on 2026-12-23, with 8 tools. Not scheduled. Limits below are from the Product Hunt help centre, read that day.
 
 ## Before the day
 
-- Tomás needs a personal account (company accounts cannot post). A new account waits one week before it can post.
+- Tomás has his account. It could create the launch and open the date picker the same day.
 - A launch is scheduled from 1 to 30 days ahead. It goes live at 12:01 AM Pacific, 5:01 AM in Argentina, and runs all day.
-- Suggested day: Tuesday 12 January 2027. Any day works if he can answer comments.
+- Suggested day: Tuesday 29 December 2026. Tomás asked for an early date and still has to confirm it.
 - Save it as a draft first. A draft is not public.
 
 ## Fields
@@ -21,7 +21,7 @@ Ready since 2026-12-23, with 8 tools. Not posted. Limits below are from the Prod
 
 Eight free tools for 3D printing. Work out what a print costs and what to charge, convert filament weight to length, find the top speed your hotend can feed, calibrate E-steps, flow and steps per mm, and make tolerance tests and boxes as STL. Everything runs in your browser with no account, and every formula is shown and tested. Open source, in English and Spanish. An optional paid plan helps people who sell prints make quotes.
 
-**Launch tags** (up to 3)**:** 3D Printing, Maker Tools, Open Source. Check that they exist in the list.
+**Launch tags** (up to 3)**:** 3D Printer, Open Source, Maker Tools
 
 **Pricing:** Free options. The tools are free; Pro is USD 29 per year and optional.
 
@@ -42,13 +42,13 @@ Eight free tools for 3D printing. Work out what a print costs and what to charge
 
 ## First comment
 
-The first line is for Tomás: who he is and why he made it, in his own words. Do not make up a story.
+Written for Tomás at his request, from the reasons on the About page. He has to read it before it goes out.
 
-> Hi, I'm Tomás. [One or two sentences: why you made it.]
+> Hi Product Hunt! I'm Tomás, from Argentina.
 >
-> ExtrudeKit is eight free tools for 3D printing: cost, filament, maximum speed, E-steps, flow, steps per mm, and two generators that make a tolerance test or a box with a lid as STL.
+> I made ExtrudeKit because the numbers behind a 3D print are scattered: one page for cost, another for calibration, a spreadsheet for the rest. And many calculators give you a result without showing how they got it. I wanted one place that is free, opens in the browser and shows its work.
 >
-> Every formula is on its page and has tests, and your numbers and files stay in your browser. The code is open source, and I wrote it with help from AI.
+> It has eight tools: print cost, filament, maximum speed, E-steps, flow, steps per mm, and two generators that make a tolerance test or a box with a lid as STL. Every formula is on its page and has tests. Your numbers and files stay in your browser. The code is open source, and I built it with help from AI.
 >
 > All the tools are free. ExtrudeKit Pro is optional, for people who sell prints: it puts your logo on quotes, saves clients and past quotes, and reads weight and time from slicer files.
 >
