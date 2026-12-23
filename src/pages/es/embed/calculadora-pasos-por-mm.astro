@@ -1,0 +1,12 @@
+---
+import EmbedPage from '../../../components/EmbedPage.astro';
+import StepsCalculator from '../../../components/StepsCalculator';
+import { STEPS_LABELS } from '../../../i18n/steps';
+import { TOOLS } from '../../../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'steps')!;
+---
+
+<EmbedPage locale="es" tool={tool}>
+  <StepsCalculator client:load labels={STEPS_LABELS.es} embed />
+</EmbedPage>

@@ -62,6 +62,26 @@ export const TOOLS: ToolMeta[] = [
     },
   },
   {
+    id: 'multiplier',
+    paths: { en: '/flow-rate-calculator/', es: '/es/calculadora-de-flujo/' },
+    embedPaths: { en: '/embed/flow-rate-calculator/', es: '/es/embed/calculadora-de-flujo/' },
+    name: { en: 'Flow Rate & Extrusion Multiplier Calculator', es: 'Calculadora de flujo y multiplicador de extrusión' },
+    blurb: {
+      en: 'Correct the flow ratio of a filament from a measured wall or from the best block of the OrcaSlicer tests, written the way your slicer needs it.',
+      es: 'Corrige el flujo de un filamento a partir de una pared medida o del mejor bloque de las pruebas de OrcaSlicer, escrito como lo pide tu laminador.',
+    },
+  },
+  {
+    id: 'steps',
+    paths: { en: '/steps-per-mm-calculator/', es: '/es/calculadora-pasos-por-mm/' },
+    embedPaths: { en: '/embed/steps-per-mm-calculator/', es: '/es/embed/calculadora-pasos-por-mm/' },
+    name: { en: 'Steps per mm Calculator', es: 'Calculadora de pasos por mm' },
+    blurb: {
+      en: 'Steps per mm for Marlin and rotation_distance for Klipper from your belt and pulley or your lead screw, with the lines ready to paste.',
+      es: 'Pasos por mm para Marlin y rotation_distance para Klipper a partir de tu correa y polea o de tu husillo, con las líneas listas para pegar.',
+    },
+  },
+  {
     id: 'tolerance',
     paths: { en: '/tolerance-test-generator/', es: '/es/generador-prueba-de-tolerancias/' },
     embedPaths: { en: '/embed/tolerance-test-generator/', es: '/es/embed/generador-prueba-de-tolerancias/' },

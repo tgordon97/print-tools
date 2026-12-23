@@ -5,7 +5,7 @@ h1: "Cómo calibrar temperatura, flujo y retracción paso a paso"
 lede: "Calibrar es rápido si se hace en orden y de a una cosa por vez. Esta guía explica la secuencia, la cuenta detrás de cada paso y cómo leer las impresiones de prueba."
 blurb: "El orden correcto, las fórmulas y cómo leer cada prueba, de los E-steps a la retracción."
 published: "2026-12-22"
-updated: "2026-12-22"
+updated: "2026-12-23"
 faqs:
   - q: "¿En qué orden se calibra una impresora 3D?"
     a: "Primero la máquina: cama nivelada, correas tensas y E-steps o rotation distance correctos. Después cada filamento: temperatura, caudal máximo, pressure advance si tu firmware lo tiene, flujo y retracción. Cada prueba se apoya en las anteriores."
@@ -95,7 +95,7 @@ Con el extrusor y la temperatura en su lugar, comprueba que las paredes salgan d
 flujo nuevo = flujo actual × ancho esperado ÷ ancho medido
 ```
 
-**Ejemplo:** lecturas de 0,47, 0,48, 0,47 y 0,48 mm promedian 0,475 mm. Partiendo de 1,00, el flujo nuevo es 1,00 × 0,45 ÷ 0,475 = **0,947**. Imprime otra vez. Si ahora la pared mide 0,452 mm, una segunda pasada da 0,947 × 0,45 ÷ 0,452 = 0,943 y puedes parar: la diferencia que queda es menor que lo que muestra un calibre.
+**Ejemplo:** lecturas de 0,47, 0,48, 0,47 y 0,48 mm promedian 0,475 mm. Partiendo de 1,00, el flujo nuevo es 1,00 × 0,45 ÷ 0,475 = **0,947**. Imprime otra vez. Si ahora la pared mide 0,452 mm, una segunda pasada da 0,947 × 0,45 ÷ 0,452 = 0,943 y puedes parar: la diferencia que queda es menor que lo que muestra un calibre. La [calculadora de flujo](/es/calculadora-de-flujo/) promedia las lecturas por ti y también cubre las pruebas de OrcaSlicer.
 
 Si no confías en tu calibre con paredes finas, usa el método visual. Imprime cuadrados planos con un 1 % de diferencia de flujo entre uno y otro, y elige el que tenga la cara superior lisa, sin huecos entre líneas y sin crestas.
 

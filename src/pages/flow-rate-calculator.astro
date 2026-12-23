@@ -1,0 +1,99 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import MultiplierCalculator from '../components/MultiplierCalculator';
+import { MULTIPLIER_LABELS } from '../i18n/multiplier';
+import { TOOLS } from '../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'multiplier')!;
+const faqs = [
+  {
+    q: 'What is the difference between flow ratio, flow rate and extrusion multiplier?',
+    a: 'They are names for the same slicer setting. OrcaSlicer and Bambu Studio call it flow ratio and write it as 0.98. PrusaSlicer calls it extrusion multiplier, also as a decimal. Cura calls it Flow and writes 98%. All three scale how much plastic comes out for a given line.',
+  },
+  {
+    q: 'How do I calculate the new flow ratio from a wall?',
+    a: 'Multiply the current flow ratio by the line width set in the slicer and divide by the average wall you measured. With a ratio of 1, a 0.45 mm line and an average of 0.475 mm: 1 × 0.45 ÷ 0.475 = 0.947.',
+  },
+  {
+    q: 'How do I use the numbers on the OrcaSlicer blocks?',
+    a: 'In pass 1 and pass 2 the number is a percentage: new ratio = current × (100 + number) ÷ 100. In the YOLO test it is added directly: new ratio = current + number. So −5 in pass 1 turns 0.98 into 0.931, and −0.05 in YOLO turns it into 0.93.',
+  },
+  {
+    q: 'Can I measure a wall that is two lines thick?',
+    a: 'Better not. Slicers overlap neighbouring lines, and by different amounts, so two 0.45 mm lines do not make a 0.9 mm wall in every slicer. A single wall printed in vase mode has no overlap to guess.',
+  },
+  {
+    q: 'What is a normal flow ratio?',
+    a: 'Most filaments end up between 0.9 and 1.1. If you get something outside that range, look for a wrong filament diameter in the slicer, wrong E-steps or a partial clog before saving it.',
+  },
+  {
+    q: 'Do I have to repeat it for every filament?',
+    a: 'Once per filament type and brand, saved in its own profile. Repeat it if you change the nozzle size or the print temperature by a lot. Calibrate the E-steps first: they describe the machine, while flow describes the filament.',
+  },
+];
+---
+
+<ToolPage
+  locale="en"
+  tool={tool}
+  title="Flow Rate Calculator — Extrusion Multiplier & Flow Ratio"
+  description="Free flow rate calculator for 3D printing: get your new flow ratio or extrusion multiplier from a measured wall or from the OrcaSlicer calibration tests."
+  h1="Flow Rate & Extrusion Multiplier Calculator"
+  lede="Type the wall you measured, or the number on your best OrcaSlicer block, and get the corrected flow ratio for your slicer."
+  faqTitle="Frequently asked questions"
+  faqs={faqs}
+>
+  <MultiplierCalculator slot="tool" client:load labels={MULTIPLIER_LABELS.en} />
+
+  <h2>How to run the wall test</h2>
+  <ol>
+    <li>Calibrate the <a href="/e-steps-calculator/">E-steps</a> first, and print at the temperature you normally use for this filament.</li>
+    <li>Slice a 40 mm cube in vase mode (also called spiral mode) with your usual layer height. It prints a single wall.</li>
+    <li>Write down the outer wall line width the slicer uses. It is often wider than the nozzle: 0.45 mm for a 0.4 mm nozzle is common.</li>
+    <li>Measure the wall halfway up, in the middle of each of the four sides, away from corners and from the base.</li>
+    <li>Type the four readings above, save the new value and print the cube again to confirm.</li>
+  </ol>
+
+  <h2>The formulas</h2>
+  <pre class="formula">wall test:          new ratio = current ratio × line width ÷ average wall
+OrcaSlicer passes:  new ratio = current ratio × (100 + modifier) ÷ 100
+OrcaSlicer YOLO:    new ratio = current ratio + modifier</pre>
+  <p>
+    The wall formula is the one in the{' '}
+    <a href="https://help.prusa3d.com/article/extrusion-multiplier-calibration_2257" rel="noopener">Prusa Knowledge Base</a>, extended to start from any ratio. The other two come from the{' '}
+    <a href="https://github.com/OrcaSlicer/OrcaSlicer/wiki/flow_ratio_calib" rel="noopener">OrcaSlicer wiki</a>.
+  </p>
+
+  <h2>Worked examples</h2>
+  <table>
+    <tbody>
+      <tr><td>Average of 0.47, 0.48, 0.47 and 0.48</td><td>1.90 ÷ 4</td><td class="n">0.475 mm</td></tr>
+      <tr><td>Wall test from 1.00, 0.45 mm line</td><td>1.00 × 0.45 ÷ 0.475</td><td class="n">0.947</td></tr>
+      <tr><td>Pass 1 from 0.98, best block +5</td><td>0.98 × 105 ÷ 100</td><td class="n">1.029</td></tr>
+      <tr><td>Pass 2 from 1.029, best block −6</td><td>1.029 × 94 ÷ 100</td><td class="n">0.967</td></tr>
+      <tr><td>YOLO from 0.98, best block +0.01</td><td>0.98 + 0.01</td><td class="n">0.99</td></tr>
+    </tbody>
+  </table>
+  <p>In pass 2, start from the result of pass 1, not from the value you had at the beginning.</p>
+
+  <h2>Wall test or visual test?</h2>
+  <p>
+    The wall test gives a number quickly, but it depends on your caliper. On a 0.45 mm wall, an error
+    of 0.01 mm is already 2%, and Prusa warns that cheap digital calipers may not be accurate enough.{' '}
+    <a href="https://ellis3dp.com/Print-Tuning-Guide/articles/extrusion_multiplier.html" rel="noopener">Ellis' Print Tuning Guide</a>{' '}
+    advises against measuring walls and prefers judging the top surface of small blocks.
+  </p>
+  <p>
+    A sensible combination: use the wall test to get close, then compare the top surface of a few
+    blocks 1% apart and keep the smoothest one, with no gaps between lines and no ridges.
+  </p>
+
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><strong>Using the nozzle size as the target.</strong> The target is the line width in the slicer. Entering 0.4 instead of 0.45 gives a value 11% too low.</li>
+    <li><strong>Mixing the two OrcaSlicer formulas.</strong> The pass tests multiply, YOLO adds.</li>
+    <li><strong>Correcting twice.</strong> Some printers have a flow setting on their own screen (M221 in Marlin). It multiplies the one in the slicer, so leave it at 100% during the test.</li>
+    <li><strong>Measuring the bottom layers.</strong> They are squashed against the bed and always read thicker.</li>
+    <li><strong>Hiding a fault.</strong> If one side of the cube is clearly thicker than the others, the problem is mechanical and no flow value will fix it.</li>
+  </ul>
+</ToolPage>

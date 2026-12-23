@@ -9,10 +9,6 @@ export const PLANNED: { en: string; es: string }[] = [
     es: 'Filamento restante por peso, con una lista comunitaria de pesos de bobinas vacías',
   },
   {
-    en: 'Flow rate (extrusion multiplier) calibration from a measured wall',
-    es: 'Calibración de flujo (multiplicador de extrusión) a partir de una pared medida',
-  },
-  {
     en: 'Shrinkage compensation from a measured test part',
     es: 'Compensación de contracción a partir de una pieza de prueba medida',
   },
@@ -27,10 +23,6 @@ export const PLANNED: { en: string; es: string }[] = [
   {
     en: 'Batch pricing for several parts on one build plate',
     es: 'Precio por lote para varias piezas en una misma cama',
-  },
-  {
-    en: 'Steps per mm for belts and lead screws',
-    es: 'Pasos por mm para correas y husillos',
   },
   {
     en: 'Resin print cost calculator',

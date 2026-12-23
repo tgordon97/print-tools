@@ -1,0 +1,100 @@
+---
+import ToolPage from '../../components/ToolPage.astro';
+import MultiplierCalculator from '../../components/MultiplierCalculator';
+import { MULTIPLIER_LABELS } from '../../i18n/multiplier';
+import { TOOLS } from '../../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'multiplier')!;
+const faqs = [
+  {
+    q: '¿Flujo y multiplicador de extrusión son lo mismo?',
+    a: 'Sí, son nombres del mismo ajuste del laminador. OrcaSlicer y Bambu Studio lo llaman flow ratio y lo escriben como 0.98. PrusaSlicer lo llama multiplicador de extrusión, también en decimal. Cura lo llama Flujo y escribe 98 %. En los tres casos cambia cuánto plástico sale para una misma línea.',
+  },
+  {
+    q: '¿Cómo se calcula el flujo nuevo a partir de una pared?',
+    a: 'Se multiplica el flujo actual por el ancho de línea del laminador y se divide por el promedio que mediste. Con flujo 1, línea de 0,45 mm y un promedio de 0,475 mm: 1 × 0,45 ÷ 0,475 = 0,947.',
+  },
+  {
+    q: '¿Cómo se usan los números de los bloques de OrcaSlicer?',
+    a: 'En las pasadas 1 y 2 el número es un porcentaje: flujo nuevo = actual × (100 + número) ÷ 100. En la prueba YOLO se suma directamente: flujo nuevo = actual + número. Así, −5 en la pasada 1 lleva 0,98 a 0,931, y −0,05 en YOLO lo lleva a 0,93.',
+  },
+  {
+    q: '¿Puedo medir una pared de dos líneas?',
+    a: 'Mejor no. Los laminadores superponen las líneas vecinas, y no todos lo hacen igual, así que dos líneas de 0,45 mm no siempre dan una pared de 0,9 mm. Una pared simple en modo vaso no tiene superposición que adivinar.',
+  },
+  {
+    q: '¿Qué valor de flujo es normal?',
+    a: 'La mayoría de los filamentos queda entre 0,9 y 1,1. Si obtienes algo fuera de ese rango, antes de guardarlo revisa el diámetro de filamento en el laminador, los E-steps y si la boquilla está parcialmente tapada.',
+  },
+  {
+    q: '¿Hay que repetirlo con cada filamento?',
+    a: 'Una vez por tipo y marca, guardado en su propio perfil. Repítelo si cambias el tamaño de boquilla o mucho la temperatura. Calibra antes los E-steps: describen la máquina, mientras que el flujo describe el filamento.',
+  },
+];
+---
+
+<ToolPage
+  locale="es"
+  tool={tool}
+  title="Calculadora de flujo 3D — Multiplicador de extrusión"
+  description="Calculadora gratis para calibrar el flujo en impresión 3D: obtén el multiplicador de extrusión desde una pared medida o desde las pruebas de OrcaSlicer."
+  h1="Calculadora de flujo y multiplicador de extrusión"
+  lede="Escribe la pared que mediste, o el número de tu mejor bloque de OrcaSlicer, y obtén el flujo corregido para tu laminador."
+  faqTitle="Preguntas frecuentes"
+  faqs={faqs}
+>
+  <MultiplierCalculator slot="tool" client:load labels={MULTIPLIER_LABELS.es} />
+
+  <h2>Cómo hacer la prueba de la pared</h2>
+  <ol>
+    <li>Calibra primero los <a href="/es/calculadora-e-steps/">E-steps</a> e imprime a la temperatura que usas siempre con ese filamento.</li>
+    <li>Lamina un cubo de 40 mm en modo vaso (también llamado espiral) con tu altura de capa habitual. Se imprime una sola pared.</li>
+    <li>Anota el ancho de línea de la pared exterior que usa el laminador. Suele ser mayor que la boquilla: 0,45 mm con boquilla de 0,4 mm es común.</li>
+    <li>Mide la pared a media altura, en el centro de cada uno de los cuatro lados, lejos de las esquinas y de la base.</li>
+    <li>Escribe arriba las cuatro lecturas, guarda el valor nuevo e imprime otra vez el cubo para confirmar.</li>
+  </ol>
+
+  <h2>Las fórmulas</h2>
+  <pre class="formula">prueba de la pared:   flujo nuevo = flujo actual × ancho de línea ÷ pared promedio
+pasadas OrcaSlicer:   flujo nuevo = flujo actual × (100 + modificador) ÷ 100
+OrcaSlicer YOLO:      flujo nuevo = flujo actual + modificador</pre>
+  <p>
+    La fórmula de la pared es la de la{' '}
+    <a href="https://help.prusa3d.com/article/extrusion-multiplier-calibration_2257" rel="noopener">base de conocimiento de Prusa</a>, ampliada para partir de cualquier flujo. Las otras dos salen de la{' '}
+    <a href="https://github.com/OrcaSlicer/OrcaSlicer/wiki/flow_ratio_calib" rel="noopener">wiki de OrcaSlicer</a>. Ambas están en inglés.
+  </p>
+
+  <h2>Ejemplos resueltos</h2>
+  <table>
+    <tbody>
+      <tr><td>Promedio de 0,47, 0,48, 0,47 y 0,48</td><td>1,90 ÷ 4</td><td class="n">0,475 mm</td></tr>
+      <tr><td>Pared desde 1,00, línea de 0,45 mm</td><td>1,00 × 0,45 ÷ 0,475</td><td class="n">0,947</td></tr>
+      <tr><td>Pasada 1 desde 0,98, mejor bloque +5</td><td>0,98 × 105 ÷ 100</td><td class="n">1,029</td></tr>
+      <tr><td>Pasada 2 desde 1,029, mejor bloque −6</td><td>1,029 × 94 ÷ 100</td><td class="n">0,967</td></tr>
+      <tr><td>YOLO desde 0,98, mejor bloque +0,01</td><td>0,98 + 0,01</td><td class="n">0,99</td></tr>
+    </tbody>
+  </table>
+  <p>En la pasada 2 se parte del resultado de la pasada 1, no del valor que tenías al principio.</p>
+
+  <h2>¿Medir la pared o mirar la superficie?</h2>
+  <p>
+    La prueba de la pared da un número rápido, pero depende de tu calibre. En una pared de 0,45 mm,
+    un error de 0,01 mm ya es un 2 %, y Prusa avisa que los calibres digitales baratos pueden no ser
+    lo bastante precisos. La{' '}
+    <a href="https://ellis3dp.com/Print-Tuning-Guide/articles/extrusion_multiplier.html" rel="noopener">guía de Ellis</a>{' '}
+    (en inglés) desaconseja medir paredes y prefiere comparar la cara superior de bloques pequeños.
+  </p>
+  <p>
+    Una combinación sensata: usa la pared para acercarte y después compara la cara superior de unos
+    bloques con un 1 % de diferencia. Quédate con el más liso, sin huecos entre líneas y sin crestas.
+  </p>
+
+  <h2>Errores comunes</h2>
+  <ul>
+    <li><strong>Usar el tamaño de la boquilla como objetivo.</strong> El objetivo es el ancho de línea del laminador. Poner 0,4 en lugar de 0,45 da un valor un 11 % más bajo.</li>
+    <li><strong>Mezclar las dos fórmulas de OrcaSlicer.</strong> Las pasadas multiplican, YOLO suma.</li>
+    <li><strong>Corregir dos veces.</strong> Algunas impresoras tienen un ajuste de flujo en su pantalla (M221 en Marlin). Multiplica al del laminador, así que déjalo en 100 % durante la prueba.</li>
+    <li><strong>Medir las primeras capas.</strong> Están aplastadas contra la cama y siempre dan más.</li>
+    <li><strong>Tapar una falla.</strong> Si un lado del cubo es claramente más grueso que los otros, el problema es mecánico y ningún flujo lo corrige.</li>
+  </ul>
+</ToolPage>

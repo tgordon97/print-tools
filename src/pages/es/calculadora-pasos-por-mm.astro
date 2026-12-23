@@ -1,0 +1,104 @@
+---
+import ToolPage from '../../components/ToolPage.astro';
+import StepsCalculator from '../../components/StepsCalculator';
+import { STEPS_LABELS } from '../../i18n/steps';
+import { TOOLS } from '../../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'steps')!;
+const faqs = [
+  {
+    q: '¿Cómo se calculan los pasos por mm de una correa?',
+    a: 'Se multiplican los pasos del motor por vuelta por los micropasos y se divide por el paso de la correa por los dientes de la polea. Con motor de 1,8°, 16 micropasos, correa de 2 mm y 20 dientes: 200 × 16 ÷ (2 × 20) = 80 pasos/mm.',
+  },
+  {
+    q: '¿Cómo se calculan los pasos por mm de un husillo?',
+    a: 'Se dividen los micropasos por vuelta por el avance, que es el paso de la rosca por la cantidad de filetes separados. El husillo T8 común tiene paso de 2 mm y 4 filetes, así que avanza 8 mm: 200 × 16 ÷ 8 = 400 pasos/mm.',
+  },
+  {
+    q: '¿Qué rotation_distance necesita Klipper?',
+    a: 'La distancia que recorre el eje en una vuelta completa: paso de la correa por dientes de la polea, o el avance del husillo. Es 40 con correa de 2 mm y polea de 20 dientes, y 8 con el husillo T8 común. Los micropasos no lo cambian.',
+  },
+  {
+    q: 'Mi cubo de 20 mm mide 19,9 mm. ¿Cambio los pasos por mm?',
+    a: 'No. Una diferencia chica en una pieza chica viene del flujo, de la contracción o de las esquinas, no de la correa. La documentación de Klipper dice que no se ajusten X, Y ni Z a partir de una impresión medida. Calcula el valor desde las piezas y corrige el tamaño en el laminador.',
+  },
+  {
+    q: '¿Más micropasos dan más precisión?',
+    a: 'Dan un movimiento más suave y silencioso, pero el movimiento mínimo calculado no es la precisión real: la carga, la fricción y el estiramiento de la correa pesan más que un micropaso. Además le exigen más pasos por segundo a la placa.',
+  },
+  {
+    q: '¿Sirve para el extrusor?',
+    a: 'Solo como punto de partida aproximado, porque el engranaje muerde el filamento y no se conoce su diámetro efectivo. Es mejor medirlo con una prueba de extrusión en la calculadora de E-steps.',
+  },
+];
+---
+
+<ToolPage
+  locale="es"
+  tool={tool}
+  title="Calculadora de pasos por mm — Correas, husillos y Klipper"
+  description="Calculadora gratis de pasos por mm para correas y husillos: obtén el valor para Marlin y el rotation_distance para Klipper, con las líneas listas para pegar."
+  h1="Calculadora de pasos por mm para correas y husillos"
+  lede="Elige tu correa y polea o tu husillo, y obtén los pasos por mm para Marlin y el rotation_distance para Klipper, listos para pegar."
+  faqTitle="Preguntas frecuentes"
+  faqs={faqs}
+>
+  <StepsCalculator slot="tool" client:load labels={STEPS_LABELS.es} />
+
+  <h2>Qué necesitas saber de tu impresora</h2>
+  <ul>
+    <li><strong>Paso de la correa:</strong> la distancia entre dos dientes. Casi todas las impresoras usan correa GT2, de 2 mm.</li>
+    <li><strong>Dientes de la polea:</strong> cuenta los de la polea del motor. Los valores comunes son 16 y 20.</li>
+    <li><strong>Filetes del husillo:</strong> mira la punta y cuenta cuántas roscas separadas empiezan ahí.</li>
+    <li><strong>Ángulo del motor:</strong> está en la etiqueta. 1,8° son 200 pasos por vuelta y 0,9° son 400.</li>
+    <li><strong>Micropasos:</strong> se definen en el firmware o con puentes en la placa. Lo habitual es 16.</li>
+  </ul>
+
+  <h2>Las fórmulas</h2>
+  <pre class="formula">avance por vuelta (correa)  = paso de la correa × dientes de la polea
+avance por vuelta (husillo) = paso de la rosca × filetes separados
+pasos por mm                = pasos del motor × micropasos × reducción ÷ avance por vuelta
+rotation_distance           = avance por vuelta   (Klipper)</pre>
+  <p>
+    Son las relaciones de la{' '}
+    <a href="https://www.klipper3d.org/Rotation_Distance.html" rel="noopener">documentación de Klipper sobre rotation distance</a> (en inglés).
+  </p>
+
+  <h2>Combinaciones comunes</h2>
+  <p>Con motor de 1,8° y 16 micropasos, sin reducción:</p>
+  <table>
+    <thead><tr><th>Piezas</th><th>Avance por vuelta</th><th class="n">Pasos por mm</th></tr></thead>
+    <tbody>
+      <tr><td>Correa de 2 mm, 16 dientes</td><td>32 mm</td><td class="n">100</td></tr>
+      <tr><td>Correa de 2 mm, 20 dientes</td><td>40 mm</td><td class="n">80</td></tr>
+      <tr><td>Husillo T8, 4 filetes (avance 8)</td><td>8 mm</td><td class="n">400</td></tr>
+      <tr><td>Husillo T8, 1 filete (avance 2)</td><td>2 mm</td><td class="n">1600</td></tr>
+      <tr><td>Varilla roscada M8</td><td>1,25 mm</td><td class="n">2560</td></tr>
+    </tbody>
+  </table>
+  <p>Un motor de 0,9° duplica todos los valores de la última columna, y 32 micropasos también.</p>
+
+  <h2>Altura de capa y pasos completos</h2>
+  <p>
+    Un motor sostiene mejor su posición en un paso completo. Con el husillo T8 común, un paso
+    completo sube el eje 8 ÷ 200 = 0,04 mm, así que las capas de 0,12, 0,16, 0,20 o 0,24 mm siempre
+    caen en uno. La calculadora las lista para tu husillo. Es un refinamiento menor: si tu impresora
+    ya hace capas parejas con otra altura, no hay nada que corregir.
+  </p>
+
+  <h2>Cómo comprobar el resultado</h2>
+  <ol>
+    <li>Guarda el valor y lleva la impresora al origen.</li>
+    <li>Pide un movimiento largo, por ejemplo de 100 mm, y mídelo con una regla contra el marco.</li>
+    <li>Si se mueve la mitad o el doble, están mal los micropasos o el ángulo del motor. Si se mueve un 25 % de más o de menos, revisa los dientes de la polea: es fácil confundir 16 con 20.</li>
+  </ol>
+
+  <h2>Errores comunes</h2>
+  <ul>
+    <li><strong>Confundir paso con avance.</strong> Un husillo T8 con paso de 2 mm suele avanzar 8 mm por vuelta, porque tiene cuatro filetes. Si pones uno solo, Z se mueve cuatro veces lo que debe.</li>
+    <li><strong>Retocar el valor con un cubo de prueba.</strong> Arregla ese cubo y arruina todas las piezas más largas.</li>
+    <li><strong>Olvidar <code>M500</code> en Marlin.</strong> Sin eso el cambio se pierde al apagar la impresora.</li>
+    <li><strong>Cambiar los micropasos después.</strong> En Marlin hay que cambiar también los pasos por mm. En Klipper no.</li>
+  </ul>
+  <p>Para el extrusor usa la <a href="/es/calculadora-e-steps/">calculadora de E-steps</a>, que parte de una prueba de extrusión real.</p>
+</ToolPage>

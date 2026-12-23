@@ -73,3 +73,4 @@
 
 - Printables, prueba de tolerancia: publicada. https://www.printables.com/model/1973442-tolerance-test-8-mm-pin-010-to-035-mm-clearance
 - Printables, caja con tapa: publicada. https://www.printables.com/model/1973449-box-with-fitted-lid-80-x-50-x-30-mm-inside
+- Rama `new-tools`, sin publicar: dos herramientas nuevas en inglés y español, con versión embebible: calculadora de flujo y multiplicador de extrusión (`/flow-rate-calculator/`, `/es/calculadora-de-flujo/`) y pasos por mm para correas y husillos (`/steps-per-mm-calculator/`, `/es/calculadora-pasos-por-mm/`). Fórmulas contrastadas con Klipper, Marlin, OrcaSlicer y Prusa. Con ellas son 8 herramientas. Sin medir: Lighthouse de las páginas nuevas.

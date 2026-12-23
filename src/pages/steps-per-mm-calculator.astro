@@ -1,0 +1,104 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import StepsCalculator from '../components/StepsCalculator';
+import { STEPS_LABELS } from '../i18n/steps';
+import { TOOLS } from '../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'steps')!;
+const faqs = [
+  {
+    q: 'How do I calculate steps per mm for a belt?',
+    a: 'Multiply the motor steps per turn by the microsteps and divide by the belt pitch times the pulley teeth. With a 1.8° motor, 16 microsteps, a 2 mm belt and 20 teeth: 200 × 16 ÷ (2 × 20) = 80 steps/mm.',
+  },
+  {
+    q: 'How do I calculate steps per mm for a lead screw?',
+    a: 'Divide the microsteps per turn by the lead, which is the thread pitch times the number of separate threads. The common T8 screw has a 2 mm pitch and 4 threads, so the lead is 8 mm: 200 × 16 ÷ 8 = 400 steps/mm.',
+  },
+  {
+    q: 'What rotation_distance does Klipper need?',
+    a: 'The distance the axis travels in one full turn: belt pitch times pulley teeth, or the lead of the screw. It is 40 for a 2 mm belt with a 20-tooth pulley and 8 for the common T8 screw. Microsteps do not change it.',
+  },
+  {
+    q: 'My 20 mm cube measures 19.9 mm. Should I change the steps per mm?',
+    a: 'No. A small difference on a small part comes from flow, shrinkage or the corners, not from the belt. The Klipper documentation says not to adjust X, Y or Z from a measured print. Calculate the value from the parts and correct the size in the slicer.',
+  },
+  {
+    q: 'Do more microsteps make the printer more accurate?',
+    a: 'They make motion smoother and quieter, but the smallest calculated move is not the real accuracy: load, friction and belt stretch are larger than one microstep. They also ask for more steps per second from the board.',
+  },
+  {
+    q: 'Can I use this for the extruder?',
+    a: 'Only as a rough start, because the drive gear bites into the filament and its effective diameter is not known. Measure it with an extrusion test in the E-steps calculator instead.',
+  },
+];
+---
+
+<ToolPage
+  locale="en"
+  tool={tool}
+  title="Steps per mm Calculator — Belts, Lead Screws & Klipper"
+  description="Free steps per mm calculator for belts and lead screws: get steps/mm for Marlin and rotation_distance for Klipper, with the lines ready to paste."
+  h1="Steps per mm Calculator for Belts and Lead Screws"
+  lede="Pick your belt and pulley or your lead screw, and get the steps per mm for Marlin and the rotation_distance for Klipper, ready to paste."
+  faqTitle="Frequently asked questions"
+  faqs={faqs}
+>
+  <StepsCalculator slot="tool" client:load labels={STEPS_LABELS.en} />
+
+  <h2>What you need to know about your printer</h2>
+  <ul>
+    <li><strong>Belt pitch:</strong> the distance between two teeth. Most printers use GT2 belts, with 2 mm.</li>
+    <li><strong>Pulley teeth:</strong> count the ones on the motor pulley. 16 and 20 are common.</li>
+    <li><strong>Lead screw threads:</strong> look at the tip and count how many separate threads start there.</li>
+    <li><strong>Motor angle:</strong> printed on the label. 1.8° means 200 steps per turn, 0.9° means 400.</li>
+    <li><strong>Microsteps:</strong> set in the firmware or with jumpers on the board. 16 is the usual value.</li>
+  </ul>
+
+  <h2>The formulas</h2>
+  <pre class="formula">travel per turn (belt)   = belt pitch × pulley teeth
+travel per turn (screw)  = thread pitch × separate threads
+steps per mm             = motor steps × microsteps × gear reduction ÷ travel per turn
+rotation_distance        = travel per turn   (Klipper)</pre>
+  <p>
+    These are the relations in the{' '}
+    <a href="https://www.klipper3d.org/Rotation_Distance.html" rel="noopener">Klipper documentation on rotation distance</a>.
+  </p>
+
+  <h2>Common combinations</h2>
+  <p>With a 1.8° motor and 16 microsteps, without gear reduction:</p>
+  <table>
+    <thead><tr><th>Parts</th><th>Travel per turn</th><th class="n">Steps per mm</th></tr></thead>
+    <tbody>
+      <tr><td>2 mm belt, 16 teeth</td><td>32 mm</td><td class="n">100</td></tr>
+      <tr><td>2 mm belt, 20 teeth</td><td>40 mm</td><td class="n">80</td></tr>
+      <tr><td>T8 screw, 4 threads (lead 8)</td><td>8 mm</td><td class="n">400</td></tr>
+      <tr><td>T8 screw, 1 thread (lead 2)</td><td>2 mm</td><td class="n">1600</td></tr>
+      <tr><td>M8 threaded rod</td><td>1.25 mm</td><td class="n">2560</td></tr>
+    </tbody>
+  </table>
+  <p>A 0.9° motor doubles every value in the last column, and so do 32 microsteps.</p>
+
+  <h2>Layer heights and full steps</h2>
+  <p>
+    A motor holds its position best on a full step. With the common T8 screw one full step raises
+    the axis 8 ÷ 200 = 0.04 mm, so layers of 0.12, 0.16, 0.20 or 0.24 mm always land on one. The
+    calculator lists them for your screw. It is a small refinement: if your printer already prints
+    even layers at another height, there is nothing to fix.
+  </p>
+
+  <h2>How to check the result</h2>
+  <ol>
+    <li>Save the value and home the printer.</li>
+    <li>Ask for a long move, for example 100 mm, and measure it with a ruler against the frame.</li>
+    <li>If it moves half or double, the microsteps or the motor angle are wrong. If it moves 25% more or less, check the pulley teeth: 16 and 20 are easy to confuse.</li>
+  </ol>
+
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><strong>Confusing pitch and lead.</strong> A T8 screw with a 2 mm pitch usually advances 8 mm per turn, because it has four threads. Enter one thread and Z moves four times as far as it should.</li>
+    <li><strong>Trimming the value with a test cube.</strong> It fixes that cube and spoils every longer part.</li>
+    <li><strong>Forgetting <code>M500</code> in Marlin.</strong> Without it the change is lost when the printer is switched off.</li>
+    <li><strong>Changing the microsteps later.</strong> In Marlin the steps per mm have to change with them. In Klipper they do not.</li>
+  </ul>
+  <p>For the extruder, use the <a href="/e-steps-calculator/">E-steps calculator</a>, which starts from a real extrusion test.</p>
+</ToolPage>

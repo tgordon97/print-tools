@@ -1,0 +1,12 @@
+---
+import EmbedPage from '../../components/EmbedPage.astro';
+import MultiplierCalculator from '../../components/MultiplierCalculator';
+import { MULTIPLIER_LABELS } from '../../i18n/multiplier';
+import { TOOLS } from '../../i18n';
+
+const tool = TOOLS.find((t) => t.id === 'multiplier')!;
+---
+
+<EmbedPage locale="en" tool={tool}>
+  <MultiplierCalculator client:load labels={MULTIPLIER_LABELS.en} embed />
+</EmbedPage>

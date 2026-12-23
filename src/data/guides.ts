@@ -33,7 +33,7 @@ export const GUIDES: GuideMeta[] = [
   {
     id: 'calibration',
     paths: { en: '/guides/3d-printer-calibration/', es: '/es/guias/calibrar-impresora-3d/' },
-    tools: ['esteps', 'flow', 'tolerance'],
+    tools: ['esteps', 'flow', 'multiplier', 'tolerance'],
     related: ['troubleshooting', 'materials', 'tolerances'],
   },
   {
@@ -51,7 +51,7 @@ export const GUIDES: GuideMeta[] = [
   {
     id: 'troubleshooting',
     paths: { en: '/guides/3d-printing-problems/', es: '/es/guias/problemas-impresion-3d/' },
-    tools: ['flow', 'esteps'],
+    tools: ['flow', 'esteps', 'multiplier'],
     related: ['calibration', 'materials', 'supports'],
   },
   {

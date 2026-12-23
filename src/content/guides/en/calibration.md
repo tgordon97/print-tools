@@ -5,7 +5,7 @@ h1: "How to calibrate temperature, flow and retraction, step by step"
 lede: "Calibration goes quickly when it is done in order and one thing at a time. This guide covers the sequence, the arithmetic behind each step and how to read the test prints."
 blurb: "The right order, the formulas and how to read each test print, from E-steps to retraction."
 published: "2026-12-22"
-updated: "2026-12-22"
+updated: "2026-12-23"
 faqs:
   - q: "In what order should I calibrate a 3D printer?"
     a: "First the machine: a level bed, tight belts and correct E-steps or rotation distance. Then each filament: temperature, maximum flow, pressure advance if your firmware has it, flow ratio and retraction. Each test relies on the ones before it."
@@ -95,7 +95,7 @@ Now that the extruder and the temperature are right, check that the walls come o
 new flow ratio = current flow ratio × expected width ÷ measured width
 ```
 
-**Example:** readings of 0.47, 0.48, 0.47 and 0.48 mm average 0.475 mm. Starting from 1.00, the new ratio is 1.00 × 0.45 ÷ 0.475 = **0.947**. Print it again. If the wall now measures 0.452 mm, a second pass gives 0.947 × 0.45 ÷ 0.452 = 0.943, and you can stop: the remaining difference is smaller than a caliper can show.
+**Example:** readings of 0.47, 0.48, 0.47 and 0.48 mm average 0.475 mm. Starting from 1.00, the new ratio is 1.00 × 0.45 ÷ 0.475 = **0.947**. Print it again. If the wall now measures 0.452 mm, a second pass gives 0.947 × 0.45 ÷ 0.452 = 0.943, and you can stop: the remaining difference is smaller than a caliper can show. The [flow rate calculator](/flow-rate-calculator/) averages the readings for you and also covers the OrcaSlicer tests.
 
 If you do not trust your caliper on thin walls, use the visual method. Print small flat patches with flow changing by 1% between them and choose the one whose top surface is smooth, without gaps between lines and without ridges.
 

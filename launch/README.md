@@ -21,7 +21,7 @@ Tomás decidió el 2026-12-22 no imprimir los modelos. Se usan los renders de `i
 | 5 | r/functionalprint | `reddit.md`, texto 3 | No, render si las reglas lo permiten |
 | 6 | Hacker News, martes a jueves a la mañana de EE. UU. | `show-hn.md` | No |
 | 7 | Sitios y listas, de a uno | `outreach.md` | No |
-| Más adelante | Product Hunt, con 8 a 10 herramientas (hoy hay 6) | `product-hunt.md` | No |
+| Más adelante | Product Hunt, con 8 a 10 herramientas (hay 6 publicadas y 2 más en la rama `new-tools`) | `product-hunt.md` | No |
 
 ## Reglas
 
