@@ -56,9 +56,9 @@ export const SITE = {
    * The paid files are never in this repository: Polar delivers them.
    */
   models: {
-    enabled: false,
+    enabled: true,
     /** Checkout link of the one-off pack in Polar. Empty = its button is not shown. */
-    packCheckoutUrl: '',
+    packCheckoutUrl: 'https://buy.polar.sh/polar_cl_TqjFXojUd1zczX73nwzkQyRefOTu9jKHs3pKq0IiiaL',
     /** Shown on the page. It has to match the price set in Polar. */
     packPrice: 12,
   },

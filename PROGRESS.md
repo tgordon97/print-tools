@@ -76,13 +76,14 @@
 - Publicadas el 2026-12-23 con el OK de Tomás: dos herramientas nuevas en inglés y español, con versión embebible: calculadora de flujo y multiplicador de extrusión (`/flow-rate-calculator/`, `/es/calculadora-de-flujo/`) y pasos por mm para correas y husillos (`/steps-per-mm-calculator/`, `/es/calculadora-pasos-por-mm/`). Fórmulas contrastadas con Klipper, Marlin, OrcaSlicer y Prusa. Con ellas son 8 herramientas. Sin medir: Lighthouse de las páginas nuevas.
 - Product Hunt: textos, logo y 8 capturas listos en `launch/product-hunt.md`, con los límites actuales. Programado para el 2026-12-29 a las 5:01 de Argentina, con su OK.
 
-## 2026-12-23 (sección Models, apagada)
+## 2026-12-23 (sección Models)
 
-- Sección "Models" en inglés y español, en la rama `models` y **sin publicar**: grilla (`/models/`, `/es/modelos/`), una página por modelo, licencia, sección en la página de Pro y enlace a la calculadora de costos con gramos y tiempo cargados. Se ve con `npm run build:models && npm run preview:models` en http://localhost:4323.
-- Interruptor: `SITE.models.enabled` en `src/config/site.ts`, en `false`. Apagado, el build no genera las páginas y borra `dist/models/` (imágenes y archivo gratis). Se prende cuando Tomás confirme la impresión física.
-- `SITE.models.packCheckoutUrl` vacío: el botón del pack no se muestra hasta crear el producto en Polar.
+- Sección "Models" en inglés y español, publicada: grilla (`/models/`, `/es/modelos/`), una página por modelo, licencia, sección en la página de Pro y enlace a la calculadora de costos con gramos y tiempo cargados. Se ve con `npm run build:models && npm run preview:models` en http://localhost:4323.
+- Interruptor: `SITE.models.enabled` en `src/config/site.ts`, en `true`. Apagado, el build no genera las páginas y borra `dist/models/` (imágenes y archivo gratis). Se prendió sin prueba de impresión: decisión de Tomás, alcanza con el modelado 3D y los renders.
+- Polar: producto "Market Set 01", USD 12, pago único, con los seis 3MF en el beneficio "Market Set 01 (3MF + commercial license)". El mismo beneficio está sumado a ExtrudeKit Pro, que conserva su clave. Enlace de pago en `SITE.models.packCheckoutUrl`. Cada set nuevo lleva su propio beneficio: lo que se agrega a uno existente llega a todos sus compradores.
 - Regla crítica: ningún archivo de los modelos pagos en el repo. La controla `src/lib/modelFiles.ts` en tres lugares: los tests (archivos de git, `public/` y los builds), el propio build, que falla si encuentra uno, y la huella del archivo gratis. Comprobado poniendo un archivo falso.
 - Modelo nuevo: una entrada en `src/data/models.ts`, su render PNG de 1200 × 1500 y `npm run models:images -- "<carpeta de renders>"`.
 - Pesos, tiempos, medidas y alturas de cambio contrastados con los 3MF y el laminado de Bambu Studio 2.9.1.
 - Lighthouse móvil, mediana de tres mediciones con otros programas abiertos: 99 en la grilla y 97 en una página de modelo; accesibilidad, buenas prácticas y SEO, 100. Repetir con la máquina libre antes de publicar.
-- Falta: impresión física de los modelos, fotos reales (al tenerlas, quitar la etiqueta "Render"), producto del pack en Polar y archivos sumados a Pro.
+- Control de los archivos en lugar de imprimir: siete piezas de muestra con la malla cerrada y 0,45 mm libres en cada unión del koi (0,77 mm en la primera capa). La etiqueta "Render" queda y no se escribe "tested" ni "probado".
+- Falta: una compra real con tarjeta, del pack o de Pro.
