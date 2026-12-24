@@ -100,4 +100,5 @@
 - Cargar uno: `npm run models:add -- "<carpeta del modelo>"`. Exige `LISTO.txt`, compara peso y tiempo con el laminado, copia los datos de `model.json` y genera las imágenes. El 3MF no entra al repo.
 - El 3MF se suma en Polar al beneficio "All models (3MF + commercial license)", que comparten los dos planes: alcanza con subirlo una vez. Después, sumar el nombre a la descripción de ExtrudeKit Models.
 - 2026-12-23: Tulip Trio.
-- Agendados: Snail Cable Keeper el 2026-12-30, Moon Ring Tray el 2027-01-06 y Little Windows el 2027-01-13.
+- Programar uno para una fecha: `npm run models:schedule -- "<carpeta del modelo>" AAAA-MM-DD`, commit y push. Queda cifrado en `scheduled/<fecha>.enc` (el repo es público) y `.github/workflows/release.yml` lo publica ese día a las 11:07 de Argentina, después de los tests, sin que la PC esté prendida. El 3MF se sube antes a Polar y se deja apagado; el mismo proceso lo enciende y actualiza la descripción del plan. Sin argumentos, el comando muestra lo que está en espera.
+- Los secretos `SCHEDULE_KEY` y `POLAR_TOKEN` viven en GitHub, nunca en el repo. No escribir acá los nombres ni las fechas de los modelos en espera.

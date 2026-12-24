@@ -1,9 +1,10 @@
 // Adds a finished model to the site: npm run models:add -- "<folder of the model>"
-// The folder has LISTO.txt, model.json, <id>.png and Laminado/ (what Bambu Studio returned). Only the text data
-// and the web images come in: the 3MF stays out of this public repository and is delivered by Polar.
+// The folder has LISTO.txt, model.json, <id>.png and Laminado/ (what Bambu Studio returned), and may have <id>.mp4.
+// Only the text data and the web images come in: the 3MF stays out of this public repository and is delivered by Polar.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { addToList } from './lib/schedule.mjs';
 
 const folder = process.argv[2];
 if (!folder) throw new Error('Say where the model is: npm run models:add -- "<folder>"');
@@ -25,18 +26,15 @@ const height = Number(gcode.match(/^; max_z_height: ([\d.]+)/m)[1]);
 if (height > model.sizeMm[2] + 0.2) model.heightMm = height;
 
 const list = 'src/data/models.ts';
-const source = readFileSync(list, 'utf8');
-const name = model.id.replace(/-(.)/g, (_, c) => c.toUpperCase());
-const eol = source.includes('\r\n') ? '\r\n' : '\n';
-if (source.includes(`./models/${model.id}.json`)) throw new Error(`${model.id} is already in ${list}`);
+const source = addToList(readFileSync(list, 'utf8'), model.id);
 mkdirSync('src/data/models', { recursive: true });
 writeFileSync(`src/data/models/${model.id}.json`, `${JSON.stringify(model, null, 2)}\n`);
-writeFileSync(
-  list,
-  source
-    .replace("import type { Locale", `import ${name} from './models/${model.id}.json' with { type: 'json' };${eol}import type { Locale`)
-    .replace('const WEEKLY = [', `const WEEKLY = [${name}, `)
-    .replace(', ] as', '] as'),
-);
+writeFileSync(list, source);
 execFileSync(process.execPath, ['scripts/models.mjs', folder], { stdio: 'inherit' });
+for (const ext of ['mp4', 'webp']) {
+  const video = join(folder, `${model.id}.${ext}`);
+  if (!existsSync(video)) continue;
+  mkdirSync('public/models/video', { recursive: true });
+  copyFileSync(video, `public/models/video/${model.id}.${ext}`);
+}
 console.log(`${model.name} added`);

@@ -1,0 +1,58 @@
+name: Release scheduled models
+
+# Every day at 11:07 in Argentina: publishes the models in scheduled/ whose date has come. On other days it does nothing.
+# If a test or Polar fails, nothing is published and GitHub sends an email.
+on:
+  schedule:
+    - cron: '7 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Unpack what is due today
+        id: site
+        run: node scripts/release-models.mjs site
+        env:
+          SCHEDULE_KEY: ${{ secrets.SCHEDULE_KEY }}
+          POLAR_TOKEN: ${{ secrets.POLAR_TOKEN }}
+      - name: Check it
+        if: steps.site.outputs.names
+        run: |
+          npm ci
+          npm run check
+          npm run build && npm run build:pro && npm run build:models
+          npm test
+          npx playwright install --with-deps chromium
+          npx playwright test models.spec.ts
+      - name: Turn on the files in Polar
+        if: steps.site.outputs.names
+        run: node scripts/release-models.mjs polar
+        env:
+          POLAR_TOKEN: ${{ secrets.POLAR_TOKEN }}
+      - name: Publish
+        if: steps.site.outputs.names
+        env:
+          NAMES: ${{ steps.site.outputs.names }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data public/models scheduled
+          git commit -m "Add $NAMES"
+          git pull --rebase
+          git push

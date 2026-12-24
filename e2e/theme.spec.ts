@@ -37,7 +37,9 @@ for (const [path, name, next] of [
 
 test('the header fits on every width', async ({ page }) => {
   await page.goto('/es/');
-  for (const width of [320, 360, 480, 560, 600, 768]) {
+  // The system font changes with the device: Verdana is wider than the ones of Linux and Android.
+  await page.addStyleTag({ content: '.site-header * { font-family: Verdana, "DejaVu Sans", sans-serif !important; }' });
+  for (const width of [320, 360, 390, 480, 560, 600, 680, 768]) {
     await page.setViewportSize({ width, height: 700 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), String(width)).toBeLessThanOrEqual(0);
     await expect(page.getByRole('switch')).toBeInViewport({ ratio: 1 });

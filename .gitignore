@@ -10,3 +10,4 @@ playwright-report/
 *.log
 screenshots/
 .wrangler/
+.release.json

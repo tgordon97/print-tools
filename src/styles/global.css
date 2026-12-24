@@ -72,7 +72,7 @@ a { color: var(--accent); text-underline-offset: 2px; }
 [data-theme='dark'] .theme-knob .sun { display: none; }
 @media (prefers-reduced-motion: reduce) { .theme-knob { transition: none; } }
 .site-nav a { padding: 0.75rem 0.15rem; }
-@media (max-width: 36rem) {
+@media (max-width: 42rem) {
   .site-header .wrap { flex-wrap: wrap; gap: 0 1rem; padding-block: 0.35rem 0; }
   .site-nav { order: 1; flex-basis: 100%; margin-left: 0; }
   .site-nav { gap: 0.9rem; font-size: 0.93rem; }
