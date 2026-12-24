@@ -2,6 +2,10 @@
 .render { position: relative; display: block; }
 .render img { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--line); }
 .render-tag, .card .render-tag { position: absolute; left: 0.6rem; bottom: 0.6rem; background: rgb(0 0 0 / 0.72); color: #fff; font-size: 0.78rem; font-weight: 600; line-height: 1; padding: 0.35rem 0.6rem; border-radius: 999px; }
+.model-video { max-width: 17rem; }
+.model-video video { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--line); }
+/* On top, away from the controls. */
+.model-video .render-tag { bottom: auto; top: 0.6rem; }
 .model-list { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); }
 .model-card { padding: 0.75rem 0.75rem 1rem; }
 .model-card .render { margin-bottom: 0.75rem; }

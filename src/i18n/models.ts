@@ -34,6 +34,10 @@ export const MODELS_UI = {
     colorRow: 'Colors',
     format: 'File',
     formatText: '3MF for Bambu Studio, with the colors already assigned',
+    video: 'Video',
+
+    videoLabel: 'short video of the render',
+
     changes: 'Color changes',
     changesIntro: 'Each color fills whole layers. With an AMS, open the file and print. Without one, give every part the same filament, add a pause at each of these layers and swap the spool by hand.',
     upTo: 'Below ends at',
@@ -84,6 +88,10 @@ export const MODELS_UI = {
     colorRow: 'Colores',
     format: 'Archivo',
     formatText: '3MF para Bambu Studio, con los colores ya asignados',
+    video: 'Video',
+
+    videoLabel: 'video corto del render',
+
     changes: 'Cambios de color',
     changesIntro: 'Cada color ocupa capas enteras. Con AMS, abres el archivo e imprimes. Sin AMS, asigna el mismo filamento a todas las partes, agrega una pausa en cada una de estas capas y cambia la bobina a mano.',
     upTo: 'El anterior termina a',

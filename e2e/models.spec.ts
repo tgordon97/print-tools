@@ -38,7 +38,16 @@ for (const locale of LOCALES) {
       if (name === 'index') await expect(page.locator('.access-list li', { has: page.locator(`a[href="${SITE.models.checkoutUrl}"]`) }).getByText(MODELS_UI[locale].renders)).toBeVisible();
       else if (name !== 'license') await expect(page.locator('.model-get').getByText(MODELS_UI[locale].renders)).toBeVisible();
       const images = await page.locator('main img').count();
-      await expect(page.locator('main .render-tag')).toHaveCount(images);
+      const videos = page.locator('main video');
+      await expect(page.locator('main .render-tag')).toHaveCount(images + (await videos.count()));
+      for (const v of await videos.all()) {
+        // Light, silent, and nothing downloaded until someone plays it.
+        expect([await v.getAttribute('preload'), await v.getAttribute('muted')]).toEqual(['none', '']);
+        const file = await page.request.get((await v.getAttribute('src'))!);
+        expect(file.status()).toBe(200);
+        expect((await file.body()).length).toBeLessThan(700_000);
+        expect((await page.request.get((await v.getAttribute('poster'))!)).status()).toBe(200);
+      }
       if (name !== 'license') {
         expect(images).toBeGreaterThan(0);
         await expect(page.getByText(locale === 'en' ? 'Designed with parametric code and AI assistance' : 'Diseñado con código paramétrico y asistencia de IA')).toBeVisible();

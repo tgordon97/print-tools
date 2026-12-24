@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import ModelCards from './ModelCards.astro';
 import ModelImage from './ModelImage.astro';
 import Base from '../layouts/Base.astro';
@@ -20,6 +21,8 @@ const paths = modelPaths(m);
 const calculator = TOOLS.find((t) => t.id === 'cost')!.paths[locale];
 const time = formatMinutes(m.minutes);
 const kind = m.kind[locale];
+// Optional: a light video (npm run models:add copies it when the folder has one). Nothing of it loads until it is played.
+const video = existsSync(`public/models/video/${m.id}.mp4`) && `/models/video/${m.id}`;
 const title = `${m.name}: ${kind} (3MF) — ${SITE.name}`;
 const description = `${m.blurb[locale]} ${m.colors.length} ${T.colors}, ${n(m.grams)} g, ${time}.`;
 const jsonLd = [
@@ -104,6 +107,17 @@ const jsonLd = [
   </div>
   <article class="prose">
     {m.about[locale].map((p) => <p>{p}</p>)}
+    {
+      video && (
+        <>
+          <h2>{T.video}</h2>
+          <div class="render model-video">
+            <video controls muted loop playsinline preload="none" width="480" height="854" poster={`${video}.webp`} src={`${video}.mp4`} aria-label={`${m.name}: ${T.videoLabel}`} />
+            <span class="render-tag">Render</span>
+          </div>
+        </>
+      )
+    }
     <h2>{T.changes}</h2>
     <p>{T.changesIntro}</p>
     {m.changeNote && <p>{m.changeNote[locale]}</p>}
