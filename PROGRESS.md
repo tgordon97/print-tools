@@ -94,3 +94,4 @@
 - Comisión de Polar: 5 % + USD 0,50 por cobro, más 1,5 % con tarjetas de fuera de EE. UU. De USD 3 quedan unos 2,30 y de USD 5 unos 4,17, antes del costo de retiro. Por eso no conviene bajar de USD 3.
 - El período de cobro de un producto de Polar no se puede cambiar: se crearon dos productos nuevos y los viejos (Pro anual y Market Set 01) se archivan. No tenían clientes.
 - Modelos nuevos: sumar su beneficio a los dos planes, ExtrudeKit Models y ExtrudeKit Pro.
+- Promesa pública desde el 2026-12-23, pedida por Tomás: al menos un modelo nuevo por semana, para los dos planes. Los modelos se hacen en otro chat y llegan a `D:\Claude\ExtrudeKit\Modelos nuevos\`; desde acá se cargan en el sitio y en Polar. Primer modelo nuevo: hasta el 2026-12-30.

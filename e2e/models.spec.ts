@@ -82,7 +82,11 @@ for (const locale of LOCALES) {
   });
 
   test(`Pro keeps its promises and adds the models (${locale})`, async ({ page }) => {
+    const weekly = locale === 'en' ? /at least one new (one|model) every week/ : /al menos un(o| modelo) nuevo por semana/;
+    await page.goto(PAGES.models[locale]);
+    await expect(page.locator('.access-list')).toContainText(weekly);
     await page.goto(PAGES.pro[locale]);
+    await expect(page.locator('main')).toContainText(weekly);
     await expect(page.locator('main').getByText(MODELS_UI[locale].renders)).toBeVisible();
     await expect(page.locator('main > article > ul').first().locator('li')).toHaveCount(4);
     await expect(page.locator(`main a[href="${PAGES.modelsLicense[locale]}"]`)).toHaveCount(1);

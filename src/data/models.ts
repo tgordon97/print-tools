@@ -15,7 +15,6 @@ export interface ModelColor {
 export interface Model {
   id: string;
   name: string;
-  /** Files are sold in sets. */
   /** What it is, for titles: "topographic coasters". */
   kind: Record<Locale, string>;
   blurb: Record<Locale, string>;
