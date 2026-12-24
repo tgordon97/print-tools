@@ -16,17 +16,18 @@ interface Scene {
 async function createScene(canvas: HTMLCanvasElement): Promise<Scene> {
   const THREE = await import('three');
   const { OrbitControls } = await import('three/examples/jsm/controls/OrbitControls.js');
-  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = () => document.documentElement.dataset.theme === 'dark';
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 10000);
   camera.up.set(0, 0, 1);
-  scene.add(new THREE.HemisphereLight(0xffffff, dark ? 0x30343a : 0x8a8f98, 2.2));
+  const sky = new THREE.HemisphereLight(0xffffff, 0x8a8f98, 2.2);
+  scene.add(sky);
   const sun = new THREE.DirectionalLight(0xffffff, 1.6);
   scene.add(sun);
   const material = new THREE.MeshStandardMaterial({
-    color: dark ? 0x7fb0ff : 0x2f7be8, flatShading: true, roughness: 0.75, metalness: 0,
+    color: 0x2f7be8, flatShading: true, roughness: 0.75, metalness: 0,
   });
   const part = new THREE.Mesh(new THREE.BufferGeometry(), material);
   scene.add(part);
@@ -59,6 +60,28 @@ async function createScene(canvas: HTMLCanvasElement): Promise<Scene> {
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
 
+  const addGrid = (extent: number, position: { x: number; y: number; z: number }) => {
+    if (grid) {
+      scene.remove(grid);
+      grid.dispose();
+    }
+    const dark = isDark();
+    grid = new THREE.GridHelper(extent, extent / 10, dark ? 0x4a4f57 : 0xb9bdc4, dark ? 0x34383d : 0xd9dbde);
+    grid.rotation.x = Math.PI / 2;
+    grid.position.set(position.x, position.y, position.z);
+    grid.userData.extent = extent;
+    scene.add(grid);
+  };
+  const applyTheme = () => {
+    sky.groundColor.set(isDark() ? 0x30343a : 0x8a8f98);
+    material.color.set(isDark() ? 0x7fb0ff : 0x2f7be8);
+    if (grid) addGrid(grid.userData.extent, grid.position.clone());
+    requestRender();
+  };
+  applyTheme();
+  const themeObserver = new MutationObserver(applyTheme);
+  themeObserver.observe(document.documentElement, { attributeFilter: ['data-theme'] });
+
   let framed = false;
   return {
     show(mesh) {
@@ -78,13 +101,7 @@ async function createScene(canvas: HTMLCanvasElement): Promise<Scene> {
       const size = box.getSize(new THREE.Vector3());
       const centre = box.getCenter(new THREE.Vector3());
       const span = Math.max(size.x, size.y, size.z, 1);
-      if (grid) scene.remove(grid);
-      const cell = 10;
-      const extent = Math.ceil((Math.max(size.x, size.y) * 1.4) / cell) * cell;
-      grid = new THREE.GridHelper(extent, extent / cell, dark ? 0x4a4f57 : 0xb9bdc4, dark ? 0x34383d : 0xd9dbde);
-      grid.rotation.x = Math.PI / 2;
-      grid.position.set(centre.x, centre.y, box.min.z);
-      scene.add(grid);
+      addGrid(Math.ceil((Math.max(size.x, size.y) * 1.4) / 10) * 10, { x: centre.x, y: centre.y, z: box.min.z });
       // Keep the user's viewing angle after the first frame; only re-aim and re-scale.
       const direction = framed
         ? camera.position.clone().sub(controls.target).normalize()
@@ -100,6 +117,7 @@ async function createScene(canvas: HTMLCanvasElement): Promise<Scene> {
     },
     dispose() {
       observer.disconnect();
+      themeObserver.disconnect();
       controls.dispose();
       part.geometry.dispose();
       material.dispose();

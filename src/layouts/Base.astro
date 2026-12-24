@@ -71,8 +71,49 @@ const adsOn = ADS_ON && !embed;
         />
       )
     }
-    <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f7f5" />
+    {
+      !embed && (
+        <>
+          {/* Before the first paint, so a visitor who chose dark never sees a white flash. */}
+          <script is:inline>
+            (() => {
+              const root = document.documentElement;
+              const apply = () => {
+                let dark = false;
+                try {
+                  dark = localStorage.getItem('theme') === 'dark';
+                } catch {}
+                set(dark);
+              };
+              const set = (dark) => {
+                if (dark) root.dataset.theme = 'dark';
+                else delete root.dataset.theme;
+                document.querySelector('meta[name="theme-color"]').content = dark ? '#121315' : '#f7f7f5';
+                document.querySelector('.theme-switch')?.setAttribute('aria-checked', String(dark));
+              };
+              apply();
+              document.addEventListener('DOMContentLoaded', () => {
+                set(root.dataset.theme === 'dark');
+                document.querySelector('.theme-switch').addEventListener('click', () => {
+                  const dark = root.dataset.theme !== 'dark';
+                  set(dark);
+                  try {
+                    localStorage.setItem('theme', dark ? 'dark' : 'light');
+                  } catch {}
+                });
+              });
+              // Coming back with the browser's arrow, or changing it in another tab.
+              addEventListener('pageshow', (e) => e.persisted && apply());
+              addEventListener('storage', (e) => e.key === 'theme' && apply());
+            })();
+          </script>
+          <noscript>
+            <style is:inline>.theme-switch { display: none; }</style>
+          </noscript>
+        </>
+      )
+    }
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     {
@@ -103,6 +144,14 @@ const adsOn = ADS_ON && !embed;
               <a href={PAGES.about[locale]}>{t.nav.about}</a>
               <a href={paths[other]} hreflang={other} lang={other} aria-label={t.langSwitchLabel}>{t.langSwitch}</a>
             </nav>
+            <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label={t.darkMode} title={t.darkMode}>
+              <span class="theme-track">
+                <span class="theme-knob">
+                  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></svg>
+                  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg>
+                </span>
+              </span>
+            </button>
           </div>
         </header>
         <main id="main" class="wrap">
