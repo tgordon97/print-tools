@@ -2,6 +2,7 @@
 import TextPage from './TextPage.astro';
 import { MODELS_ON, SITE } from '../config/site';
 import { PAGES, TOOLS, type Locale } from '../i18n';
+import { MODELS_UI } from '../i18n/models';
 
 interface Props {
   locale: Locale;
@@ -101,6 +102,7 @@ const T = {
       <>
         <h2>{T.models}</h2>
         <p>{T.modelsText}</p>
+        <p class="field-hint">{MODELS_UI[locale].renders}</p>
         <p><a href={PAGES.models[locale]}>{T.modelsSee}</a> · <a href={PAGES.modelsLicense[locale]}>{T.modelsLicense}</a></p>
       </>
     )
