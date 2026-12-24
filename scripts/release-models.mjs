@@ -1,16 +1,23 @@
-// Run by .github/workflows/release.yml, in two steps:
+// Run by .github/workflows/release.yml, in three steps:
+//   node scripts/release-models.mjs check   every day: the waiting packages open and their files are in Polar
 //   node scripts/release-models.mjs site    unpacks the models whose date has come
 //   node scripts/release-models.mjs polar   turns their files on in Polar and names them in the plan
 // Polar goes after the tests and before the push: a model is never on the site without its file.
 import { appendFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { FOLDER, addToList, due, isModelFile, open, waiting } from './lib/schedule.mjs';
-import { enableFiles, nameInPlan } from './lib/polar.mjs';
+import { checkPolar, enableFiles, nameInPlan } from './lib/polar.mjs';
 
 const STATE = '.release.json';
 const [step] = process.argv.slice(2);
 
-if (step === 'site') {
+if (step === 'check') {
+  const days = waiting();
+  if (days.length && !process.env.POLAR_TOKEN) throw new Error('POLAR_TOKEN is missing');
+  const names = days.flatMap((day) => open(readFileSync(`${FOLDER}/${day}.enc`), process.env.SCHEDULE_KEY).polarFiles);
+  if (process.env.POLAR_TOKEN) await checkPolar(names, process.argv[3] === 'write');
+  console.log(`${days.length} waiting; Polar is ready`);
+} else if (step === 'site') {
   const days = due(waiting());
   if (days.length && !process.env.POLAR_TOKEN) throw new Error(`There are models for today (${days.join(', ')}) and POLAR_TOKEN is missing`);
   const released = [];
@@ -38,5 +45,5 @@ if (step === 'site') {
   }
   rmSync(STATE);
 } else {
-  throw new Error('Say which step: site or polar');
+  throw new Error('Say which step: check, site or polar');
 }

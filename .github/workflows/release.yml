@@ -25,6 +25,12 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      # Fails days ahead if a file is missing in Polar or the token has expired. Run by hand, it also tests the permission to write.
+      - name: Check the waiting models
+        run: node scripts/release-models.mjs check ${{ github.event_name == 'workflow_dispatch' && 'write' || '' }}
+        env:
+          SCHEDULE_KEY: ${{ secrets.SCHEDULE_KEY }}
+          POLAR_TOKEN: ${{ secrets.POLAR_TOKEN }}
       - name: Unpack what is due today
         id: site
         run: node scripts/release-models.mjs site

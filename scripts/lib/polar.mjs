@@ -25,12 +25,27 @@ export function withFilesOn({ files, archived }, byName, names) {
   });
   return { files, archived: Object.fromEntries(Object.entries(archived ?? {}).filter(([id, off]) => off && !ids.includes(id))) };
 }
-export async function enableFiles(names) {
+async function readFiles() {
   const { properties } = await call(`/benefits/${BENEFIT}`);
   const query = properties.files.map((id) => `ids=${id}`).join('&');
   const { items } = await call(`/files/?${query}&limit=100`);
-  const next = withFilesOn(properties, Object.fromEntries(items.map((f) => [f.id, f.name])), names);
+  return { properties, byName: Object.fromEntries(items.map((f) => [f.id, f.name])) };
+}
+export async function enableFiles(names) {
+  const { properties, byName } = await readFiles();
+  const next = withFilesOn(properties, byName, names);
   await call(`/benefits/${BENEFIT}`, 'PATCH', { type: 'downloadables', properties: next });
+}
+
+/** Fails when a file is missing or the token does not work. With `write`, also saves the same values again, which changes nothing. */
+export async function checkPolar(names, write) {
+  const { properties, byName } = await readFiles();
+  withFilesOn(properties, byName, names);
+  const { description } = await call(`/products/${PLAN}`);
+  withName(description, 'A new model');
+  if (!write) return;
+  await call(`/benefits/${BENEFIT}`, 'PATCH', { type: 'downloadables', properties: { files: properties.files, archived: properties.archived } });
+  await call(`/products/${PLAN}`, 'PATCH', { description });
 }
 
 /** "Today: Tulip Trio (new), Contour…" becomes "Today: Next One (new), Tulip Trio, Contour…". */
