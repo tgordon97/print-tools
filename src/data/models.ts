@@ -16,7 +16,6 @@ export interface Model {
   id: string;
   name: string;
   /** Files are sold in sets. */
-  set: string;
   /** What it is, for titles: "topographic coasters". */
   kind: Record<Locale, string>;
   blurb: Record<Locale, string>;
@@ -48,14 +47,12 @@ export const PACK = {
   } satisfies Record<Locale, string>,
 };
 
-const SET = PACK.name;
 const color = (hex: string, en: string, es: string): ModelColor => ({ hex, name: { en, es } });
 
 export const MODELS: Model[] = [
   {
     id: 'contour-coasters',
     name: 'Contour Coasters',
-    set: SET,
     kind: { en: 'topographic coasters', es: 'posavasos con relieve' },
     blurb: {
       en: 'Four coasters with small islands in relief, built up like a contour map.',
@@ -91,7 +88,6 @@ export const MODELS: Model[] = [
   {
     id: 'flexi-koi',
     name: 'Flexi Koi',
-    set: SET,
     kind: { en: 'articulated koi fish', es: 'pez koi articulado' },
     blurb: {
       en: 'A jointed koi that comes off the plate in one piece, with no assembly.',
@@ -122,7 +118,6 @@ export const MODELS: Model[] = [
   {
     id: 'retro-tags',
     name: 'Retro Tags',
-    set: SET,
     kind: { en: 'bag and key tags', es: 'llaveros y etiquetas' },
     blurb: {
       en: 'Four tags with seventies shapes: sun, mushroom, rainbow and flower.',
@@ -158,7 +153,6 @@ export const MODELS: Model[] = [
   {
     id: 'peek-bookmarks',
     name: 'Peek Bookmarks',
-    set: SET,
     kind: { en: 'animal bookmarks', es: 'señaladores de animales' },
     blurb: {
       en: 'A cat, a bear and a fox that look out over the page you left off on.',
@@ -190,7 +184,6 @@ export const MODELS: Model[] = [
   {
     id: 'heart-keepsake-box',
     name: 'Heart Keepsake Box',
-    set: SET,
     kind: { en: 'heart-shaped gift box', es: 'caja de regalo corazón' },
     blurb: {
       en: 'A heart-shaped box with two lids to choose from: rings or “love you”.',

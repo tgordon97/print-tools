@@ -28,6 +28,6 @@ Tomás decidió el 2026-12-22 no imprimir los modelos. Se usan los renders de `i
 - Leer las reglas de cada comunidad el mismo día: no están verificadas acá y varias limitan la autopromoción.
 - Decir siempre que el sitio es propio. No pedir votos ni usar otras cuentas.
 - No copiar el mismo texto en dos lugares.
-- Si preguntan por el precio: todas las herramientas son gratis; Pro (USD 29 por año) es opcional, para quienes venden impresiones.
+- Si preguntan por el precio: todas las herramientas son gratis; los planes pagos son opcionales: modelos por USD 3 al mes y Pro por USD 5 al mes, para quienes venden impresiones.
 - Responder los comentarios el primer día.
 - Anotar en `outreach.md` a quién se escribió y cuándo.

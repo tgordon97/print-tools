@@ -13,7 +13,7 @@ interface Props {
 }
 const { locale, model: m } = Astro.props;
 const T = MODELS_UI[locale];
-const { packCheckoutUrl, packPrice } = SITE.models;
+const { checkoutUrl, pricePerMonth } = SITE.models;
 const abs = (path: string) => new URL(path, SITE.url).href;
 const n = (x: number) => x.toLocaleString(locale);
 const paths = modelPaths(m);
@@ -73,10 +73,10 @@ const jsonLd = [
           ) : (
             <>
               <p>
-                {T.inPack} <a href={PAGES.models[locale]}>{m.set}</a> (USD {packPrice}){PRO_ON && <> {T.inPro} (USD {SITE.pro.pricePerYear} {T.accessPro})</>}.
+                {T.inModels} <a href={PAGES.models[locale]}>{SITE.name} Models</a> (USD {pricePerMonth} {T.accessModels}){PRO_ON && <> {T.inPro} (USD {SITE.pro.pricePerMonth} {T.accessPro})</>}.
               </p>
               <div class="calc-actions">
-                {packCheckoutUrl && <a class="btn btn-primary" href={packCheckoutUrl} rel="noopener">{T.buyPack}</a>}
+                {checkoutUrl && <a class="btn btn-primary" href={checkoutUrl} rel="noopener">{T.subscribe}</a>}
                 {PRO_ON && <a class="btn" href={PAGES.pro[locale]}>{T.seePro}</a>}
               </div>
             </>

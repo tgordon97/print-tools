@@ -9,14 +9,14 @@ interface Props {
 }
 const { locale } = Astro.props;
 const calculator = TOOLS.find((t) => t.id === 'cost')!.paths[locale];
-const { checkoutUrl, portalUrl, pricePerYear } = SITE.pro;
+const { checkoutUrl, portalUrl, pricePerMonth } = SITE.pro;
 const T = {
   en: {
     title: 'ExtrudeKit Pro: quotes for people who sell 3D prints',
     description:
       'Quote 3D prints faster: your logo on the PDF, saved clients, a searchable quote history, and weight and time read straight from your slicer file.',
     lede: 'For people who quote prints every week. It adds four things to the cost calculator and saves you typing the same data again.',
-    per: 'per year',
+    per: 'per month',
     tax: 'Taxes may be added depending on your country. Cancel whenever you want.',
     buy: 'Get Pro',
     includes: 'What it adds',
@@ -42,7 +42,7 @@ const T = {
     good: 'Good to know',
     faqs: [
       ['Where are my quotes and clients stored?', 'Only in your browser. We never receive them. That also means they do not sync by themselves: download a backup and restore it on another device.'],
-      ['What happens if I cancel?', 'Pro keeps working until the end of the year you paid for. After that you can still download a backup of your quotes, and the free calculator keeps working as always.'],
+      ['What happens if I cancel?', 'Pro keeps working until the end of the month you paid for. After that you can still download a backup of your quotes, and the free calculator keeps working as always.'],
       ['Does it work without a connection?', 'Pro needs a connection to activate the key and checks it once a day. If you are offline, it keeps working for up to 14 days.'],
       ['How do I change device or cancel?', 'From your Polar account.'],
     ],
@@ -54,7 +54,7 @@ const T = {
     description:
       'Presupuesta impresiones 3D más rápido: tu logo en el PDF, clientes guardados, historial con buscador, y peso y tiempo leídos del archivo del laminador.',
     lede: 'Para quienes presupuestan impresiones todas las semanas. Suma cuatro cosas a la calculadora de costos y te ahorra escribir siempre los mismos datos.',
-    per: 'por año',
+    per: 'por mes',
     tax: 'Según tu país pueden sumarse impuestos. Puedes cancelar cuando quieras.',
     buy: 'Obtener Pro',
     includes: 'Qué suma',
@@ -80,7 +80,7 @@ const T = {
     good: 'Conviene saber',
     faqs: [
       ['¿Dónde se guardan mis presupuestos y clientes?', 'Solo en tu navegador. Nosotros nunca los recibimos. Por eso tampoco se sincronizan solos: descargas una copia y la restauras en el otro dispositivo.'],
-      ['¿Qué pasa si cancelo?', 'Pro sigue funcionando hasta el final del año que pagaste. Después puedes seguir descargando una copia de tus presupuestos, y la calculadora gratis funciona como siempre.'],
+      ['¿Qué pasa si cancelo?', 'Pro sigue funcionando hasta el final del mes que pagaste. Después puedes seguir descargando una copia de tus presupuestos, y la calculadora gratis funciona como siempre.'],
       ['¿Funciona sin conexión?', 'Pro necesita conexión para activar la clave y la comprueba una vez por día. Si estás sin internet, sigue funcionando hasta 14 días.'],
       ['¿Cómo cambio de dispositivo o cancelo?', 'Desde tu cuenta de Polar.'],
     ],
@@ -92,7 +92,7 @@ const T = {
 
 <TextPage locale={locale} paths={PAGES.pro} title={T.title} description={T.description}>
   <p>{T.lede}</p>
-  <p class="pro-price">USD {pricePerYear} <small>{T.per}</small></p>
+  <p class="pro-price">USD {pricePerMonth} <small>{T.per}</small></p>
   <p class="field-hint">{T.tax}</p>
   <p><a class="btn btn-primary" href={checkoutUrl || '#'} rel="noopener">{T.buy}</a></p>
   <h2>{T.includes}</h2>

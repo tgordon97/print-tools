@@ -46,10 +46,10 @@ export const SITE = {
     enabled: true,
     organizationId: 'b8f7896b-eb24-4c0a-bb08-c953fe063073',
     /** Checkout link from Polar (https://buy.polar.sh/...). */
-    checkoutUrl: 'https://buy.polar.sh/polar_cl_JdDhO3f2ntPKwAq7aknmwMDsmcBaiMmh1iBvW4K8eeL',
+    checkoutUrl: 'https://buy.polar.sh/polar_cl_wnDseb9ja6oODJc5nBFJV3BcSjPsKeNRpudxa2FeSFq',
     portalUrl: 'https://polar.sh/extrudekit/portal',
     /** Shown on the page. It has to match the price set in Polar. */
-    pricePerYear: 29,
+    pricePerMonth: 5,
   },
   /**
    * Printable models. Off = no trace of them on the site: no pages, menu entry, files or sitemap lines.
@@ -57,10 +57,10 @@ export const SITE = {
    */
   models: {
     enabled: true,
-    /** Checkout link of the one-off pack in Polar. Empty = its button is not shown. */
-    packCheckoutUrl: 'https://buy.polar.sh/polar_cl_TqjFXojUd1zczX73nwzkQyRefOTu9jKHs3pKq0IiiaL',
+    /** Checkout link of the monthly models plan in Polar. Empty = its button is not shown. */
+    checkoutUrl: 'https://buy.polar.sh/polar_cl_2exTFjm9AJvTGfkqxPv5NYC9USIYAya9FK42u3OLs6W',
     /** Shown on the page. It has to match the price set in Polar. */
-    packPrice: 12,
+    pricePerMonth: 3,
   },
   analytics: {
     /** Cloudflare Web Analytics beacon token. Empty = no script. */

@@ -118,6 +118,6 @@ test('while Pro is on sale, both languages offer it with the real checkout', asy
   for (const path of ['/pro/', '/es/pro/']) {
     await page.goto(path);
     await expect(page.locator(`a[href="${SITE.pro.checkoutUrl}"]`).first()).toBeVisible();
-    await expect(page.locator('main')).toContainText(String(SITE.pro.pricePerYear));
+    await expect(page.locator('main')).toContainText(`USD ${SITE.pro.pricePerMonth} ${path === '/pro/' ? 'per month' : 'por mes'}`);
   }
 });

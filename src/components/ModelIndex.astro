@@ -11,7 +11,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const T = MODELS_UI[locale];
-const { packCheckoutUrl, packPrice } = SITE.models;
+const { checkoutUrl, pricePerMonth } = SITE.models;
 const freeModel = MODELS.find((m) => m.freeFile)!;
 const abs = (path: string) => new URL(path, SITE.url).href;
 const jsonLd = [
@@ -28,16 +28,16 @@ const jsonLd = [
     },
   },
   // Offered to search engines only once it can really be bought.
-  ...(packCheckoutUrl
+  ...(checkoutUrl
     ? [
         {
           '@context': 'https://schema.org',
           '@type': 'Product',
-          name: `${SITE.name} ${PACK.name}`,
-          description: T.accessPackText,
+          name: `${SITE.name} Models`,
+          description: T.accessModelsText,
           image: abs(`/models/img/${PACK.id}-1200.webp`),
           brand: { '@type': 'Brand', name: SITE.name },
-          offers: { '@type': 'Offer', price: String(packPrice), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: abs(PAGES.models[locale]) },
+          offers: { '@type': 'Offer', price: String(pricePerMonth), priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: String(pricePerMonth), priceCurrency: 'USD', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } }, availability: 'https://schema.org/InStock', url: abs(PAGES.models[locale]) },
         },
       ]
     : []),
@@ -64,17 +64,17 @@ const jsonLd = [
       <a class="btn" href={`/models/${freeModel.freeFile}`} download>{T.download}</a>
     </li>
     <li>
-      <h3>{PACK.name}</h3>
-      <p class="access-price">USD {packPrice} <small>{T.accessPack}</small></p>
-      <p>{T.accessPackText}</p>
+      <h3>{SITE.name} Models</h3>
+      <p class="access-price">USD {pricePerMonth} <small>{T.accessModels}</small></p>
+      <p>{T.accessModelsText}</p>
       <p class="field-hint">{T.renders}</p>
-      {packCheckoutUrl && <a class="btn btn-primary" href={packCheckoutUrl} rel="noopener">{T.buyPack}</a>}
+      {checkoutUrl && <a class="btn btn-primary" href={checkoutUrl} rel="noopener">{T.subscribe}</a>}
     </li>
     {
       PRO_ON && (
         <li>
           <h3>{SITE.name} Pro</h3>
-          <p class="access-price">USD {SITE.pro.pricePerYear} <small>{T.accessPro}</small></p>
+          <p class="access-price">USD {SITE.pro.pricePerMonth} <small>{T.accessPro}</small></p>
           <p>{T.accessProText}</p>
           <a class="btn" href={PAGES.pro[locale]}>{T.seePro}</a>
         </li>

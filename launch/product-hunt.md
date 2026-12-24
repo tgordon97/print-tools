@@ -23,7 +23,7 @@ Eight free tools for 3D printing. Work out what a print costs and what to charge
 
 **Launch tags** (up to 3)**:** 3D Printer, Open Source, Maker Tools
 
-**Pricing:** Free options. The tools are free; Pro is USD 29 per year and optional.
+**Pricing:** Free options. The tools are free; the paid plans are optional (models USD 3 per month, Pro USD 5 per month).
 
 **Role:** I made this
 

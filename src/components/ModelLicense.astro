@@ -2,7 +2,7 @@
 import '../styles/models.css';
 import TextPage from './TextPage.astro';
 import { PRO_ON, SITE } from '../config/site';
-import { MODELS, PACK } from '../data/models';
+import { MODELS } from '../data/models';
 import { PAGES, type Locale } from '../i18n';
 
 interface Props {
@@ -15,7 +15,7 @@ const T = {
     title: 'Model license',
     description: 'What you can do with ExtrudeKit models: the personal license, the commercial license to sell your prints, and what is not allowed with the files.',
     updated: 'Last updated: December 23, 2026.',
-    intro: `There are two licenses. ${free} is free with the personal one. The pack${PRO_ON ? ' and Pro come' : ' comes'} with the commercial one, which also covers ${free}.`,
+    intro: `There are two licenses. ${free} is free with the personal one. The models plan${PRO_ON ? ' and Pro come' : ' comes'} with the commercial one, which also covers ${free}.`,
     personal: 'Personal license',
     personalList: ['Print the model for yourself, as many times as you like.', 'You may not sell the prints.'],
     commercial: 'Commercial license',
@@ -27,8 +27,8 @@ const T = {
       'This applies to the original files and to modified versions.',
     ],
     how: 'How long the commercial license lasts',
-    pack: `${PACK.name} pack: it is permanent. You pay once and keep it for the models in the pack.`,
-    pro: `${SITE.name} Pro: it lasts while your plan is active and covers all the models. If the plan ends, you can finish selling what you have already printed, but not print more to sell.`,
+    plan: `It lasts while your ${SITE.name} Models${PRO_ON ? ' or Pro' : ''} plan is active and covers all the models. It is billed monthly and you can cancel at any time: the license runs until the end of the month you paid for.`,
+    ended: `If the plan ends, you can finish selling what you have already printed, but not print more to sell.`,
     good: 'About the prints',
     goodText: 'The files are provided as they are. The parts you print are your responsibility: check that they are fit and safe for whoever will use them, above all small children.',
     ask: 'Not sure if your case is covered?',
@@ -38,7 +38,7 @@ const T = {
     title: 'Licencia de los modelos',
     description: 'Qué puedes hacer con los modelos de ExtrudeKit: la licencia personal, la comercial para vender tus impresiones y lo que no se permite con los archivos.',
     updated: 'Última actualización: 23 de diciembre de 2026.',
-    intro: `Hay dos licencias. ${free} es gratis con la personal. El pack${PRO_ON ? ' y Pro incluyen' : ' incluye'} la comercial, que también cubre ${free}.`,
+    intro: `Hay dos licencias. ${free} es gratis con la personal. El plan de modelos${PRO_ON ? ' y Pro incluyen' : ' incluye'} la comercial, que también cubre ${free}.`,
     personal: 'Licencia personal',
     personalList: ['Imprime el modelo para ti, todas las veces que quieras.', 'No puedes vender las impresiones.'],
     commercial: 'Licencia comercial',
@@ -50,8 +50,8 @@ const T = {
       'Vale para los archivos originales y para las versiones modificadas.',
     ],
     how: 'Cuánto dura la licencia comercial',
-    pack: `Pack ${PACK.name}: es permanente. Pagas una vez y la conservas para los modelos del pack.`,
-    pro: `${SITE.name} Pro: dura mientras tu plan esté activo y cubre todos los modelos. Si el plan termina, puedes terminar de vender lo que ya imprimiste, pero no imprimir más para vender.`,
+    plan: `Dura mientras tu plan ${SITE.name} Models${PRO_ON ? ' o Pro' : ''} esté activo y cubre todos los modelos. Se paga por mes y puedes cancelar cuando quieras: la licencia sigue hasta el final del mes que pagaste.`,
+    ended: `Si el plan termina, puedes terminar de vender lo que ya imprimiste, pero no imprimir más para vender.`,
     good: 'Sobre las impresiones',
     goodText: 'Los archivos se ofrecen tal como están. Las piezas que imprimas son tu responsabilidad: verifica que sean aptas y seguras para quien las vaya a usar, sobre todo si son niños pequeños.',
     ask: '¿No sabes si tu caso está cubierto?',
@@ -71,8 +71,8 @@ const T = {
   <ul>{T.neverList.map((x) => <li>{x}</li>)}</ul>
   <h2>{T.how}</h2>
   <ul>
-    <li>{T.pack}</li>
-    {PRO_ON && <li>{T.pro}</li>}
+    <li>{T.plan}</li>
+    <li>{T.ended}</li>
   </ul>
   <h2>{T.good}</h2>
   <p>{T.goodText}</p>

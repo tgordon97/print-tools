@@ -33,9 +33,9 @@ for (const locale of LOCALES) {
       // Honest: no claim of a test print, and every picture says it is a render.
       expect(await page.locator('body').innerText()).not.toMatch(/\btested\b|\bprobad[oa]s?\b|review|reseña/i);
       const notice = page.locator('main').getByText(MODELS_UI[locale].renders);
-      // On the grid: in the pack card and in the notes. On a model page: next to the button.
+      // On the grid: in the plan card and in the notes. On a model page: next to the button.
       await expect(notice).toHaveCount(name === 'index' ? 2 : name === 'license' ? 0 : 1);
-      if (name === 'index') await expect(page.locator('.access-list li', { has: page.locator(`a[href="${SITE.models.packCheckoutUrl}"]`) }).getByText(MODELS_UI[locale].renders)).toBeVisible();
+      if (name === 'index') await expect(page.locator('.access-list li', { has: page.locator(`a[href="${SITE.models.checkoutUrl}"]`) }).getByText(MODELS_UI[locale].renders)).toBeVisible();
       else if (name !== 'license') await expect(page.locator('.model-get').getByText(MODELS_UI[locale].renders)).toBeVisible();
       const images = await page.locator('main img').count();
       await expect(page.locator('main .render-tag')).toHaveCount(images);
@@ -89,11 +89,11 @@ for (const locale of LOCALES) {
   });
 }
 
-test('only the free model can be downloaded, and the pack has a button only with a checkout link', async ({ page, request }) => {
+test('only the free model can be downloaded, and the plan has a button only with a checkout link', async ({ page, request }) => {
   for (const m of MODELS) {
     await page.goto(modelPaths(m).en);
     await expect(page.locator('main a[download]')).toHaveCount(m.freeFile ? 1 : 0);
-    await expect(page.getByRole('link', { name: 'Buy the pack' })).toHaveCount(!m.freeFile && SITE.models.packCheckoutUrl ? 1 : 0);
+    await expect(page.getByRole('link', { name: 'Subscribe' })).toHaveCount(!m.freeFile && SITE.models.checkoutUrl ? 1 : 0);
   }
   const file = await request.get('/models/04_Peek_Bookmarks.3mf');
   expect(file.status()).toBe(200);

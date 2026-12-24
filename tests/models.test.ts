@@ -63,7 +63,7 @@ describe('model data', () => {
   });
 
   it('a price goes with its checkout link', () => {
-    expect(SITE.models.packPrice).toBe(12);
-    expect(SITE.models.packCheckoutUrl).toMatch(/^(https:\/\/buy\.polar\.sh\/\S+)?$/);
+    expect(SITE.models.pricePerMonth).toBe(3);
+    expect(SITE.models.checkoutUrl).toMatch(/^(https:\/\/buy\.polar\.sh\/\S+)?$/);
   });
 });
