@@ -1,0 +1,66 @@
+{
+  "id": "tulip-trio",
+  "name": "Tulip Trio",
+  "kind": {
+    "en": "tulip desk ornament",
+    "es": "adorno de tulipanes"
+  },
+  "blurb": {
+    "en": "Three tulips, from bud to open flower, standing on a heart-shaped base.",
+    "es": "Tres tulipanes, del capullo a la flor abierta, de pie sobre una base con forma de corazón."
+  },
+  "about": {
+    "en": [
+      "The flowers print standing up, so the petals change from green to pink to blush as they grow. The stems print flat, each with its own leaf, and everything comes off a single plate.",
+      "The stems fit into the flowers and the base with 0.4 mm of clearance on each side. The ends are square, so each stem can face four ways. Assembled, it stands about 169 mm tall. For a permanent hold, add a drop of glue."
+    ],
+    "es": [
+      "Las flores se imprimen de pie, así que los pétalos pasan del verde al rosa y al rosa pálido a medida que crecen. Los tallos se imprimen acostados, cada uno con su hoja, y todo sale de una sola cama.",
+      "Los tallos entran en las flores y en la base con 0,4 mm de luz por lado. Las puntas son cuadradas, así que puedes orientar cada tallo de cuatro maneras. Armado mide unos 169 mm de alto. Si quieres que quede fijo, agrega una gota de pegamento."
+    ]
+  },
+  "pieces": 7,
+  "piecesText": {
+    "en": "3 flowers, 3 stems and 1 base",
+    "es": "3 flores, 3 tallos y 1 base"
+  },
+  "alt": {
+    "en": "Three pink tulips with pale petal tips and green stems, at three heights, on a pink heart-shaped base over a pale blue cloth",
+    "es": "Tres tulipanes rosas con puntas pálidas y tallos verdes, a tres alturas, sobre una base rosa con forma de corazón y una tela celeste"
+  },
+  "sizeMm": [
+    84,
+    71.8,
+    14
+  ],
+  "colors": [
+    {
+      "hex": "#5E9E57",
+      "name": {
+        "en": "Green",
+        "es": "Verde"
+      }
+    },
+    {
+      "hex": "#E5506E",
+      "name": {
+        "en": "Pink",
+        "es": "Rosa"
+      }
+    },
+    {
+      "hex": "#FBD9CF",
+      "name": {
+        "en": "Blush",
+        "es": "Rosa pálido"
+      }
+    }
+  ],
+  "changeAtMm": [
+    5,
+    29
+  ],
+  "grams": 63.5,
+  "minutes": 137,
+  "heightMm": 43
+}

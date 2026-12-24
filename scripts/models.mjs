@@ -1,6 +1,7 @@
 // Turns the renders of the models into web images: npm run models:images -- "<folder with the PNG renders>"
+// Only the models whose render (<id>.png, 1200 × 1500) is in that folder.
 // Writes public/models/img (AVIF and WebP in several widths) and public/models/og (sharing images).
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
@@ -12,7 +13,8 @@ if (!source) throw new Error('Say where the renders are: npm run models:images -
 mkdirSync('public/models/img', { recursive: true });
 mkdirSync('public/models/og', { recursive: true });
 
-const ids = [...MODELS.map((m) => m.id), PACK.id];
+const ids = [...MODELS.map((m) => m.id), PACK.id].filter((id) => existsSync(join(source, `${id}.png`)));
+if (!ids.length) throw new Error(`No render of a known model in ${source}`);
 await Promise.all(
   ids.map(async (id) => {
     const file = join(source, `${id}.png`);
@@ -27,8 +29,8 @@ await Promise.all(
 );
 
 const T = {
-  en: { tag: 'Printable model', set: 'Five models to print', colors: 'colors' },
-  es: { tag: 'Modelo para imprimir', set: 'Cinco modelos para imprimir', colors: 'colores' },
+  en: { tag: 'Printable model', all: 'Models to print', set: 'A new one every week', colors: 'colors' },
+  es: { tag: 'Modelo para imprimir', all: 'Modelos para imprimir', set: 'Uno nuevo por semana', colors: 'colores' },
 };
 const card = ({ photo, tag, title, text }) => `<!doctype html><meta charset="utf-8"><style>
   * { box-sizing: border-box; margin: 0; }
@@ -49,7 +51,7 @@ for (const id of ids) {
   for (const locale of ['en', 'es']) {
     const t = T[locale];
     const text = m ? `${m.colors.length} ${t.colors} · ${m.grams.toLocaleString(locale)} g · ${formatMinutes(m.minutes)}` : t.set;
-    await page.setContent(card({ photo, tag: m ? t.tag : '', title: m?.name ?? PACK.name, text }).replace('<p><br>', '<p>'));
+    await page.setContent(card({ photo, tag: m ? t.tag : '', title: m?.name ?? t.all, text }).replace('<p><br>', '<p>'));
     await page.screenshot({ path: `public/models/og/${id}-${locale}.jpg`, type: 'jpeg', quality: 84 });
   }
 }

@@ -1,8 +1,9 @@
+import tulipTrio from './models/tulip-trio.json' with { type: 'json' };
 import type { Locale, LocalizedPaths } from '../i18n';
 
 /**
- * Every printable model. To add one: a new entry here, its render (<id>.png, 1200 × 1500) in the renders
- * folder and `npm run models:images -- "<renders folder>"`. Pages, grid, sitemap and structured data follow.
+ * Every printable model, the newest first. To add one: `npm run models:add -- "<folder of the model>"`, which
+ * writes src/data/models/<id>.json, its line here and the web images. Pages, grid, sitemap and structured data follow.
  *
  * Paid files never go in this repository (see src/lib/modelFiles.ts).
  * Weight and time are what Bambu Studio estimates for a Bambu Lab A1, 0.4 mm nozzle, 0.2 mm layers.
@@ -23,6 +24,8 @@ export interface Model {
   piecesText: Record<Locale, string>;
   /** Largest piece, or the assembled model: width, depth, height. */
   sizeMm: [number, number, number];
+  /** Tallest piece, when it is not the largest one. */
+  heightMm?: number;
   /** Bottom to top: colors[0] is the base and colors[i + 1] starts above changeAtMm[i]. */
   colors: ModelColor[];
   changeAtMm: number[];
@@ -48,7 +51,11 @@ export const PACK = {
 
 const color = (hex: string, en: string, es: string): ModelColor => ({ hex, name: { en, es } });
 
+/** One a week, the newest first. */
+const WEEKLY = [tulipTrio] as unknown as Model[];
+
 export const MODELS: Model[] = [
+  ...WEEKLY,
   {
     id: 'contour-coasters',
     name: 'Contour Coasters',

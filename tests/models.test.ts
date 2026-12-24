@@ -42,7 +42,7 @@ describe('model data', () => {
       expect(m.id).toMatch(/^[a-z0-9-]+$/);
       expect(m.changeAtMm, m.id).toHaveLength(m.colors.length - 1);
       expect([...m.changeAtMm].sort((a, b) => a - b), m.id).toEqual(m.changeAtMm);
-      expect(m.changeAtMm.at(-1)!, m.id).toBeLessThan(m.sizeMm[2]);
+      expect(m.changeAtMm.at(-1)!, m.id).toBeLessThan(m.heightMm ?? m.sizeMm[2]);
       expect(m.grams > 0 && m.minutes > 0, m.id).toBe(true);
     }
   });
@@ -58,8 +58,9 @@ describe('model data', () => {
     // 2.6 mm at 0.2 mm are 13 whole layers, so the new color starts on number 14. 10 mm: 50 layers, 51.
     expect([2.6, 3.4, 4.2, 10, 10.8, 1, 1.6].map(changeLayer)).toEqual([14, 18, 22, 51, 55, 6, 9]);
     expect([128, 58, 120].map(formatMinutes)).toEqual(['2 h 8 min', '58 min', '2 h']);
-    expect(costQuery(MODELS[0]!)).toBe('?g=72.9&h=2&m=8');
-    expect(costQuery(MODELS[1]!)).toBe('?g=24.3&h=0&m=58');
+    const query = (id: string) => costQuery(MODELS.find((m) => m.id === id)!);
+    expect(query('contour-coasters')).toBe('?g=72.9&h=2&m=8');
+    expect(query('flexi-koi')).toBe('?g=24.3&h=0&m=58');
   });
 
   it('a price goes with its checkout link', () => {

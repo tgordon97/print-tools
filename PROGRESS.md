@@ -82,7 +82,7 @@
 - Interruptor: `SITE.models.enabled` en `src/config/site.ts`, en `true`. Apagado, el build no genera las páginas y borra `dist/models/` (imágenes y archivo gratis). Se prendió sin prueba de impresión: decisión de Tomás, alcanza con el modelado 3D y los renders.
 - Polar (reemplazado por el plan mensual, ver abajo): producto "Market Set 01", USD 12, pago único, con los seis 3MF en el beneficio "Market Set 01 (3MF + commercial license)". El mismo beneficio está sumado a ExtrudeKit Pro, que conserva su clave. Enlace de pago en `SITE.models.checkoutUrl`. Cada set nuevo lleva su propio beneficio: lo que se agrega a uno existente llega a todos sus compradores.
 - Regla crítica: ningún archivo de los modelos pagos en el repo. La controla `src/lib/modelFiles.ts` en tres lugares: los tests (archivos de git, `public/` y los builds), el propio build, que falla si encuentra uno, y la huella del archivo gratis. Comprobado poniendo un archivo falso.
-- Modelo nuevo: una entrada en `src/data/models.ts`, su render PNG de 1200 × 1500 y `npm run models:images -- "<carpeta de renders>"`.
+- Modelo nuevo: ver "Modelos semanales", abajo.
 - Pesos, tiempos, medidas y alturas de cambio contrastados con los 3MF y el laminado de Bambu Studio 2.9.1.
 - Lighthouse móvil, mediana de tres mediciones con otros programas abiertos: 99 en la grilla y 97 en una página de modelo; accesibilidad, buenas prácticas y SEO, 100. Repetir con la máquina libre antes de publicar.
 - Control de los archivos en lugar de imprimir: siete piezas de muestra con la malla cerrada y 0,45 mm libres en cada unión del koi (0,77 mm en la primera capa). La etiqueta "Render" queda y no se escribe "tested" ni "probado".
@@ -93,5 +93,11 @@
 - Decisión de Tomás: vender suscripciones mensuales baratas en lugar del pago único y del plan anual. ExtrudeKit Models, USD 3 por mes (todos los modelos y licencia comercial mientras dure). ExtrudeKit Pro, USD 5 por mes (lo mismo más Pro en la calculadora). Lo gratis no cambia.
 - Comisión de Polar: 5 % + USD 0,50 por cobro, más 1,5 % con tarjetas de fuera de EE. UU. De USD 3 quedan unos 2,30 y de USD 5 unos 4,17, antes del costo de retiro. Por eso no conviene bajar de USD 3.
 - El período de cobro de un producto de Polar no se puede cambiar: se crearon dos productos nuevos y los viejos (Pro anual y Market Set 01) se archivan. No tenían clientes.
-- Modelos nuevos: sumar su beneficio a los dos planes, ExtrudeKit Models y ExtrudeKit Pro.
 - Promesa pública desde el 2026-12-23, pedida por Tomás: al menos un modelo nuevo por semana, para los dos planes. Los modelos se hacen en otro chat y llegan a `D:\Claude\ExtrudeKit\Modelos nuevos\`; desde acá se cargan en el sitio y en Polar. Primer modelo nuevo: hasta el 2026-12-30.
+
+## Modelos semanales
+
+- Cargar uno: `npm run models:add -- "<carpeta del modelo>"`. Exige `LISTO.txt`, compara peso y tiempo con el laminado, copia los datos de `model.json` y genera las imágenes. El 3MF no entra al repo.
+- El 3MF se suma en Polar al beneficio "All models (3MF + commercial license)", que comparten los dos planes: alcanza con subirlo una vez. Después, sumar el nombre a la descripción de ExtrudeKit Models.
+- 2026-12-23: Tulip Trio.
+- Agendados: Snail Cable Keeper el 2026-12-30, Moon Ring Tray el 2027-01-06 y Little Windows el 2027-01-13.

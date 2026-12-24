@@ -71,7 +71,7 @@ for (const locale of LOCALES) {
   });
 
   test(`the cost calculator opens with the weight and time of the model (${locale})`, async ({ page }) => {
-    const m = MODELS[0]!;
+    const m = MODELS.find((x) => x.id === 'contour-coasters')!;
     await page.goto(modelPaths(m)[locale]);
     const href = TOOLS.find((t) => t.id === 'cost')!.paths[locale] + costQuery(m);
     await expect(page.locator(`main a[href="${href}"]`)).toHaveCount(1);

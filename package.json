@@ -9,6 +9,7 @@
     "preview:pro": "node scripts/serve-preview.mjs pro",
     "build:models": "node scripts/build-preview.mjs models",
     "preview:models": "node scripts/serve-preview.mjs models",
+    "models:add": "node scripts/add-model.mjs",
     "models:images": "node scripts/models.mjs",
     "preview": "astro preview",
     "check": "astro check",
