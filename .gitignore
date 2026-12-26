@@ -11,3 +11,4 @@ playwright-report/
 screenshots/
 .wrangler/
 .release.json
+.studio-out/
