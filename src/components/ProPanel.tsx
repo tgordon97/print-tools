@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { JSX } from 'preact';
-import { activate, check, deactivate, needsCheck, withinGrace, type License, type LicenseProblem } from '../lib/license';
 import {
   EMPTY, findClient, merge, nextNumber, sanitize, upsertClient, upsertQuote,
   type ProData, type QuoteText, type SavedQuote,
 } from '../lib/quotes';
 import { readSlicerFile, SlicerFileError, type SlicerData, type SlicerError } from '../lib/slicer';
 import type { ProLabels } from '../i18n/pro';
+import { LicenseKey, LicenseNotice, useLicense } from './License';
 
 export interface ProProps {
   labels: ProLabels;
@@ -25,7 +25,6 @@ export interface SheetExtras {
   validUntilLabel: string;
 }
 
-const LICENSE_KEY = 'pro:license:v1';
 const DATA_KEY = 'pro:data:v1';
 const PAGE_SIZE = 10;
 
@@ -44,10 +43,6 @@ function write(key: string, value: unknown): boolean {
   } catch {
     return false;
   }
-}
-function readLicense(): License | null {
-  const x = read(LICENSE_KEY) as License | null;
-  return x && typeof x.key === 'string' && typeof x.activationId === 'string' && typeof x.checkedAt === 'number' ? x : null;
 }
 
 /** Any image → a PNG of at most 600 × 240 px, so it prints sharp and takes little room. */
@@ -168,36 +163,13 @@ interface PanelProps extends ProProps {
   onSheet: (extras: SheetExtras | null) => void;
 }
 
-type Status = 'none' | 'active' | 'ended' | 'offline';
-
 export function ProPanel(props: PanelProps): JSX.Element {
   const { labels: L, organizationId, portalUrl, pageUrl, onActive } = props;
-  const [license, setLicense] = useState<License | null>(null);
-  const [status, setStatus] = useState<Status>('none');
-  const [key, setKey] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [problem, setProblem] = useState<LicenseProblem | 'release' | null>(null);
+  const access = useLicense(organizationId);
+  const { status, busy, problem, release } = access;
   const [data, setData] = useState<ProData>(EMPTY);
 
-  const verify = async (current: License) => {
-    const answer = await check(current, organizationId);
-    if (answer === 'valid') {
-      const next = { ...current, checkedAt: Date.now() };
-      write(LICENSE_KEY, next);
-      setLicense(next);
-      setStatus('active');
-    } else if (answer === 'invalid') setStatus('ended');
-    else setStatus(withinGrace(current) ? 'active' : 'offline');
-  };
-
-  useEffect(() => {
-    setData(sanitize(read(DATA_KEY)));
-    const saved = readLicense();
-    if (!saved) return;
-    setLicense(saved);
-    if (withinGrace(saved)) setStatus('active');
-    if (needsCheck(saved)) void verify(saved);
-  }, []);
+  useEffect(() => setData(sanitize(read(DATA_KEY))), []);
   useEffect(() => onActive(status === 'active'), [status]);
 
   /** Reads what is stored first: another tab may have saved a quote since this one was opened. */
@@ -206,35 +178,6 @@ export function ProPanel(props: PanelProps): JSX.Element {
     if (!write(DATA_KEY, next)) return false;
     setData(next);
     return true;
-  };
-
-  const submit = async (e: Event) => {
-    e.preventDefault();
-    if (busy || key.trim() === '') return;
-    setBusy(true);
-    setProblem(null);
-    const result = await activate(key.trim(), organizationId);
-    setBusy(false);
-    if (!result.ok) {
-      setProblem(result.problem);
-      return;
-    }
-    write(LICENSE_KEY, result.license);
-    setLicense(result.license);
-    setKey('');
-    setStatus('active');
-  };
-
-  const release = async () => {
-    if (!license || busy) return;
-    setBusy(true);
-    const done = await deactivate(license, organizationId);
-    setBusy(false);
-    setProblem(done ? null : 'release');
-    if (!done) return;
-    write(LICENSE_KEY, null);
-    setLicense(null);
-    setStatus('none');
   };
 
   if (status === 'active') {
@@ -255,42 +198,12 @@ export function ProPanel(props: PanelProps): JSX.Element {
     <section class="pro-box" aria-labelledby="pro-title">
       <h2 id="pro-title">{L.promoTitle}</h2>
       <p class="field-hint">{L.promoText}</p>
-      {status !== 'none' && (
-        <p class="verdict is-bad" role="alert">
-          {L.problems[status]}{' '}
-          {status === 'offline' && license && (
-            <button type="button" class="link-btn" onClick={() => void verify(license)}>{L.retry}</button>
-          )}
-        </p>
-      )}
+      <LicenseNotice labels={L} access={access} />
       <p class="pro-row">
         <a class="btn" href={pageUrl}>{L.see}</a>
         {hasData && <button type="button" class="btn btn-quiet" onClick={() => download(data)}>{L.backup}</button>}
       </p>
-      <details class="pro-key" open={status === 'ended'}>
-        <summary>{L.haveKey}</summary>
-        <form class="pro-row" onSubmit={submit}>
-          <label class="sr-only" for="pro-key">{L.key}</label>
-          <input
-            id="pro-key"
-            class="field-input"
-            type="text"
-            autocomplete="off"
-            spellcheck={false}
-            maxLength={120}
-            placeholder={L.key}
-            value={key}
-            onInput={(e) => setKey((e.currentTarget as HTMLInputElement).value)}
-          />
-          <button type="submit" class="btn" disabled={busy}>{busy ? L.activating : L.activate}</button>
-        </form>
-        {problem && problem !== 'release' && (
-          <p class="verdict is-bad" role="alert">
-            {L.problems[problem]}{' '}
-            {problem === 'refused' && <a href={portalUrl} rel="noopener">{L.account}</a>}
-          </p>
-        )}
-      </details>
+      <LicenseKey labels={L} access={access} portalUrl={portalUrl} />
     </section>
   );
 }

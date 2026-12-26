@@ -274,3 +274,52 @@ select.field-input { appearance: auto; }
   .quote-sheet header img { display: block; max-width: 60mm; max-height: 24mm; margin-bottom: 6pt; }
   .quote-sheet header small { display: block; font-size: 10pt; }
 }
+
+/* ---------- Seller Studio ---------- */
+.studio-top { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; justify-content: space-between; margin-bottom: 0.9rem; }
+.studio-products { display: flex; flex-wrap: wrap; gap: 0.35rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+.studio-products .seg-item, .chips .seg-item { border: 1px solid var(--line); background: var(--surface); }
+.studio-products .seg-item.is-on, .chips .seg-item.is-on { background: var(--accent); border-color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.swatches { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; }
+.swatches label { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; cursor: pointer; }
+.swatches input { width: 2.75rem; height: 2.75rem; padding: 0.15rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
+.studio-sizes summary { font-weight: 700; font-size: 0.95rem; cursor: pointer; padding: 0.35rem 0; }
+.studio-sizes .group-grid { margin-top: 0.75rem; }
+.studio-downloads { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.studio .viewer canvas { aspect-ratio: 16 / 11; }
+@media (min-width: 60rem) {
+  .studio-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+.studio-batch { display: grid; gap: 0.75rem; margin-top: 1rem; }
+.studio-list { resize: vertical; margin-top: 0.5rem; font-variant-numeric: normal; }
+.check-row { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-size: 0.93rem; cursor: pointer; }
+.check-row input { width: 1.15rem; height: 1.15rem; }
+.table-scroll { overflow-x: auto; margin-top: 0.5rem; }
+.studio-table th { font-weight: 600; font-size: 0.85rem; color: var(--muted); padding-right: 0.75rem; }
+.studio-table td, .studio-table td.wrap { text-align: left; padding: 0.35rem 0.75rem 0.35rem 0; border-top: 1px solid var(--line); }
+.studio-table td.wrap { min-width: 6rem; overflow-wrap: anywhere; }
+.studio-table .state { color: var(--muted); font-size: 0.86rem; min-width: 10rem; }
+.studio-table .is-bad .state { color: var(--danger); }
+.dot { display: inline-block; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.25); margin-right: 0.25rem; vertical-align: middle; }
+.studio-progress { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 0.8rem; margin-top: 0.75rem; font-size: 0.9rem; color: var(--muted); }
+.studio-progress progress { flex: 1 1 12rem; height: 0.7rem; accent-color: var(--accent); }
+.studio-result h2 { font-size: 1.15rem; font-weight: 700; margin: 0.2rem 0 0.3rem; }
+.studio-result.is-stale .plate-grid { opacity: 0.45; }
+.plate-grid { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); margin-top: 0.9rem; }
+.plate-grid figure { margin: 0; }
+.plate-grid figcaption { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; margin-top: 0.35rem; }
+.plate-map { display: block; width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #e9ebee; }
+[data-theme='dark'] .plate-map { background: #3a3e44; }
+.pay-points { list-style: none; padding: 0; margin: 0.75rem 0; display: grid; gap: 0.3rem; font-size: 0.95rem; }
+.pay-points li::before { content: '✓ '; color: var(--c-5); font-weight: 700; }
+.pay-price { font-weight: 700; margin: 0; }
+.studio-banner { display: grid; gap: 0.4rem 1.25rem; align-items: center; background: var(--surface); border: 1px solid var(--accent); border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.25rem; color: var(--ink); text-decoration: none; }
+.studio-banner strong { font-size: 1.15rem; }
+.studio-banner span { color: var(--muted); font-size: 0.95rem; }
+.studio-banner em { font-style: normal; font-weight: 600; color: var(--accent); }
+@media (min-width: 45rem) {
+  .studio-banner { grid-template-columns: 1fr auto; }
+  .studio-banner span { grid-column: 1; }
+  .studio-banner em { grid-column: 2; grid-row: 1 / span 2; }
+}

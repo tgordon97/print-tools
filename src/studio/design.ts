@@ -1,4 +1,4 @@
-import { FONTS } from './fonts';
+import { FONTS } from './fontList';
 import { product } from './products';
 import type { Design, ProductId } from './types';
 

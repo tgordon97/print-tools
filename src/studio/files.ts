@@ -51,7 +51,7 @@ export function pieceStl(piece: BuiltPiece): ArrayBuffer {
     for (let i = 0; i < p.vertProperties.length; i += p.numProp) vertProperties.set(p.vertProperties.subarray(i, i + 3), 3 * v++);
     for (const i of p.triVerts) triVerts[t++] = i + start;
   }
-  return meshToBinaryStl({ numProp: 3, vertProperties, triVerts });
+  return meshToBinaryStl({ numProp: 3, vertProperties, triVerts }).slice().buffer as ArrayBuffer;
 }
 
 /** File names that every system accepts. Accents stay. */

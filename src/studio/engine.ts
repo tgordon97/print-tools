@@ -7,6 +7,10 @@ import { DesignError, type Design, type Kit, type Piece, type Wasm } from './typ
 
 export interface MeshPart extends TriMesh {
   slot: number;
+  /** What it looks like from above, as closed outlines (x, y, x, y…). */
+  outline: Float32Array[];
+  /** Height of its top face, mm. */
+  top: number;
 }
 /** One object as it comes off the bed: resting on z = 0 and centred on x and y. */
 export interface BuiltPiece {
@@ -42,8 +46,11 @@ function finish(id: string, parts: Piece['parts']): BuiltPiece {
   const meshes = parts.map(({ slot, solid }) => {
     if (solid.status() !== 'NoError' || solid.isEmpty()) throw new DesignError('failed');
     volume += solid.volume();
-    const mesh = solid.translate(-cx, -cy, -min[2]!).getMesh();
-    return { slot, numProp: mesh.numProp, vertProperties: mesh.vertProperties.slice(), triVerts: mesh.triVerts.slice() };
+    const placed = solid.translate(-cx, -cy, -min[2]!);
+    const mesh = placed.getMesh();
+    const { min: low, max: high } = placed.boundingBox();
+    const outline = placed.slice(low[2] + 0.1).simplify(0.05).toPolygons().map((ring) => new Float32Array(ring.flat()));
+    return { slot, outline, top: high[2], numProp: mesh.numProp, vertProperties: mesh.vertProperties.slice(), triVerts: mesh.triVerts.slice() };
   });
   return { id, parts: meshes, size: [max[0]! - min[0]!, max[1]! - min[1]!, max[2]! - min[2]!], volume };
 }
