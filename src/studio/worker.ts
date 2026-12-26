@@ -2,7 +2,7 @@ import type { Font } from 'opentype.js';
 import { batchZip, makeBatch, type Batch, type ListLabels } from './batch';
 import { normalize } from './design';
 import { build, type BuiltPiece } from './engine';
-import { pieceStl, single3mf } from './files';
+import { pieceStl, singleFile } from './files';
 import { zipSync } from 'fflate';
 import { FONTS, parseFont } from './fonts';
 import type { Order } from './orders';
@@ -27,7 +27,7 @@ export type Ask =
 export type Answer =
   | { type: 'progress'; id: number; done: number; total: number }
   | { type: 'built'; id: number; pieces: BuiltPiece[] }
-  | { type: 'file'; id: number; bytes: ArrayBuffer }
+  | { type: 'file'; id: number; bytes: ArrayBuffer; ext: '3mf' | 'stl' | 'zip' }
   | { type: 'batch'; id: number; orders: Order[]; plates: PlateView[]; drawings: Drawing[]; pieces: number; cut: boolean }
   | { type: 'error'; id: number; problem: DesignProblem; detail: string };
 
@@ -75,7 +75,7 @@ async function answer(ask: Ask): Promise<void> {
   if (ask.type === 'zip') {
     if (!last) throw new Error('no batch');
     const zip = batchZip(last.batch, last.design, ask.labels, (done, total) => post({ type: 'progress', id, done, total }));
-    post({ type: 'file', id, bytes: zip.buffer }, [zip.buffer]);
+    post({ type: 'file', id, bytes: zip.buffer, ext: 'zip' }, [zip.buffer]);
     return;
   }
   const design = normalize(ask.design);
@@ -111,11 +111,17 @@ async function answer(ask: Ask): Promise<void> {
     return;
   }
   let bytes: ArrayBuffer;
+  let ext: '3mf' | 'stl' | 'zip' = ask.format;
   if (ask.format === '3mf') {
-    bytes = single3mf(pieces.map((piece) => ({ piece, colors: design.colors, name: ask.name })), ask.name, ask.bed).buffer;
+    const file = singleFile(pieces.map((piece) => ({ piece, colors: design.colors, name: ask.name })), ask.name, ask.bed);
+    bytes = file.bytes.buffer;
+    ext = file.ext;
   } else if (pieces.length === 1) bytes = pieceStl(pieces[0]!);
-  else bytes = (zipSync(Object.fromEntries(pieces.map((p) => [`${p.id}.stl`, new Uint8Array(pieceStl(p))]))) as Uint8Array<ArrayBuffer>).buffer;
-  post({ type: 'file', id, bytes }, [bytes]);
+  else {
+    ext = 'zip';
+    bytes = (zipSync(Object.fromEntries(pieces.map((p) => [`${p.id}.stl`, new Uint8Array(pieceStl(p))]))) as Uint8Array<ArrayBuffer>).buffer;
+  }
+  post({ type: 'file', id, bytes, ext }, [bytes]);
 }
 
 self.onmessage = (event: MessageEvent<Ask>) => {

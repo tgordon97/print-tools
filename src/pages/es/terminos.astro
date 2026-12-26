@@ -2,14 +2,16 @@
 import TextPage from '../../components/TextPage.astro';
 import { MODELS_ON, PRO_ON, SITE } from '../../config/site';
 import { PAGES } from '../../i18n';
+import { STUDIO_PATHS } from '../../i18n/studio';
 ---
 
 <TextPage locale="es" paths={PAGES.terms} title="Términos de uso" description={`Las condiciones para usar las herramientas gratuitas de ${SITE.name}.`}>
-  <p>Última actualización: 22 de diciembre de 2026.</p>
+  <p>Última actualización: 26 de diciembre de 2026.</p>
   <h2>Uso gratuito</h2>
   <p>
     Puedes usar las herramientas de {SITE.name} para trabajos personales o comerciales sin costo. El
-    código fuente está disponible con licencia MIT.
+    código fuente está disponible con licencia MIT, salvo donde un archivo diga otra cosa. Seller Studio
+    tiene sus propias condiciones, más abajo.
   </p>
   {
     PRO_ON && (
@@ -34,6 +36,13 @@ import { PAGES } from '../../i18n';
       </>
     )
   }
+  <h2>Seller Studio</h2>
+  <p>
+    Las piezas hechas con Seller Studio (llaveros, carteles y lámparas con nombre) son gratis para uso personal.
+    Para vender las piezas impresas necesitas un plan {SITE.name} Pro activo, y los archivos no se pueden vender
+    ni compartir: lee la <a href={`${STUDIO_PATHS.studio.es}#license`}>licencia de los diseños</a>. La lámpara está
+    pensada solo para tiras LED USB de 5 V; nunca la conectes a la red eléctrica.
+  </p>
   <h2>Sin garantía</h2>
   <p>
     Las herramientas se ofrecen tal como están. Probamos las fórmulas y corregimos los errores que
@@ -43,7 +52,7 @@ import { PAGES } from '../../i18n';
   </p>
   <h2>Archivos generados</h2>
   <p>
-    Los archivos que generes con las herramientas son tuyos para usar, imprimir y vender. Las piezas
+    Los archivos que generes con las herramientas son tuyos para usar, imprimir y vender. Las piezas de Seller Studio siguen su propia licencia, más arriba. Las piezas
     impresas son tu responsabilidad: verifica que sean aptas y seguras para el uso que les des.
   </p>
   <h2>Inserción en otros sitios</h2>

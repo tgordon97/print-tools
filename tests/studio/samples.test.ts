@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { it } from 'vitest';
 import { initial, normalize } from '../../src/studio/design';
 import { build } from '../../src/studio/engine';
-import { colorsOf, plateFile, single3mf, type Made } from '../../src/studio/files';
+import { colorsOf, plateFile, singleFile, type Made } from '../../src/studio/files';
 import { arrange } from '../../src/studio/plates';
 import { PRODUCTS } from '../../src/studio/products';
 import { write3mf } from '../../src/studio/threemf';
@@ -29,9 +29,9 @@ it.runIf(process.env.SAMPLES)('write sample files', async () => {
       const d = { ...v, text, font: ids[k++ % ids.length]!, text2: k % 2 ? 'Est. 2026' : '' };
       const file = [p.id, v.style, ...Object.values(v.option)].join('_');
       try {
-        writeFileSync(`${out}/${file}.3mf`, single3mf(make(d, text), text, { w: 256, h: 256 }));
+        writeFileSync(`${out}/${file}.3mf`, singleFile(make(d, text), text, { w: 256, h: 256 }).bytes);
       } catch {
-        writeFileSync(`${out}/${file}.3mf`, single3mf(make({ ...d, text: 'Zoë' }, 'Zoë'), 'Zoë', { w: 256, h: 256 }));
+        writeFileSync(`${out}/${file}.3mf`, singleFile(make({ ...d, text: 'Zoë' }, 'Zoë'), 'Zoë', { w: 256, h: 256 }).bytes);
       }
     }
   }

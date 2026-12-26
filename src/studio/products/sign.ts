@@ -99,7 +99,7 @@ export const sign: Product = {
   styles: ['arch', 'plaque', 'soft', 'banner'],
   twoLines: true,
   sizes: [
-    { id: 'width', min: 80, max: 250, step: 5, value: 160 },
+    { id: 'width', min: 80, max: 245, step: 5, value: 160 },
     { id: 'height', min: 10, max: 60, step: 1, value: 26 },
     { id: 'base', min: 2, max: 6, step: 0.2, value: 3 },
     { id: 'relief', min: 0.8, max: 4, step: 0.2, value: 1.6 },

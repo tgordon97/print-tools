@@ -108,7 +108,7 @@ export default function BatchPanel({ labels: L, design, bed, access, pro, licens
   const plates = result?.data.plates ?? [];
 
   return (
-    <div class="studio-batch">
+    <div class="studio-batch" id="orders">
       <fieldset class="group">
         <legend>{B.list}</legend>
         <p class="field-hint" id="list-hint">{B.intro}</p>
@@ -166,17 +166,18 @@ export default function BatchPanel({ labels: L, design, bed, access, pro, licens
           <div class="table-scroll" role="region" aria-label={B.table} tabIndex={0}>
             <table class="breakdown studio-table">
               <thead>
-                <tr><th>{B.row}</th><th>{B.roles.name}</th><th>{B.roles.quantity}</th><th>{B.roles.color}</th><th>{B.roles.order}</th><th /></tr>
+                <tr><th>{B.row}</th><th>{B.roles.name}</th><th>{B.roles.quantity}</th><th>{B.roles.color}</th>{columns.order >= 0 && <th>{B.roles.order}</th>}</tr>
               </thead>
               <tbody>
                 {visible.map((o) => (
                   <tr key={o.row} class={o.problem ? 'is-bad' : ''}>
                     <td>{o.row}</td>
-                    <td class="wrap">{o.name}{design.product === 'sign' && o.line2 && <small> · {o.line2}</small>}</td>
+                    <td class="wrap">{o.name}{design.product === 'sign' && o.line2 && <small> · {o.line2}</small>}
+                      {o.problem && <span class="state">{problemText(L, o.problem === 'empty' ? 'noName' : o.problem, o.detail)}</span>}
+                    </td>
                     <td>{o.quantity}</td>
                     <td>{(o.colors.length ? o.colors : design.colors.slice(0, 1)).map((c) => <i class="dot" style={{ background: c }} />)}</td>
-                    <td class="wrap">{o.order}</td>
-                    <td class="wrap state">{o.problem ? problemText(L, o.problem, o.detail) : B.fine}</td>
+                    {columns.order >= 0 && <td class="wrap">{o.order}</td>}
                   </tr>
                 ))}
               </tbody>

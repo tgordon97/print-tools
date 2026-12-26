@@ -2,6 +2,7 @@
 import TextPage from './TextPage.astro';
 import { MODELS_ON, SITE } from '../config/site';
 import { PAGES, TOOLS, type Locale } from '../i18n';
+import { STUDIO_PATHS } from '../i18n/studio';
 import { MODELS_UI } from '../i18n/models';
 
 interface Props {
@@ -26,17 +27,20 @@ const T = {
       ['Saved clients.', 'Pick a client and the name and contact are filled in.'],
       ['Quote history.', 'Search by client, part or number, open an old quote with all its numbers and change it.'],
     ],
+    studio: 'Personalized products from a list of orders',
+    studioText: 'Seller Studio turns a list of names or a CSV into keychains, signs and lamps. Pro downloads the whole batch: every plate as a color 3MF and an assembly list, with a commercial license to sell the pieces you print while the plan is active.',
+    studioSee: 'Try it with your list',
     models: 'Models to print and sell',
     modelsText: 'Every ExtrudeKit model as a 3MF file, and at least one new model every week, with a commercial license for as long as the plan lasts. You download them from your Polar account.',
     modelsSee: 'See the models',
     modelsLicense: 'Read the license',
     free: 'What stays free',
-    freeText: 'Every calculator, both STL generators, all the guides and the basic quote. Pro does not take anything away from them.',
+    freeText: 'Every calculator, both STL generators, all the guides, the basic quote, and one personalized piece at a time for personal use. Pro does not take anything away from them.',
     how: 'How it works',
     steps: [
       'Pay on Polar, the store that handles the sale, the invoice and the taxes.',
       'You receive a license key. It works on up to 3 devices.',
-      'Open the cost calculator, choose "I already have a key" and paste it.',
+      'Open the cost calculator or Seller Studio, choose "I already have a key" and paste it.',
     ],
     open: 'Open the cost calculator',
     good: 'Good to know',
@@ -64,17 +68,20 @@ const T = {
       ['Clientes guardados.', 'Eliges un cliente y se completan el nombre y el contacto.'],
       ['Historial de presupuestos.', 'Buscas por cliente, pieza o número, abres uno viejo con todos sus números y lo cambias.'],
     ],
+    studio: 'Productos personalizados desde una lista de pedidos',
+    studioText: 'Seller Studio convierte una lista de nombres o un CSV en llaveros, carteles y lámparas. Pro descarga el lote completo: todas las placas en 3MF a color y la lista de armado, con licencia comercial para vender las piezas que imprimas mientras el plan esté activo.',
+    studioSee: 'Probarlo con tu lista',
     models: 'Modelos para imprimir y vender',
     modelsText: 'Todos los modelos de ExtrudeKit en 3MF, y al menos un modelo nuevo por semana, con licencia comercial mientras dure el plan. Los descargas desde tu cuenta de Polar.',
     modelsSee: 'Ver los modelos',
     modelsLicense: 'Leer la licencia',
     free: 'Qué sigue siendo gratis',
-    freeText: 'Todas las calculadoras, los dos generadores de STL, todas las guías y el presupuesto básico. Pro no les quita nada.',
+    freeText: 'Todas las calculadoras, los dos generadores de STL, todas las guías, el presupuesto básico y las piezas personalizadas de a una, para uso personal. Pro no les quita nada.',
     how: 'Cómo funciona',
     steps: [
       'Pagas en Polar, la tienda que se ocupa de la venta, la factura y los impuestos.',
       'Recibes una clave de licencia. Sirve para hasta 3 dispositivos.',
-      'Abres la calculadora de costos, eliges "Ya tengo una clave" y la pegas.',
+      'Abres la calculadora de costos o Seller Studio, eliges "Ya tengo una clave" y la pegas.',
     ],
     open: 'Abrir la calculadora de costos',
     good: 'Conviene saber',
@@ -97,6 +104,9 @@ const T = {
   <p><a class="btn btn-primary" href={checkoutUrl || '#'} rel="noopener">{T.buy}</a></p>
   <h2>{T.includes}</h2>
   <ul>{T.features.map(([name, text]) => <li><strong>{name}</strong> {text}</li>)}</ul>
+  <h2>{T.studio}</h2>
+  <p>{T.studioText}</p>
+  <p><a href={STUDIO_PATHS.studio[locale]}>{T.studioSee}</a></p>
   {
     MODELS_ON && (
       <>

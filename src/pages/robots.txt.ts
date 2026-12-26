@@ -8,6 +8,7 @@ export const GET: APIRoute = () =>
       'Allow: /',
       'Disallow: /embed/',
       'Disallow: /es/embed/',
+      'Disallow: /count/',
       '',
       `Sitemap: ${new URL('/sitemap-index.xml', SITE.url).href}`,
       '',

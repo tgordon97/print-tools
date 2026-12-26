@@ -82,7 +82,7 @@ export interface TextShape {
   height: number;
 }
 
-export type DesignProblem = 'empty' | 'glyphs' | 'long' | 'failed';
+export type DesignProblem = 'empty' | 'glyphs' | 'long' | 'bed' | 'failed';
 export class DesignError extends Error {
   problem: DesignProblem;
   /** The characters the font lacks. */

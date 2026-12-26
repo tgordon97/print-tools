@@ -11,7 +11,7 @@ const MASK = 1.2;
 const FRONT = DIFFUSER + MASK;
 /** Cable hole: wide enough for a USB-A plug. */
 const CABLE = 8.5;
-const WIDEST = 250;
+const WIDEST = 245;
 
 function outline(kit: Kit, style: string, w: number, h: number): Shape {
   if (style === 'arch') {

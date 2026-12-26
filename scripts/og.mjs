@@ -22,6 +22,14 @@ const pages = [
   ['tolerance', 'es', 'es/generador-prueba-de-tolerancias/index.html'],
   ['box', 'en', 'parametric-box-generator/index.html'],
   ['box', 'es', 'es/generador-de-cajas-parametricas/index.html'],
+  ['studio-studio', 'en', 'seller-studio/index.html'],
+  ['studio-studio', 'es', 'es/estudio-para-vendedores/index.html'],
+  ['studio-keychain', 'en', 'name-keychain-generator/index.html'],
+  ['studio-keychain', 'es', 'es/generador-de-llaveros-con-nombre/index.html'],
+  ['studio-sign', 'en', 'name-sign-generator/index.html'],
+  ['studio-sign', 'es', 'es/generador-de-carteles-con-nombre/index.html'],
+  ['studio-lamp', 'en', 'name-lamp-generator/index.html'],
+  ['studio-lamp', 'es', 'es/generador-de-lamparas-con-nombre/index.html'],
   ['guides', 'en', 'guides/index.html'],
   ['guides', 'es', 'es/guias/index.html'],
 ];
@@ -62,7 +70,7 @@ for (const [id, locale, file] of pages) {
   const site = pick(html, /property="og:site_name" content="([^"]*)"/);
   const heading = pick(html, /<h1[^>]*>([^<]*)</);
   const lede = pick(html, /<p class="lede"[^>]*>([^<]*)</);
-  const tag = locale === 'es' ? 'Gratis · sin registro' : 'Free · no sign-up';
+  const tag = id === 'studio-studio' ? (locale === 'es' ? 'Pruébalo gratis' : 'Try it free') : locale === 'es' ? 'Gratis · sin registro' : 'Free · no sign-up';
   await page.setContent(card({ site, heading, lede, tag }));
   // Guide headings are longer than tool names: shrink until everything fits.
   await page.evaluate(() => {

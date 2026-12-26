@@ -2,6 +2,8 @@ import { strFromU8, unzipSync } from 'fflate';
 import type { Font } from 'opentype.js';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { assemblyCsv, assemblyHtml, assemblyLines, batchZip, designFor, makeBatch, type ListLabels } from '../../src/studio/batch';
+import { build } from '../../src/studio/engine';
+import { colorsOf, singlePlates, type Made } from '../../src/studio/files';
 import { initial } from '../../src/studio/design';
 import { guessColumns, parseTable, toOrders, type Order } from '../../src/studio/orders';
 import { arrange, BEDS, EDGE, GAP, MAX_COLORS, tower, type Bed, type Plate, type PlateItem } from '../../src/studio/plates';
@@ -118,4 +120,31 @@ it('the assembly list is safe to open', () => {
   const line = { order: '=1+1', name: '<b>"Ana"</b>', line2: '', product: 'a,b', piece: '', plate: 1 };
   expect(assemblyCsv([line], L)).toContain(`'=1+1,"<b>""Ana""</b>",,"a,b",,1`);
   expect(assemblyHtml([line], L)).toContain('&lt;b&gt;&quot;Ana&quot;&lt;/b&gt;');
+});
+
+describe('one design', () => {
+  const made = (id: 'keychain' | 'sign' | 'lamp', text: string, change: object = {}): Made[] => {
+    const d = { ...initial(id, text), ...change };
+    return build(wasm, F[d.font]!, d).map((piece) => ({ piece, colors: d.colors, name: text }));
+  };
+  const items = (m: Made[]) => m.map((x, id) => ({ id, w: x.piece.size[0], h: x.piece.size[1], colors: colorsOf(x) }));
+  it('stays on the bed, off the prime tower and with its pieces apart', () => {
+    for (const bed of BEDS) {
+      for (const [id, text, change] of [
+        ['keychain', 'Zoë', {}], ['keychain', 'Maximiliana Bartholomew J', {}], ['sign', 'Sofia', { option: { frame: 'yes', mount: 'desk', motif: 'heart' } }],
+        ...['marquee', 'arch', 'cloud'].flatMap((style) => ['halo', 'letters'].map((glow) => ['lamp', 'Íñigo', { style, option: { glow }, size: { width: 160, height: 38, depth: 36 } }] as const)),
+      ] as const) {
+        const m = made(id, text, change);
+        checkPlates(bed, items(m), singlePlates(m, bed));
+      }
+    }
+  });
+  it('says so when it is bigger than the bed', () => {
+    expect(() => singlePlates(made('lamp', 'Olivia'), { w: 180, h: 180 })).toThrow('bed');
+  });
+  it('the widest sign fits a 256 mm bed', () => {
+    const m = made('sign', 'Sofia', { size: { width: 245, height: 26, base: 3, relief: 1.6 } });
+    expect(singlePlates(m, { w: 256, h: 256 })).toHaveLength(1);
+    expect(m[0]!.piece.size[0]).toBeCloseTo(245, 1);
+  });
 });

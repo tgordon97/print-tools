@@ -134,9 +134,8 @@ export default function SellerStudio({ locale, start, pro, licenseUrl }: Props):
     setBusy(true);
     try {
       const name = [design.text, design.text2].filter(Boolean).join(' ') || L.names[design.product]!;
-      const { bytes } = await studio.ask<'file'>({ type: 'file', design, format, bed: bedSize, name });
-      const several = format === 'stl' && shown !== null && shown.pieces.length > 1;
-      saveFile(bytes, `${safeName(name)}-${design.product}.${several ? 'zip' : format}`, several ? 'application/zip' : format === '3mf' ? 'model/3mf' : 'model/stl');
+      const { bytes, ext } = await studio.ask<'file'>({ type: 'file', design, format, bed: bedSize, name });
+      saveFile(bytes, `${safeName(name)}-${design.product}.${ext}`, ext === 'zip' ? 'application/zip' : ext === '3mf' ? 'model/3mf' : 'model/stl');
       count('studio-piece');
     } catch (e) {
       setProblem(e instanceof StudioError ? problemText(L, e.problem, e.detail) : problemText(L, 'failed'));
@@ -191,6 +190,14 @@ export default function SellerStudio({ locale, start, pro, licenseUrl }: Props):
                 <button type="button" class="btn btn-primary" disabled={!ready || busy} onClick={download('3mf')}>{busy ? L.downloading : L.download3mf}</button>
                 <button type="button" class="btn" disabled={!ready || busy} onClick={download('stl')}>{L.downloadStl}</button>
               </div>
+              {pro && (
+                <p class="studio-many">
+                  <button type="button" class="btn btn-quiet" onClick={() => {
+                    setTab('batch');
+                    requestAnimationFrame(() => document.getElementById('orders')?.scrollIntoView({ behavior: 'smooth' }));
+                  }}>{L.many} →</button>
+                </p>
+              )}
               <p class="field-hint">
                 {access.status === 'active' ? L.commercial : L.personal} <a href={licenseUrl}>{L.license}</a>
               </p>
@@ -248,7 +255,7 @@ export default function SellerStudio({ locale, start, pro, licenseUrl }: Props):
           </details>
           <fieldset class="group">
             <legend>{L.bed}</legend>
-            <div class="group-grid">
+            <div class="group-grid studio-bed">
               <SelectField id="bed" label={L.bed} value={bed.id} options={[...BEDS.map((b) => b.id), 'custom'].map((id) => ({ value: id, label: L.beds[id]! }))} onChange={(id) => setBed({ ...bed, id })} />
               {bed.id === 'custom' && (
                 <>

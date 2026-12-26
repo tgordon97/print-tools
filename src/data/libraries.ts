@@ -25,6 +25,24 @@ export const LIBRARIES: { name: string; url: string; license: string; use: { en:
     use: { en: 'draws the 3D preview', es: 'dibuja la vista previa 3D' },
   },
   {
+    name: 'opentype.js',
+    url: 'https://github.com/opentypejs/opentype.js',
+    license: 'MIT',
+    use: { en: 'turns letters into shapes', es: 'convierte las letras en formas' },
+  },
+  {
+    name: 'fflate',
+    url: 'https://github.com/101arrowz/fflate',
+    license: 'MIT',
+    use: { en: 'packs the 3MF and ZIP files', es: 'empaqueta los archivos 3MF y ZIP' },
+  },
+  {
+    name: 'Lilita One, Pacifico, Poppins, Righteous, Alfa Slab One',
+    url: 'https://fonts.google.com',
+    license: 'OFL-1.1',
+    use: { en: 'fonts of the personalized products', es: 'letras de los productos personalizados' },
+  },
+  {
     name: 'Tailwind CSS',
     url: 'https://tailwindcss.com',
     license: 'MIT',

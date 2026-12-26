@@ -1,8 +1,9 @@
+import { zipSync } from 'fflate';
 import { meshToBinaryStl } from '../lib/geometry/stl';
 import type { BuiltPiece } from './engine';
 import { write3mf, type PlacedObject, type PlateFile } from './threemf';
-import type { Bed, Plate } from './plates';
-import { EDGE, GAP } from './plates';
+import { arrange, EDGE, fits, GAP, tower, type Bed, type Plate } from './plates';
+import { DesignError } from './types';
 
 export interface Made {
   piece: BuiltPiece;
@@ -26,17 +27,40 @@ export function plateFile(plate: Plate, made: Made[], title: string): PlateFile 
   return { title, filaments: plate.colors, objects: plate.placed.map((p) => toObject(made[p.id]!, plate.colors, p)) };
 }
 
-/** The pieces of one design side by side, in the middle of the bed. */
-export function single3mf(made: Made[], title: string, bed: Bed): Uint8Array<ArrayBuffer> {
+/** The pieces of one design: together in the middle of the bed when there is room, and off the prime tower. */
+export function singlePlates(made: Made[], bed: Bed): Plate[] {
   const colors = [...new Set(made.flatMap(colorsOf))];
-  const total = made.reduce((s, m) => s + m.piece.size[1] + GAP, -GAP);
-  let y = Math.max(EDGE, (bed.h - total) / 2);
-  const objects = made.map((m) => {
-    const o = toObject(m, colors, { x: bed.w / 2, y: y + m.piece.size[1] / 2, turned: false });
-    y += m.piece.size[1] + GAP;
-    return o;
-  });
-  return write3mf({ title, filaments: colors, objects });
+  const w = Math.max(...made.map((m) => m.piece.size[0]));
+  const h = made.reduce((s, m) => s + m.piece.size[1] + GAP, -GAP);
+  const t = colors.length > 1 ? tower(bed) : { w: 0, h: 0 };
+  const spare = { x: (bed.w - w) / 2 - EDGE, y: (bed.h - h) / 2 - EDGE };
+  if (spare.x >= 0 && spare.y >= 0) {
+    const clear = (dx: number, dy: number) => (bed.w - w) / 2 + dx >= t.w + GAP || (bed.h + h) / 2 + dy <= bed.h - t.h - GAP || t.w === 0;
+    // Away from the tower: to the right or to the front, whichever moves it less.
+    const right = Math.max(0, t.w + GAP - (bed.w - w) / 2);
+    const front = Math.max(0, (bed.h + h) / 2 - (bed.h - t.h - GAP));
+    const move = [[0, 0], [right, 0], [0, -front]].filter(([x, y]) => clear(x!, y!) && x! <= spare.x && -y! <= spare.y).sort((p, q) => Math.abs(p[0]! + p[1]!) - Math.abs(q[0]! + q[1]!))[0];
+    if (move) {
+      let y = (bed.h - h) / 2 + move[1]!;
+      const placed = made.map((m, id) => {
+        const at = { id, x: bed.w / 2 + move[0]!, y: y + m.piece.size[1] / 2, turned: false };
+        y += m.piece.size[1] + GAP;
+        return at;
+      });
+      return [{ placed, colors }];
+    }
+  }
+  const items = made.map((m, id) => ({ id, w: m.piece.size[0], h: m.piece.size[1], colors: colorsOf(m) }));
+  const big = items.find((i) => !fits(bed, i));
+  if (big) throw new DesignError('bed', `${Math.ceil(big.w)} × ${Math.ceil(big.h)} mm`);
+  return arrange(bed, items);
+}
+
+/** One 3MF, or a ZIP with one per plate when the pieces do not fit together. */
+export function singleFile(made: Made[], title: string, bed: Bed): { bytes: Uint8Array<ArrayBuffer>; ext: '3mf' | 'zip' } {
+  const plates = singlePlates(made, bed).map((p) => write3mf(plateFile(p, made, title)));
+  if (plates.length === 1) return { bytes: plates[0]!, ext: '3mf' };
+  return { bytes: zipSync(Object.fromEntries(plates.map((p, i) => [`plate-${String(i + 1).padStart(2, '0')}.3mf`, p])), { level: 0 }) as Uint8Array<ArrayBuffer>, ext: 'zip' };
 }
 
 /** One piece in one color, as an STL: every part joined in the same file. */

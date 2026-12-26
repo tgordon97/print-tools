@@ -4,6 +4,8 @@ import Card from './Card.astro';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
 import { GUIDES } from '../data/guides';
+import { STUDIO_COPY, STUDIO_PAGES, STUDIO_UI } from '../data/studio';
+import { STUDIO_PATHS } from '../i18n/studio';
 import { GUIDE_UI, PAGES, TOOLS, type Locale } from '../i18n';
 
 interface Props {
@@ -61,11 +63,24 @@ const jsonLd = [
 <Base locale={locale} title={copy.title} description={copy.description} paths={PAGES.home} jsonLd={jsonLd}>
   <h1 style="margin-top:1.5rem">{copy.h1}</h1>
   <p class="lede">{copy.lede}</p>
+  <a class="studio-banner" href={STUDIO_PATHS.studio[locale]}>
+    <strong>{STUDIO_COPY.studio[locale].h1}</strong>
+    <span>{STUDIO_COPY.studio[locale].blurb} {STUDIO_UI[locale].price}.</span>
+    <em>{STUDIO_UI[locale].open} Seller Studio →</em>
+  </a>
   <h2 class="sr-only">{copy.tools}</h2>
   <ul class="card-list">
     {
       TOOLS.map((tool) => (
         <Card href={tool.paths[locale]} title={tool.name[locale]} text={tool.blurb[locale]} art={tool.id} />
+      ))
+    }
+  </ul>
+  <h2 class="section-title"><a href={STUDIO_PATHS.studio[locale]}>{STUDIO_UI[locale].section}</a></h2>
+  <ul class="card-list">
+    {
+      STUDIO_PAGES.map((id) => (
+        <Card href={STUDIO_PATHS[id][locale]} title={STUDIO_COPY[id][locale].name} text={STUDIO_COPY[id][locale].blurb} art={`studio-${id}`} />
       ))
     }
   </ul>
