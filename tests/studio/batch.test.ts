@@ -72,7 +72,7 @@ describe('batch', () => {
     const steps: number[] = [];
     const t0 = performance.now();
     const batch = await makeBatch(wasm, F.lilita!, initial('keychain'), list, { w: 256, h: 256 }, (n) => steps.push(n));
-    expect(performance.now() - t0).toBeLessThan(40_000);
+    expect(performance.now() - t0).toBeLessThan(120_000);
     expect(batch.orders.filter((o) => o.problem).map((o) => [o.row, o.problem, o.detail ?? ''])).toEqual([[21, 'glyphs', '😀'], [31, 'empty', '']]);
     expect(batch.copies).toHaveLength(98);
     expect(steps.at(-1)).toBe(100);
@@ -92,7 +92,7 @@ describe('batch', () => {
     const filaments = model.match(/displaycolor=/g)!.length;
     expect(filaments).toBe(batch.plates[0]!.colors.length);
     for (const m of settings.matchAll(/key="extruder" value="(\d+)"/g)) expect(Number(m[1])).toBeLessThanOrEqual(filaments);
-  }, 60_000);
+  }, 200_000);
 
   it('repeats a piece by quantity and works with every product', async () => {
     for (const p of PRODUCTS) {

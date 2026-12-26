@@ -102,3 +102,14 @@
 - 2026-12-23: Tulip Trio.
 - Programar uno para una fecha: `npm run models:schedule -- "<carpeta del modelo>" AAAA-MM-DD`, commit y push. Queda cifrado en `scheduled/<fecha>.enc` (el repo es público) y `.github/workflows/release.yml` lo publica ese día a las 11:07 de Argentina, después de los tests, sin que la PC esté prendida. El 3MF se sube antes a Polar y se deja apagado; el mismo proceso lo enciende y actualiza la descripción del plan. Sin argumentos, el comando muestra lo que está en espera. Si la carpeta trae `<id>.mp4` y `<id>.webp`, la página muestra el video (menos de 700 KB, no se descarga hasta tocarlo).
 - Los secretos `SCHEDULE_KEY` y `POLAR_TOKEN` viven en GitHub, nunca en el repo. No escribir acá los nombres ni las fechas de los modelos en espera.
+
+## 2026-12-26 (Seller Studio)
+
+- Productos personalizados desde un nombre o una lista: llavero, cartel y lámpara. Motor en `src/studio/` (Web Worker), un archivo por producto en `src/studio/products/`. Páginas en inglés y español, sección en el inicio, enlace en el pie y en Pro.
+- Gratis: una pieza por vez, uso personal, y ver el lote completo. Pro (el mismo plan, sin cambios de precio ni de cobro): bajar el lote con la lista de armado y licencia comercial.
+- El repo es público y el control de Pro corre en el navegador, así que alguien con conocimientos puede saltearlo. Sin servidor no hay forma de impedirlo. `src/studio/` y `src/components/studio/` tienen licencia propia (`src/studio/LICENSE.txt`): se puede leer, no publicar ni reutilizar.
+- Control: tests de geometría, pedidos, placas y 3MF; laminado con OrcaSlicer 2.5.1 (71 archivos en Bambu Lab A1, 4 placas de 220 mm en Ender-3 V3 KE, 4 de 180 mm en A1 mini). Nada impreso: en la web dice "Checked in a slicer".
+- Para repetirlo: `SAMPLES=1 npx vitest run tests/studio/samples.test.ts` y `node scripts/slice.mjs --printer a1`. Imágenes de todas las variantes: `LOOK=1 npx vitest run tests/studio/look-`.
+- Medición: pedidos a `/count/studio-*.txt` (visita, pieza, lista, clic en Pro, clave activada), que se ven en Cloudflare, en el tráfico de la zona, filtrando por ruta. Las compras, en Polar.
+- Lighthouse móvil: 95 a 97 en las páginas nuevas y 100 en el inicio.
+- Volver atrás: `git revert -m 1 <commit de unión "Merge seller-studio">` y push a `main`. La versión anterior es la etiqueta `antes-de-seller-studio`.

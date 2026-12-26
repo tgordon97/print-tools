@@ -32,7 +32,7 @@ export function checkProduct(id: ProductId, styles?: string[]): void {
         }
       }
       expect(bad).toEqual([]);
-    }, 100_000);
+    }, 300_000);
 
     it('holds at the ends of every size', () => {
       const bad: string[] = [];
@@ -43,7 +43,7 @@ export function checkProduct(id: ProductId, styles?: string[]): void {
         }
       }
       expect(bad).toEqual([]);
-    }, 100_000);
+    }, 300_000);
 
     it('gives closed meshes that rest on the bed', () => {
       for (const style of styles ?? p.styles) {

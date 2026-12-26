@@ -325,3 +325,4 @@ select.field-input { appearance: auto; }
   .studio-banner span { grid-column: 1; }
   .studio-banner em { grid-column: 2; grid-row: 1 / span 2; }
 }
+.studio .field-hint a { text-decoration: underline; }
