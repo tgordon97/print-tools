@@ -2,14 +2,16 @@
 import TextPage from '../components/TextPage.astro';
 import { MODELS_ON, PRO_ON, SITE } from '../config/site';
 import { PAGES } from '../i18n';
+import { STUDIO_PATHS } from '../i18n/studio';
 ---
 
 <TextPage locale="en" paths={PAGES.terms} title="Terms of Use" description={`The conditions for using the free tools on ${SITE.name}.`}>
-  <p>Last updated: December 22, 2026.</p>
+  <p>Last updated: December 26, 2026.</p>
   <h2>Free to use</h2>
   <p>
     You may use the tools on {SITE.name} for personal or commercial work at no cost. The source code
-    is available under the MIT license.
+    is available under the MIT license, except where a file says otherwise. Seller Studio has its own
+    terms, below.
   </p>
   {
     PRO_ON && (
@@ -34,6 +36,13 @@ import { PAGES } from '../i18n';
       </>
     )
   }
+  <h2>Seller Studio</h2>
+  <p>
+    Pieces made with Seller Studio (name keychains, signs and lamps) are free for personal use. Selling the
+    printed pieces needs an active {SITE.name} Pro plan, and the files cannot be sold or shared: see
+    the <a href={`${STUDIO_PATHS.studio.en}#license`}>license of the designs</a>. The lamp is designed only for
+    5 V USB LED strips; never connect it to mains voltage.
+  </p>
   <h2>No warranty</h2>
   <p>
     The tools are provided as they are. We test the formulas and correct mistakes when they are
@@ -48,7 +57,7 @@ import { PAGES } from '../i18n';
   </p>
   <h2>Generated files</h2>
   <p>
-    Files you generate with the tools are yours to use, print and sell. Printed parts are your
+    Files you generate with the tools are yours to use, print and sell. The pieces from Seller Studio follow their own license, above. Printed parts are your
     responsibility: check that they are fit and safe for what you use them for.
   </p>
   <h2>Embedding</h2>

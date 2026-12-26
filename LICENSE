@@ -2,6 +2,9 @@ MIT License
 
 Copyright (c) 2026 tgordon97
 
+This license does not cover src/studio/ and src/components/studio/ (see
+src/studio/LICENSE.txt) or public/models/ (see public/models/LICENSE.txt).
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

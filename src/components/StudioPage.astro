@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from './Card.astro';
+import SellerStudio from './studio/SellerStudio';
+import { PRO_ON, SITE } from '../config/site';
+import { STUDIO_COPY, STUDIO_LICENSE, STUDIO_PAGES, STUDIO_UI, licenseUrl, studioPro, type StudioPageId } from '../data/studio';
+import { PAGES, TOOLS, UI, type Locale } from '../i18n';
+import { STUDIO_PATHS } from '../i18n/studio';
+
+interface Props {
+  locale: Locale;
+  id: StudioPageId;
+}
+const { locale, id } = Astro.props;
+const c = STUDIO_COPY[id][locale];
+const u = STUDIO_UI[locale];
+const abs = (path: string) => new URL(path, SITE.url).href;
+const paths = STUDIO_PATHS[id];
+const url = abs(paths[locale]);
+const cost = TOOLS.find((t) => t.id === 'cost')!;
+const crumbs = [
+  { name: UI[locale].home, path: PAGES.home[locale] },
+  ...(id === 'studio' ? [] : [{ name: STUDIO_COPY.studio[locale].name, path: STUDIO_PATHS.studio[locale] }]),
+  { name: c.name, path: paths[locale] },
+];
+const license = STUDIO_LICENSE[locale];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: c.name,
+    url,
+    description: c.description,
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    inLanguage: locale,
+    offers: [
+      { '@type': 'Offer', price: '0', priceCurrency: 'USD', name: locale === 'es' ? 'Gratis' : 'Free' },
+      ...(PRO_ON ? [{ '@type': 'Offer', price: String(SITE.pro.pricePerMonth), priceCurrency: 'USD', name: `${SITE.name} Pro`, url: abs(PAGES.pro[locale]) }] : []),
+    ],
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: abs(x.path) })),
+  },
+];
+---
+
+<Base locale={locale} title={c.title} description={c.description} paths={paths} jsonLd={jsonLd} image={`/og/studio-${id}-${locale}.png`}>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      {crumbs.map((x, i) => (i === crumbs.length - 1 ? <li aria-current="page">{x.name}</li> : <li><a href={x.path}>{x.name}</a></li>))}
+    </ol>
+  </nav>
+  <h1>{c.h1}</h1>
+  <p class="lede">{c.lede}</p>
+
+  <SellerStudio client:load locale={locale} start={id === 'studio' ? 'keychain' : id} pro={studioPro(locale)} licenseUrl={licenseUrl(locale)} />
+
+  <article class="prose">
+    {
+      c.sections.map((s) => (
+        <>
+          <h2>{s.h2}</h2>
+          {s.ol && <ol>{s.ol.map((x) => <li>{x}</li>)}</ol>}
+          {s.ul && <ul>{s.ul.map((x) => <li>{x}</li>)}</ul>}
+          {s.p?.map((x) => <p>{x}</p>)}
+        </>
+      ))
+    }
+    {id !== 'studio' && <p>{u.batch} <a href={STUDIO_PATHS.studio[locale]}>{STUDIO_COPY.studio[locale].name}</a>.</p>}
+    <p>
+      {u.quote} <a href={cost.paths[locale]}>{cost.name[locale]}</a>.
+      {PRO_ON && <Fragment>{' '}<a href={PAGES.pro[locale]}>{u.get}</a>.</Fragment>}
+    </p>
+    {
+      id === 'studio' && (
+        <>
+          <h2 id="license">{license.title}</h2>
+          <ul>{license.items.map((x) => <li>{x}</li>)}</ul>
+        </>
+      )
+    }
+    <h2>{u.faq}</h2>
+    {c.faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    <h2>{u.more}</h2>
+    <ul class="card-list">
+      {STUDIO_PAGES.filter((x) => x !== id).map((x) => (
+        <Card href={STUDIO_PATHS[x][locale]} title={STUDIO_COPY[x][locale].name} text={STUDIO_COPY[x][locale].blurb} art={`studio-${x}`} />
+      ))}
+    </ul>
+  </article>
+</Base>

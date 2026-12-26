@@ -1,0 +1,15 @@
+Seller Studio
+Copyright (c) 2026 tgordon97. All rights reserved.
+
+This applies to everything in src/studio/ and src/components/studio/, except the
+fonts in src/studio/fonts/, which keep their own license (SIL Open Font License
+1.1, included next to them).
+
+You may read this code, run it on your own computer to study it, and propose
+changes to it in this repository. You may not host it, publish it, sell it,
+include it in another product or service, or use it to get around the limits of
+the free version without written permission.
+
+Pieces made with Seller Studio: free for personal use. Selling printed pieces
+needs an active ExtrudeKit Pro plan. The files (3MF, STL) may not be sold or
+shared. Full text: https://extrudekit.com/seller-studio/#license
