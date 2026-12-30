@@ -1,4 +1,5 @@
 import tulipTrio from './models/tulip-trio.json' with { type: 'json' };
+import snailCableKeeper from './models/snail-cable-keeper.json' with { type: 'json' };
 import type { Locale, LocalizedPaths } from '../i18n';
 
 /**
@@ -52,7 +53,7 @@ export const PACK = {
 const color = (hex: string, en: string, es: string): ModelColor => ({ hex, name: { en, es } });
 
 /** One a week, the newest first. */
-const WEEKLY = [tulipTrio] as unknown as Model[];
+const WEEKLY = [snailCableKeeper, tulipTrio] as unknown as Model[];
 
 export const MODELS: Model[] = [
   ...WEEKLY,

@@ -1,0 +1,65 @@
+{
+  "id": "snail-cable-keeper",
+  "name": "Snail Cable Keeper",
+  "kind": {
+    "en": "desk cable winder",
+    "es": "enrollador de cable"
+  },
+  "blurb": {
+    "en": "A desk snail whose shell is a spool for your charging cable.",
+    "es": "Un caracol de escritorio con un caparazón que sirve para enrollar el cable del cargador."
+  },
+  "about": {
+    "en": [
+      "The shell lifts out of the body. Wind the cable around it, pass the end through one of the two notches and set it back in place. A rib inside the cradle keeps the shell from sliding out sideways.",
+      "The groove is 15 mm deep and the notches are 3.6 and 4.6 mm wide, for thin and thicker cables. It is meant for a phone cable: check the thickness of yours first. Unwind the cable before charging. The cable in the render is not included."
+    ],
+    "es": [
+      "El caparazón se saca del cuerpo. Enrollas el cable, pasas la punta por una de las dos muescas y lo vuelves a apoyar. Una guía dentro de la cuna evita que el caparazón se salga de costado.",
+      "La canaleta tiene 15 mm de profundidad y las muescas miden 3,6 y 4,6 mm, para cables finos y más gruesos. Está pensado para un cable de teléfono: revisa antes el grosor del tuyo. Desenrolla el cable antes de cargar. El cable del render no viene incluido."
+    ]
+  },
+  "pieces": 2,
+  "piecesText": {
+    "en": "1 body and 1 shell",
+    "es": "1 cuerpo y 1 caparazón"
+  },
+  "alt": {
+    "en": "Teal snail on a wooden table with a cream and coral spiral shell; a white charging cable is wound inside the shell and comes out through a notch",
+    "es": "Caracol verde azulado sobre una mesa de madera, con un caparazón en espiral crema y coral; un cable blanco está enrollado en el caparazón y sale por una muesca"
+  },
+  "sizeMm": [
+    139.3,
+    95.2,
+    27.6
+  ],
+  "colors": [
+    {
+      "hex": "#1F737B",
+      "name": {
+        "en": "Teal",
+        "es": "Verde azulado"
+      }
+    },
+    {
+      "hex": "#F8EBD2",
+      "name": {
+        "en": "Cream",
+        "es": "Crema"
+      }
+    },
+    {
+      "hex": "#EE6F4F",
+      "name": {
+        "en": "Coral",
+        "es": "Coral"
+      }
+    }
+  ],
+  "changeAtMm": [
+    26,
+    26.8
+  ],
+  "grams": 65.5,
+  "minutes": 114
+}
